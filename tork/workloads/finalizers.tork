@@ -1,0 +1,26 @@
+// Objects holding a resource that must be released, released by deinit
+// once the collector finds them unreachable (syntax.md §5.9).
+var _released = 0
+
+class Handle {
+    var id: Double
+    var size: Double
+    var open = true
+    init(id: Double) {
+        self.id = id
+        size = id % 7
+    }
+    deinit {
+        if open {
+            open = false
+            _released += size
+        }
+    }
+}
+
+var used = 0
+for i in 1...300000 {
+    let h = Handle(id: i)
+    used += h.size
+}
+return used

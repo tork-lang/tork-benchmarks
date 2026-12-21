@@ -1,0 +1,36 @@
+// Object construction and method calls on a small class hierarchy, with
+// class and class.
+class Vec {
+    var x = 0.0
+    var y = 0.0
+    func add(_ o: Vec) -> Vec { Vec(x: x + o.x, y: y + o.y) }
+    func dot(_ o: Vec) -> Double { x * o.x + y * o.y }
+}
+
+class Shape {
+    var pos: Vec
+    var hits = 0.0
+    init(x: Double, y: Double) { pos = Vec(x: x, y: y) }
+    func hit(_ n: Double) { hits += n }
+    func area() -> Double { 0 }
+}
+
+class Circle: Shape {
+    var r: Double
+    init(x: Double, y: Double, r: Double) {
+        super.init(x: x, y: y)
+        self.r = r
+    }
+    override func area() -> Double { 3 * r * r }
+}
+
+var total = 0.0
+let origin = Vec(x: 1, y: 2)
+for i in 1...1000000 {
+    let c = Circle(x: i % 7, y: i % 5, r: i % 3)
+    c.hit(2)
+    c.hit(i % 4)
+    let p = c.pos.add(origin)
+    total += c.area() + c.hits + p.dot(origin)
+}
+return total

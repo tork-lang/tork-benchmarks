@@ -1,0 +1,14 @@
+// Calls of a library's function that leave out parameters with default
+// values, naming the ones they pass. The function is read from a table, as
+// from another module, so its labels bind at run time.
+func text(_ content: Double, style: Double? = nil, color: Double? = nil, width: Double? = nil) -> Double {
+    return content + (style ?? 0) + (width ?? 0)
+}
+
+let lib = [text: text]
+let draw = lib.text
+var sum = 0
+for i in 1...10000000 {
+    sum = sum + draw(i, width: 2) + draw(i, style: 1)
+}
+return sum

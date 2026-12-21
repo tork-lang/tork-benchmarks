@@ -1,0 +1,24 @@
+// Coroutine ping-pong through resume and yield.
+let producer = Coroutine.create({
+    var i = 0
+    while true {
+        i = i + 1
+        Coroutine.yield(i)
+    }
+})
+
+let consumer = Coroutine.wrap({
+    var sum = 0
+    while true {
+        let x = Coroutine.yield(sum)
+        sum = sum + x
+    }
+})
+
+consumer()
+var last = 0
+for _ in 1...2000000 {
+    let (_, v) = Coroutine.resume(producer)
+    last = consumer(v)
+}
+return last

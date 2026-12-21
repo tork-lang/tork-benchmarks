@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Validate & Tork host smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tork-benchmarks
+        uses: actions/checkout@v4
+        with:
+          path: tork-benchmarks
+
+      - name: Checkout tork-lang/tork
+        uses: actions/checkout@v4
+        with:
+          repository: tork-lang/tork
+          path: tork
+
+      - name: Validate harness and helper scripts
+        working-directory: tork-benchmarks
+        run: |
+          python3 -m py_compile bench.py frontgen.py checkgen.py lspgen.py
+          sh -n scripts/fetch-deps.sh
+
+      - name: Build Tork benchmark hosts and smoke-run fib
+        working-directory: tork-benchmarks
+        run: |
+          python3 bench.py --tork-root ../tork --runtimes tork --runs 1 fib
+          test -f build/results.json

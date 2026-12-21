@@ -1,0 +1,40 @@
+// Dispatch on string commands and on enum cases, with switch.
+enum State { case idle, walking, running, jumping, falling, dead }
+
+let commands = ["move", "jump", "run", "idle", "attack", "defend", "crouch", "swim", "fly", "climb", "dash", "rest"]
+let states = [State.idle, State.walking, State.running, State.jumping, State.falling, State.dead]
+
+func command(_ c: String, _ n: Double) -> Double {
+    switch c {
+    case "move": return n + 1
+    case "jump": return n + 2
+    case "run": return n * 2
+    case "idle": return n
+    case "attack": return n - 3
+    case "defend": return n + 4
+    case "crouch": return n - 1
+    case "swim": return n + 5
+    case "fly": return n + 6
+    case "climb": return n - 2
+    case "dash": return n + 7
+    default: return 0
+    }
+}
+
+func speed(_ s: State) -> Double {
+    switch s {
+    case .idle: return 0
+    case .walking: return 1
+    case .running: return 3
+    case .jumping: return 2
+    case .falling: return 4
+    default: return -1
+    }
+}
+
+var total = 0.0
+let nc = #commands, ns = #states
+for i in 1...3000000 {
+    total = command(commands[i % nc + 1], total) % 1000003 + speed(states[i % ns + 1])
+}
+return total

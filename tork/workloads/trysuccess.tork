@@ -1,0 +1,14 @@
+// A protected region that succeeds.
+func work(_ x: Double) throws -> Double {
+    return x * 2
+}
+
+var sum = 0
+for i in 1...5000000 {
+    do {
+        sum = sum + (try work(i))
+    } catch {
+        // never reached: the workload measures the path without errors
+    }
+}
+return sum

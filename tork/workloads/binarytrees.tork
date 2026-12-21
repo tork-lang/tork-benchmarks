@@ -1,0 +1,26 @@
+// Allocation-heavy recursive trees.
+func bottomUp(_ depth: Double) {
+    if depth == 0 {
+        return [:]
+    }
+    let d = depth - 1
+    return [bottomUp(d), bottomUp(d)]
+}
+
+func check(_ tree: Any) -> Double {
+    if tree[1] {
+        return 1 + check(tree[1]) + check(tree[2])
+    }
+    return 1
+}
+
+let maxDepth = 15
+var total = check(bottomUp(maxDepth + 1))
+let longLived = bottomUp(maxDepth)
+for depth in stride(from: 4, through: maxDepth, by: 2) {
+    let iterations = 2 ^ (maxDepth - depth + 4)
+    for _ in 1...iterations {
+        total = total + check(bottomUp(depth))
+    }
+}
+return total + check(longLived)

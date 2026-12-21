@@ -1,0 +1,23 @@
+import Math
+// Vector math: arithmetic, components and the vector library.
+let pos = [:], vel = [:]
+for i in 1...1000 {
+    pos[i] = Vector(i, i * 0.5, -i)
+    vel[i] = Vector(1, 0.25 * (i % 4), 0.5)
+}
+var total = 0
+for step in 1...300 {
+    var center = Vector.zero
+    for i in 1...1000 {
+        let p = pos[i] + vel[i] * 0.01
+        pos[i] = p
+        center = center + p
+        total = total + Vector.magnitude(p) * 0.001 + p.x * 0.0001
+    }
+    center = center / 1000
+    for i in stride(from: 1, through: 1000, by: 10) {
+        let d = Vector.normalized(pos[i] - center)
+        total = total + Vector.dot(d, vel[i]) + Vector.cross(d, vel[i]).y
+    }
+}
+return Math.floor(total)

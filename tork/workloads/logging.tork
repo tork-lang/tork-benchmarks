@@ -1,0 +1,22 @@
+// Logging: a million calls at a disabled level, then
+// enabled calls with metadata, through the Logging battery to a counting
+// handler.
+import Logging
+
+var count = 0, size = 0
+Logging.LoggingSystem.bootstrap({ (label) in { (r) in
+    count += 1
+    size += #r.message + (r.metadata.id ?? 0)
+} })
+let log = Logging.Logger("bench")
+log.logLevel = .info
+log.metadata.service = "api"
+for i in 1...1000000 {
+    log.debug("skipped")
+    log.trace("skipped too")
+}
+for i in 1...20000 {
+    log.info("request", [id: i % 10])
+    log.warning({ "slow" })
+}
+return count + size

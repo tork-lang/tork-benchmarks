@@ -1,0 +1,21 @@
+// String building: concatenation, formatting, joined.
+var total = 0
+for round in 1...40 {
+    var parts = [:]
+    for i in 1...20000 {
+        parts[#parts + 1] = "item" .. i .. ":" .. (i * round)
+    }
+    let s = parts.joined(separator: ",")
+    total = total + #s
+    var f = [:]
+    for i in 1...5000 {
+        f[i] = String(format: "%d-%s-%.2f", i, "x", i / 3)
+    }
+    total = total + #f.joined()
+    var acc = ""
+    for i in 1...2000 {
+        acc = acc .. String(bytes: 65 + i % 26)
+    }
+    total = total + #acc + #acc.uppercased()
+}
+return total

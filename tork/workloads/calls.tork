@@ -1,0 +1,15 @@
+// Function calls with arguments and multiple results.
+func add3(_ a: Double, _ b: Double, _ c: Double) -> Double {
+    return a + b + c
+}
+
+func pair(_ x: Double) -> (Double, Double) {
+    return (x, x + 1)
+}
+
+var sum = 0
+for i in 1...10000000 {
+    let (a, b) = pair(i)
+    sum = sum + add3(a, b, 1)
+}
+return sum

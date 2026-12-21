@@ -1,0 +1,23 @@
+// Method calls through a metatable.
+let Counter = [:]
+Counter.__index = Counter
+
+func Counter.new(_ step: Double) {
+    return setMetatable([value: 0, step: step], Counter)
+}
+
+func Counter.add(self, _ n: Double) {
+    self.value = self.value + n * self.step
+}
+
+func Counter.get(self) {
+    return self.value
+}
+
+let a = Counter.new(1)
+let b = Counter.new(2)
+for i in 1...5000000 {
+    a.add(i % 3)
+    b.add(a.get() % 5)
+}
+return a.get() + b.get()

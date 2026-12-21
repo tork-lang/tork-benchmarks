@@ -1,0 +1,15 @@
+// Closure creation, upvalue reads and writes, and calls.
+func make(_ n: Double) -> (Double) -> Double {
+    var count = 0
+    return { x in
+        count = count + x
+        return count + n
+    }
+}
+
+var sum = 0
+for i in 1...2000000 {
+    let f = make(i)
+    sum = sum + f(1) + f(2)
+}
+return sum

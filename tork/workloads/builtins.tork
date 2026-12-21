@@ -1,0 +1,11 @@
+import Math
+// Builtin-heavy loop: math functions and string.byte.
+let s = "the quick brown fox jumps over the lazy dog"
+let n = #s
+var sum = 0
+for i in 1...3000000 {
+    let x = i * 0.001
+    sum = sum + Math.floor(x) + Math.abs(Math.sin(x)) + Math.sqrt(x) + Math.max(x, 1) + Math.min(x, 2)
+    sum = sum + s.bytes(from: i % n + 1)
+}
+return Math.floor(sum)

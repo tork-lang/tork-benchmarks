@@ -1,0 +1,26 @@
+// Pattern matching: find, match, gmatch and gsub over generated text.
+let words = [:]
+for i in 1...3000 {
+    words[i] = "user" .. i .. (i % 7 == 0 ? "@mail.example.com" : "") .. " key" .. (i % 13) .. "=v" .. i
+}
+let text = words.joined(separator: " ")
+var total = 0
+for round in 1...20 {
+    for (k, v) in text.matches(of: "(%a+%d+)=(%w+)") {
+        total = total + #k + #v
+    }
+    for mail in text.matches(of: "[%w%.]+@[%w%.]+%.%a+") {
+        total = total + #mail
+    }
+    let (s, n) = text.replacingMatches(of: "%d+", with: "#")
+    total = total + #s + n
+    var pos = 1
+    while true {
+        let (a, b) = text.rangeOfFirstMatch(of: "key1%d", from: pos)
+        if !a { break }
+        total = total + a
+        pos = (b as Double) + 1
+    }
+    total = total + #(text.firstMatch(of: "user(%d+)@") || "")
+}
+return total

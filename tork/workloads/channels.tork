@@ -1,0 +1,44 @@
+import Concurrency
+// Channels and task groups with imported Concurrency:
+// an unbuffered pipeline, buffered fan-in and task groups. The host runs
+// the scheduler, then calls the returned function for the checksum.
+let Channel = Concurrency.Channel
+let TaskGroup = Concurrency.TaskGroup
+
+// 50000 values through an unbuffered channel.
+var piped = 0
+let pipe = Channel()
+Task.spawn({ () async in
+    for i in 1...50000 { try await pipe.send(i) }
+    pipe.close()
+})
+Task.spawn({ () async in
+    while let x = await pipe.receive() { piped += x }
+})
+
+// Four producers of 10000 values into a channel of 64, one consumer.
+var fanned = 0
+let fan = Channel(64)
+var producers = 4
+for p in 1...4 {
+    Task.spawn({ (id) async in
+        for i in 1...10000 { try await fan.send(id * i) }
+        producers -= 1
+        if producers == 0 { fan.close() }
+    }, p)
+}
+Task.spawn({ () async in
+    while let x = await fan.receive() { fanned += x % 7 }
+})
+
+// 500 groups of 20 children, each joined in completion order.
+var grouped = 0
+Task.spawn({ () async in
+    for r in 1...500 {
+        let g = TaskGroup()
+        for i in 1...20 { g.addTask({ (a, b) in a * b }, r, i) }
+        for x in try await g.waitForAll() { grouped += x }
+    }
+})
+
+return { piped + fanned + grouped }

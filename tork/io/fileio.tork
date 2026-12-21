@@ -1,0 +1,31 @@
+// File I/O throughput through the IO battery: 32 MB in
+// 64 KB chunks written and read back, then 200000 lines written and read.
+// The twin, fileio.luau, does the same through an equivalent C binding.
+import IO
+import System
+
+let dir = System.CommandLine.arguments[2]
+let path = dir .. "/fileio.tmp"
+let chunk = String(repeating: "x", count: 65536)
+let t0 = OS.clock()
+var w = try IO.FileHandle.forWriting(path)
+for _ in 1...512 { try w.write(chunk) }
+w.close()
+var r = try IO.FileHandle.forReading(path)
+var total = 0
+while true {
+    let s = try r.read(65536)
+    if s == nil { break }
+    total += #s
+}
+r.close()
+w = try IO.FileHandle.forWriting(path)
+for i in 1...200000 { try w.write(String(format: "line %d\n", i)) }
+w.close()
+r = try IO.FileHandle.forReading(path)
+var lines = 0
+while (try r.readLine()) != nil { lines += 1 }
+r.close()
+let ns = (OS.clock() - t0) * 1e9
+try IO.FileManager.default.removeItem(path)
+print(String(format: "{\"fileio_ns\":%.0f,\"result\":\"%d\"}", ns, total + lines))

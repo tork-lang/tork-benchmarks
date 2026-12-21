@@ -1,0 +1,28 @@
+// Many tasks spawning, switching and awaiting, with the task library
+// (runtime.md §9.4). The host runs the scheduler, then calls the returned
+// function for the checksum.
+var workers = []
+for i in 1...2000 {
+    workers.append(Task.spawn({ (id) in
+        var s = 0
+        for r in 1...50 {
+            s += id * r
+            Task.yield()
+        }
+        return s
+    }, i))
+}
+var total = 0
+Task.spawn({ () async in
+    for w in workers { total += await w }
+})
+
+var short = 0
+Task.spawn({ () async in
+    for i in 1...100000 {
+        let t = Task.spawn({ x in x * 2 }, i)
+        short += await t
+    }
+})
+
+return { total + short }

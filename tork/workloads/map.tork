@@ -1,0 +1,29 @@
+// Hash insert and lookup with string and number keys.
+let n = 200000
+let keys: [String?] = Array(repeating: nil, count: n)
+for i in 1...n {
+    keys[i] = "key" .. i
+}
+var sum = 0
+for _ in 1...5 {
+    var m = [:]
+    for i in 1...n {
+        m[keys[i]] = i
+    }
+    for i in 1...n {
+        sum = sum + m[keys[i]]
+    }
+    var h = [:]
+    for i in 1...n {
+        h[i * 7.5] = i
+    }
+    for i in 1...n {
+        sum = sum + h[i * 7.5]
+    }
+    for (k, v) in m {
+        if v % 1000 == 0 {
+            m[k] = nil
+        }
+    }
+}
+return sum

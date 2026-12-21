@@ -1,0 +1,24 @@
+import Math
+// 3D imported Math: native Vector operations, a
+// quaternion rotation, matrix products and transforms, and ray tests.
+let V = Vector
+let pts = []
+for i in 1...2000 {
+    pts[i] = V(i % 17 - 8, i % 13 - 6, i % 7 - 3)
+}
+let axis = Vector.normalized(V(1, 2, 3))
+let dir = V(0, 0, 1)
+var total = 0
+for step in 1...60 {
+    let q = Math.Quaternion(axis, step * 0.01)
+    let m = Math.Matrix.translation(V(step, 0, -step)) * Math.Matrix.rotation(q) * Math.Matrix.scale(1.5)
+    for i in 1...2000 {
+        let p = pts[i]
+        let r = (q * p)
+        let w = m.transform(r)
+        let n = Vector.normalized(w)
+        total += Vector.magnitude(w) * 0.001 + Vector.dot(n, dir) + Vector.cross(n, dir).y + Vector.lerp(r, w, 0.25).x * 0.01
+        if let t = Math.raySphere(p, dir, V(0, 0, 4), 2) { total += t }
+    }
+}
+return Math.floor(total)

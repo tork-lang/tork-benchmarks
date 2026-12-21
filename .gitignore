@@ -1,0 +1,15 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Third-party reference language sources (fetched by scripts/fetch-deps.sh, never committed)
+/luau/src/
+/lua/src/
+
+# Generated hosts, intermediates, and run outputs
+/build/
+
+# Python bytecode
+__pycache__/
+*.pyc

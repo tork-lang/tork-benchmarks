@@ -1,0 +1,21 @@
+// Buffer access: typed writes and reads, strings and copies.
+let n = 65536
+let b = Buffer(count: n * 4)
+var total = 0
+for round in 1...20 {
+    for i in 0...n - 1 {
+        b.writeUInt32(i * round, at: i * 4)
+    }
+    for i in 0...n - 1 {
+        total = total + b.readUInt32(at: i * 4) % 1000
+    }
+    for i in stride(from: 0, through: n * 4 - 1, by: 8) {
+        b.writeFloat64(i / 3, at: i)
+        total = total + b.readInt16(at: i) + b.readUInt8(at: i + 1)
+    }
+    for i in 0...1000 {
+        total = total + #b.readString(at: i * 16, count: 16)
+    }
+    b.copy(from: b, at: 0, sourceOffset: n, count: n)
+}
+return total

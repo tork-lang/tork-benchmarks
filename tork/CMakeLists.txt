@@ -13,6 +13,7 @@ file(GLOB TORK_VM_SOURCES CONFIGURE_DEPENDS ${TORK_ROOT}/libtork/src/vm/*.c)
 add_executable(tork_micro micro.c ${TORK_VM_SOURCES})
 set_target_properties(tork_micro PROPERTIES C_STANDARD 99 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)
 target_include_directories(tork_micro PRIVATE ${TORK_ROOT}/libtork/include ${TORK_ROOT}/libtork/src/bytecode ${TORK_ROOT}/libtork/src/vm)
+target_link_libraries(tork_micro PRIVATE m)
 
 # All of libtork, as an embedding application uses it.
 file(GLOB TORK_LIB_SOURCES CONFIGURE_DEPENDS ${TORK_ROOT}/libtork/src/lib/*.c)

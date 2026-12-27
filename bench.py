@@ -223,7 +223,7 @@ def tork_aot_artifacts():
     require_tork_root()
     mk = os.path.join(ROOT, "build", "make")
     tork_cli = os.path.join(mk, "toolchain", "tork")
-    lib_aot = os.path.join(mk, "native", "libtork_aot.a")
+    lib_aot = os.path.join(mk, "aot", "libtork_aot.a")
     lib_tork = os.path.join(mk, "libtork", "libtork.a")
     if not (os.path.exists(tork_cli) and os.path.exists(lib_aot) and os.path.exists(lib_tork)):
         run(["make", "-C", ROOT, "all"])
@@ -256,7 +256,7 @@ def build_tork_aot():
 
 def tork_aot_size():
     mk = os.path.join(ROOT, "build", "make")
-    aot = text_size(os.path.join(mk, "native", "libtork_aot.a"))
+    aot = text_size(os.path.join(mk, "aot", "libtork_aot.a"))
     lib = os.path.join(mk, "libtork", "libtork.a")
     if not os.path.exists(lib) or os.name == "nt":
         return {"size_runtime": aot, "size_runtime_compiler": None}
@@ -337,7 +337,7 @@ def build_tork_aot_ftlc():
         "-I" + os.path.join(ROOT, "libtork", "include"),
         "-I" + os.path.join(ROOT, "libtork", "src", "vm"),
         "-I" + os.path.join(ROOT, "libtork", "src", "bytecode"),
-        "-I" + os.path.join(ROOT, "toolchain", "native", "runtime"),
+        "-I" + os.path.join(ROOT, "toolchain", "aot", "runtime"),
     ]
     bat_names = ("math", "foundation", "concurrency", "logging")
     for b in bat_names:
@@ -349,7 +349,7 @@ def build_tork_aot_ftlc():
     # Collect runtime C sources (identical coverage to tork-aot: host + rt + libtork + 4 batteries).
     plain_srcs = [
         os.path.join(HERE, "tork", "aot_host.c"),
-        os.path.join(ROOT, "toolchain", "native", "runtime", "tork_aot_rt.c"),
+        os.path.join(ROOT, "toolchain", "aot", "runtime", "tork_aot_rt.c"),
         stdlib_c,
     ]
     for sub in (
@@ -375,7 +375,8 @@ def build_tork_aot_ftlc():
 
     # Track newest mtime of sources, tork_aot.h, and ftlc binary itself.
     dep_mtime = max(
-        [os.path.getmtime(ftlc), os.path.getmtime(os.path.join(ROOT, "toolchain", "native", "runtime", "tork_aot.h"))]
+        [os.path.getmtime(__file__), os.path.getmtime(ftlc),
+         os.path.getmtime(os.path.join(ROOT, "toolchain", "aot", "runtime", "tork_aot.h"))]
         + [os.path.getmtime(s) for s in plain_srcs]
         + [os.path.getmtime(ec) for _, ec in emb_srcs]
     )

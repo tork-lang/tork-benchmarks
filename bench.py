@@ -2,6 +2,8 @@
 """Benchmark harness: measures every gated metric for each runtime.
 
     python3 bench.py                 measure and print the report: Tork against Luau and Lua
+    python3 bench.py --aot           cross-language AOT suite (Tork AOT vs VM, Luau Native, LuaJIT, Swift, Python, Blood)
+    python3 bench.py --prepare       build all measurement hosts and verify available toolchains
     python3 bench.py --save          also save the other languages' baselines
     python3 bench.py --runs 5 fib    quick run of one workload
     python3 bench.py --micro         data-structure micro-benchmarks
@@ -17,22 +19,34 @@ and a RUNTIMES entry; the report does not change. All generated files go under b
 
 import argparse
 import json
+import math
 import os
 import platform
+import shutil
 import statistics
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # The suite finds Tork through TORK_ROOT (or --tork-root; sibling ../tork by default).
 ROOT = os.path.abspath(os.environ.get("TORK_ROOT") or os.path.join(HERE, "..", "tork"))
 OUT = os.path.join(HERE, "build")
+BLOOD_BIN = os.environ.get("BLOOD_BIN")
+FTLC_BIN = os.environ.get("FTLC_BIN") or os.environ.get("FTLC")
 # One folder per language: <lang>/workloads/<name>.<ext>.
-WORKLOADS = {n: os.path.join(HERE, n, "workloads") for n in ("luau", "lua", "tork")}
+WORKLOADS = {n: os.path.join(HERE, n, "workloads") for n in ("luau", "lua", "tork", "luajit", "swift", "python", "blood")}
 # Tork is measured against each other language; the languages in
 # REPORT_ONLY get verdicts in parentheses that never fail a run.
 SUBJECT = "tork"
-REPORT_ONLY = {"lua"}
+VM_RUNTIMES = ["luau", "lua", "tork"]
+AOT_WORKLOADS = [
+    "fib", "loops", "mandelbrot", "matmul", "nbody", "nbody_struct",
+    "particles", "spectralnorm", "fannkuch", "binarytrees",
+    "array", "map", "strings", "classes", "sort",
+]
+AOT_RUNTIMES = ["tork-aot", "tork-aot-ftlc", "tork", "luau-native", "luajit", "swift", "python", "blood"]
+REPORT_ONLY = {"lua", "tork-aot", "tork-aot-ftlc", "luau-native", "luajit", "swift", "python", "blood"}
 BASELINES = {"luau": ("luau-0.741", os.path.join(HERE, "luau", "baseline")),
              "lua": ("lua-5.5.1", os.path.join(HERE, "lua", "baseline"))}
 
@@ -132,6 +146,389 @@ def text_size(path):
 def require_tork_root():
     if not os.path.isfile(os.path.join(ROOT, "libtork", "include", "tork.h")):
         sys.exit("Tork checkout not found at %s (set TORK_ROOT or --tork-root to a tork-lang/tork checkout)" % ROOT)
+
+
+def build_luau_native():
+    build_luau()
+    build = os.path.join(OUT, "luau")
+    exe = "luau_native_host.exe" if os.name == "nt" else "luau_native_host"
+    for candidate in (os.path.join(build, exe), os.path.join(build, "Release", exe)):
+        if os.path.exists(candidate):
+            return candidate
+    sys.exit("luau_native_host was not built")
+
+
+def luau_native_size():
+    """Machine-code size of Luau's VM + CodeGen, and with Compiler + Ast."""
+    libs = {}
+    for dirpath, _, files in os.walk(os.path.join(OUT, "luau", "luau")):
+        for f in files:
+            for name in ("Luau.VM", "Luau.CodeGen", "Luau.Compiler", "Luau.Ast"):
+                if f in ("lib%s.a" % name, "%s.lib" % name):
+                    libs[name] = os.path.join(dirpath, f)
+    vm = text_size(libs.get("Luau.VM"))
+    cg = text_size(libs.get("Luau.CodeGen"))
+    rt = (vm + cg) if (vm is not None and cg is not None) else vm
+    full = sum(text_size(libs.get(n)) or 0 for n in ("Luau.VM", "Luau.CodeGen", "Luau.Compiler", "Luau.Ast"))
+    return {"size_runtime": rt, "size_runtime_compiler": full if rt else None}
+
+
+def cc_opt_flags():
+    mach = platform.machine().lower()
+    if platform.system() == "Darwin" and mach in ("arm64", "aarch64"):
+        return ["-O3", "-mcpu=native"]
+    if mach in ("x86_64", "amd64", "aarch64", "arm64"):
+        return ["-O3", "-march=native"]
+    return ["-O3"]
+
+
+def build_luajit():
+    """LuaJIT 2.1 from luajit/src, linked statically into build/luajit/luajit_host."""
+    src = os.path.join(HERE, "luajit", "src", "src")
+    if not os.path.isfile(os.path.join(src, "Makefile")):
+        sys.exit("LuaJIT source not found at %s (run ./scripts/fetch-deps.sh)" % src)
+    build = os.path.join(OUT, "luajit")
+    os.makedirs(build, exist_ok=True)
+    lib = os.path.join(src, "libluajit.a")
+    host_c = os.path.join(HERE, "luajit", "host.c")
+    exe = os.path.join(build, "luajit_host")
+    if not os.path.exists(lib):
+        env = os.environ.copy()
+        if platform.system() == "Darwin":
+            env.setdefault("MACOSX_DEPLOYMENT_TARGET", "15.0")
+        cmd = [
+            "make", "-C", src, "-j", str(os.cpu_count() or 4),
+            "BUILDMODE=static", "XCFLAGS=-DLUAJIT_ENABLE_LUA52COMPAT", "libluajit.a",
+        ]
+        print("+ " + " ".join(cmd), file=sys.stderr)
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, env=env)
+    if not os.path.exists(exe) or os.path.getmtime(host_c) > os.path.getmtime(exe) or os.path.getmtime(lib) > os.path.getmtime(exe):
+        cc = os.environ.get("CC", "cc")
+        cmd = [cc, "-std=c99"] + cc_opt_flags() + ["-I" + src, host_c, lib, "-lm"]
+        if platform.system() != "Darwin":
+            cmd += ["-ldl"]
+        cmd += ["-o", exe]
+        run(cmd)
+    return exe
+
+
+def luajit_size():
+    lib = os.path.join(HERE, "luajit", "src", "src", "libluajit.a")
+    sz = text_size(lib) if os.path.exists(lib) else None
+    return {"size_runtime": sz, "size_runtime_compiler": sz}
+
+
+def tork_aot_artifacts():
+    """Returns (tork_cli, aot_host_o, include_flags, lib_paths) for compiling Tork AOT workloads."""
+    require_tork_root()
+    mk = os.path.join(ROOT, "build", "make")
+    tork_cli = os.path.join(mk, "toolchain", "tork")
+    lib_aot = os.path.join(mk, "native", "libtork_aot.a")
+    lib_tork = os.path.join(mk, "libtork", "libtork.a")
+    if not (os.path.exists(tork_cli) and os.path.exists(lib_aot) and os.path.exists(lib_tork)):
+        run(["make", "-C", ROOT, "all"])
+    inc = [
+        "-I" + os.path.join(ROOT, "libtork", "include"),
+        "-I" + os.path.join(ROOT, "libtork", "src", "vm"),
+        "-I" + os.path.join(ROOT, "libtork", "src", "bytecode"),
+    ]
+    bat_names = ("math", "foundation", "concurrency", "logging", "io", "system", "inspect", "testing")
+    libs = [lib_aot]
+    for b in bat_names:
+        inc.append("-I" + os.path.join(ROOT, "batteries", b, "include"))
+        a = os.path.join(mk, "batteries", "libtork_%s.a" % b)
+        if os.path.exists(a):
+            libs.append(a)
+    libs.append(lib_tork)
+    aot_dir = os.path.join(OUT, "tork-aot")
+    os.makedirs(aot_dir, exist_ok=True)
+    host_c = os.path.join(HERE, "tork", "aot_host.c")
+    host_o = os.path.join(aot_dir, "aot_host.o")
+    if not os.path.exists(host_o) or os.path.getmtime(host_c) > os.path.getmtime(host_o):
+        cc = os.environ.get("CC", "cc")
+        run([cc, "-std=c99"] + cc_opt_flags() + inc + ["-c", host_c, "-o", host_o])
+    return tork_cli, host_o, inc, libs
+
+
+def build_tork_aot():
+    return tork_aot_artifacts()
+
+
+def tork_aot_size():
+    mk = os.path.join(ROOT, "build", "make")
+    aot = text_size(os.path.join(mk, "native", "libtork_aot.a"))
+    lib = os.path.join(mk, "libtork", "libtork.a")
+    if not os.path.exists(lib) or os.name == "nt":
+        return {"size_runtime": aot, "size_runtime_compiler": None}
+    out = subprocess.run(["size", lib], capture_output=True, text=True).stdout
+    runtime = compiler = 0
+    for line in out.splitlines()[1:]:
+        cols = line.split()
+        if not cols or not cols[0].isdigit():
+            continue
+        member = line[line.rfind("(") + 1:line.rfind(")")]
+        if member.startswith("tkc_"):
+            compiler += int(cols[0])
+        else:
+            runtime += int(cols[0])
+    rt = runtime + (aot or 0)
+    return {"size_runtime": rt, "size_runtime_compiler": rt + compiler}
+
+
+def compile_tork_aot(host_info, w, path, level):
+    tork_cli, host_o, inc, libs = host_info
+    wdir = os.path.join(OUT, "tork-aot", "%s_O%s" % (w, level))
+    os.makedirs(wdir, exist_ok=True)
+    exe = os.path.join(wdir, w)
+    cc = os.environ.get("CC", "cc")
+    t0 = time.perf_counter_ns()
+    p1 = subprocess.run([tork_cli, "build", "--aot", "-O", str(level), "--strip", "--interrupts=off", "--emit-c", wdir, path],
+                        capture_output=True, text=True)
+    if p1.returncode != 0:
+        sys.exit("tork-aot emit-c failed for %s: %s" % (w, (p1.stderr or p1.stdout).strip()))
+    c_files = sorted(os.path.join(wdir, f) for f in os.listdir(wdir) if f.startswith("mod_") and f.endswith(".c"))
+    if not c_files:
+        sys.exit("tork-aot produced no mod_*.c for %s in %s" % (w, wdir))
+    cmd = [cc, "-std=c99"] + cc_opt_flags() + ["-I" + wdir] + inc + [host_o] + c_files + libs + ["-lm", "-lpthread", "-o", exe]
+    p2 = subprocess.run(cmd, capture_output=True, text=True)
+    if p2.returncode != 0:
+        sys.exit("tork-aot cc failed for %s: %s" % (w, (p2.stderr or p2.stdout).strip()))
+    compile_ns = time.perf_counter_ns() - t0
+    return {
+        "exe": exe,
+        "compile": {
+            "compile_ns": compile_ns,
+            "compile_peak": None,
+            "bytecode_size": text_size(exe),
+            "load_ns": None,
+            "load_bytes": None,
+        },
+        "has_state": True,
+    }
+
+
+def resolve_ftlc():
+    cands = []
+    if FTLC_BIN:
+        cands.append(FTLC_BIN)
+    cands.append(os.path.join(HERE, "ftlc", "toolchain", "bin", "ftlc"))
+    w = shutil.which("ftlc")
+    if w:
+        cands.append(w)
+    cands.append(os.path.expanduser("~/.ftlc/bin/ftlc"))
+    for p in cands:
+        if p and os.path.isfile(p) and os.access(p, os.X_OK):
+            return p
+    return None
+
+
+def build_tork_aot_ftlc():
+    """Precompiles Tork AOT runtime objects with FTLC once so per-workload builds match tork-aot."""
+    require_tork_root()
+    ftlc = resolve_ftlc()
+    if not ftlc:
+        sys.exit("ftlc not found (run ./scripts/fetch-deps.sh --only ftlc or pass --ftlc-bin)")
+    mk = os.path.join(ROOT, "build", "make")
+    tork_cli = os.path.join(mk, "toolchain", "tork")
+    stdlib_c = os.path.join(mk, "libtork", "stdlib_table.c")
+    if not (os.path.exists(tork_cli) and os.path.exists(stdlib_c)):
+        run(["make", "-C", ROOT, "all"])
+    inc = [
+        "-I" + os.path.join(ROOT, "libtork", "include"),
+        "-I" + os.path.join(ROOT, "libtork", "src", "vm"),
+        "-I" + os.path.join(ROOT, "libtork", "src", "bytecode"),
+        "-I" + os.path.join(ROOT, "toolchain", "native", "runtime"),
+    ]
+    bat_names = ("math", "foundation", "concurrency", "logging")
+    for b in bat_names:
+        inc.append("-I" + os.path.join(ROOT, "batteries", b, "include"))
+
+    obj_dir = os.path.join(OUT, "tork-aot-ftlc", "objs")
+    os.makedirs(obj_dir, exist_ok=True)
+
+    # Collect runtime C sources (identical coverage to tork-aot: host + rt + libtork + 4 batteries).
+    plain_srcs = [
+        os.path.join(HERE, "tork", "aot_host.c"),
+        os.path.join(ROOT, "toolchain", "native", "runtime", "tork_aot_rt.c"),
+        stdlib_c,
+    ]
+    for sub in (
+        os.path.join(ROOT, "libtork", "src", "vm"),
+        os.path.join(ROOT, "libtork", "src", "lib"),
+        os.path.join(ROOT, "libtork", "src", "compiler"),
+    ):
+        for fn in sorted(os.listdir(sub)):
+            if fn.endswith(".c"):
+                plain_srcs.append(os.path.join(sub, fn))
+    for b in bat_names:
+        ndir = os.path.join(ROOT, "batteries", b, "native")
+        if os.path.isdir(ndir):
+            for fn in sorted(os.listdir(ndir)):
+                if fn.endswith(".c"):
+                    plain_srcs.append(os.path.join(ndir, fn))
+
+    emb_srcs = []
+    for b in bat_names:
+        ec = os.path.join(mk, "batteries", b, "embedded.c")
+        if os.path.exists(ec):
+            emb_srcs.append((b, ec))
+
+    # Track newest mtime of sources, tork_aot.h, and ftlc binary itself.
+    dep_mtime = max(
+        [os.path.getmtime(ftlc), os.path.getmtime(os.path.join(ROOT, "toolchain", "native", "runtime", "tork_aot.h"))]
+        + [os.path.getmtime(s) for s in plain_srcs]
+        + [os.path.getmtime(ec) for _, ec in emb_srcs]
+    )
+    plain_objs = [os.path.join(obj_dir, os.path.splitext(os.path.basename(s))[0] + ".o") for s in plain_srcs]
+    emb_objs = [os.path.join(obj_dir, "embedded_%s.o" % b) for b, _ in emb_srcs]
+    all_objs = plain_objs + emb_objs
+
+    need_rebuild = any((not os.path.exists(o)) or os.path.getmtime(o) < dep_mtime for o in all_objs)
+    if need_rebuild:
+        for o in all_objs:
+            if os.path.exists(o):
+                os.remove(o)
+        cmd = [ftlc, "-std=c99", "-O3", "-c"] + inc + plain_srcs
+        print("+ " + " ".join(cmd[:6]) + " ... (%d runtime .c files)" % len(plain_srcs), file=sys.stderr)
+        p = subprocess.run(cmd, cwd=obj_dir, capture_output=True, text=True)
+        if p.returncode != 0:
+            sys.exit("tork-aot-ftlc runtime build failed: %s" % (p.stderr or p.stdout).strip())
+        for (b, ec), eo in zip(emb_srcs, emb_objs):
+            p = subprocess.run([ftlc, "-std=c99", "-O3", "-c"] + inc + [ec, "-o", eo],
+                               capture_output=True, text=True)
+            if p.returncode != 0:
+                sys.exit("tork-aot-ftlc embedded %s build failed: %s" % (b, (p.stderr or p.stdout).strip()))
+    return tork_cli, ftlc, inc, all_objs
+
+
+def compile_tork_aot_ftlc(host_info, w, path, level):
+    tork_cli, ftlc, inc, objs = host_info
+    wdir = os.path.join(OUT, "tork-aot-ftlc", "%s_O%s" % (w, level))
+    os.makedirs(wdir, exist_ok=True)
+    exe = os.path.join(wdir, w)
+    t0 = time.perf_counter_ns()
+    p1 = subprocess.run([tork_cli, "build", "--aot", "-O", str(level), "--strip", "--interrupts=off", "--emit-c", wdir, path],
+                        capture_output=True, text=True)
+    if p1.returncode != 0:
+        sys.exit("tork-aot-ftlc emit-c failed for %s: %s" % (w, (p1.stderr or p1.stdout).strip()))
+    c_files = sorted(os.path.join(wdir, f) for f in os.listdir(wdir) if f.startswith("mod_") and f.endswith(".c"))
+    if not c_files:
+        sys.exit("tork-aot-ftlc produced no mod_*.c for %s in %s" % (w, wdir))
+    cmd = [ftlc, "-std=c99", "-O3", "-I" + wdir] + inc + c_files + objs + ["-lm", "-lpthread", "-o", exe]
+    p2 = subprocess.run(cmd, capture_output=True, text=True)
+    if p2.returncode != 0:
+        sys.exit("tork-aot-ftlc compile failed for %s: %s" % (w, (p2.stderr or p2.stdout).strip()))
+    compile_ns = time.perf_counter_ns() - t0
+    return {
+        "exe": exe,
+        "compile": {
+            "compile_ns": compile_ns,
+            "compile_peak": None,
+            "bytecode_size": text_size(exe),
+            "load_ns": None,
+            "load_bytes": None,
+        },
+        "has_state": True,
+    }
+
+
+def resolve_swiftc():
+    return shutil.which("swiftc")
+
+
+def build_swift():
+    swiftc = resolve_swiftc()
+    if not swiftc:
+        sys.exit("swiftc not found in PATH")
+    os.makedirs(os.path.join(OUT, "swift", "bin"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "swift", "module-cache"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "tmp"), exist_ok=True)
+    return swiftc
+
+
+def compile_swift(swiftc, w, path, _level):
+    exe = os.path.join(OUT, "swift", "bin", w)
+    harness = os.path.join(HERE, "swift", "harness.swift")
+    mcache = os.path.realpath(os.path.join(OUT, "swift", "module-cache"))
+    tmpdir = os.path.realpath(os.path.join(OUT, "tmp"))
+    env = os.environ.copy()
+    env["TMPDIR"] = tmpdir
+    t0 = time.perf_counter_ns()
+    p = subprocess.run(
+        [swiftc, "-O", "-whole-module-optimization", "-parse-as-library", "-module-cache-path", mcache, harness, path, "-o", exe],
+        capture_output=True, text=True, env=env,
+    )
+    if p.returncode != 0:
+        sys.exit("swiftc failed for %s: %s" % (w, (p.stderr or p.stdout).strip()))
+    compile_ns = time.perf_counter_ns() - t0
+    return {
+        "exe": exe,
+        "compile": {
+            "compile_ns": compile_ns,
+            "compile_peak": None,
+            "bytecode_size": text_size(exe),
+            "load_ns": None,
+            "load_bytes": None,
+        },
+        "has_state": False,
+    }
+
+
+def build_python():
+    return [sys.executable, "-O", os.path.join(HERE, "python", "host.py")]
+
+
+def resolve_blood():
+    for candidate in (BLOOD_BIN, os.environ.get("BLOOD_BIN"),
+                      os.path.join(HERE, "blood", "toolchain", "blood"),
+                      shutil.which("blood")):
+        if candidate and os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            return os.path.realpath(candidate)
+    return None
+
+
+def build_blood():
+    exe = resolve_blood()
+    if not exe:
+        sys.exit("blood compiler not found (run ./scripts/fetch-deps.sh or pass --blood-bin)")
+    os.makedirs(os.path.join(OUT, "blood", "bin"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "blood", "cache"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "tmp"), exist_ok=True)
+    return exe
+
+
+def compile_blood(blood_bin, w, _path, _level):
+    exe = os.path.realpath(os.path.join(OUT, "blood", "bin", w))
+    db = os.path.realpath(os.path.join(OUT, "blood", "db"))
+    cache = os.path.realpath(os.path.join(OUT, "blood", "cache"))
+    tmpdir = os.path.realpath(os.path.join(OUT, "tmp"))
+    env = os.environ.copy()
+    env["XDG_CACHE_HOME"] = cache
+    env["TMPDIR"] = tmpdir
+    env["BLOOD_CPU"] = "native"
+    t0 = time.perf_counter_ns()
+    p = subprocess.run(
+        [blood_bin, "--db", db, "build", "bench.%s.main" % w, "--release", "--opt", "3", "--lto", "thin", "-o", exe],
+        cwd=os.path.join(HERE, "blood"), capture_output=True, text=True, env=env,
+    )
+    if p.returncode != 0:
+        sys.exit("blood build failed for %s: %s" % (w, (p.stderr or p.stdout).strip()))
+    compile_ns = time.perf_counter_ns() - t0
+    return {
+        "exe": exe,
+        "compile": {
+            "compile_ns": compile_ns,
+            "compile_peak": None,
+            "bytecode_size": text_size(exe),
+            "load_ns": None,
+            "load_bytes": None,
+        },
+        "has_state": False,
+    }
+
+
+def no_size():
+    return {"size_runtime": None, "size_runtime_compiler": None}
 
 
 def build_tork():
@@ -542,10 +939,36 @@ RUNTIMES = {
     # name: how to build its host, workload extension, compiler levels to try.
     # The reference is the faster level per workload.
     "luau": {"build": build_luau, "ext": ".luau", "levels": [1, 2], "size": luau_size},
+    "luau-native": {"build": build_luau_native, "ext": ".luau", "levels": [2], "size": luau_native_size},
     # One compiler level; the host ignores it.
     "lua": {"build": build_lua, "ext": ".lua", "levels": [0], "size": lua_size},
+    "luajit": {"build": build_luajit, "ext": ".lua", "levels": [0], "size": luajit_size, "has_gc": False},
     "tork": {"build": build_tork_host, "ext": ".tork", "levels": [1, 2], "size": tork_size},
+    "tork-aot": {"build": build_tork_aot, "compile": compile_tork_aot, "ext": ".tork", "levels": [2], "size": tork_aot_size},
+    "tork-aot-ftlc": {"build": build_tork_aot_ftlc, "compile": compile_tork_aot_ftlc, "ext": ".tork", "levels": [2], "size": no_size, "available": lambda: resolve_ftlc() is not None},
+    "swift": {"build": build_swift, "compile": compile_swift, "ext": ".swift", "levels": [0], "size": no_size, "has_gc": False, "available": lambda: resolve_swiftc() is not None},
+    "python": {"build": build_python, "ext": ".py", "levels": [0], "size": no_size},
+    "blood": {"build": build_blood, "compile": compile_blood, "ext": ".blood", "levels": [0], "size": no_size, "has_gc": False, "available": lambda: resolve_blood() is not None},
 }
+
+
+def find_workload(runtime, w):
+    ext = RUNTIMES[runtime]["ext"]
+    if runtime in ("tork", "tork-aot", "tork-aot-ftlc"):
+        dirs = [os.path.join(HERE, "tork", "workloads"), os.path.join(HERE, "tork", "aot_workloads")]
+    elif runtime in ("luau", "luau-native"):
+        dirs = [os.path.join(HERE, "luau", "workloads"), os.path.join(HERE, "luau", "aot_workloads")]
+    elif runtime == "lua":
+        dirs = [os.path.join(HERE, "lua", "workloads"), os.path.join(HERE, "lua", "aot_workloads")]
+    elif runtime == "luajit":
+        dirs = [os.path.join(HERE, "luajit", "workloads"), os.path.join(HERE, "lua", "workloads"), os.path.join(HERE, "lua", "aot_workloads")]
+    else:
+        dirs = [WORKLOADS[runtime]]
+    for d in dirs:
+        p = os.path.join(d, w + ext)
+        if os.path.exists(p):
+            return p
+    return None
 
 
 def run(cmd):
@@ -554,9 +977,23 @@ def run(cmd):
 
 
 def measure(host, args):
-    out = subprocess.run([host] + args, capture_output=True, text=True)
+    cmd = (host if isinstance(host, list) else [host]) + args
+    if args and args[0] == "mem" and hasattr(os, "wait4"):
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        stdout, stderr = proc.communicate()
+        # Fallback: Popen.communicate already reaped pid; capture ru_maxrss via a separate wait4 only if needed.
+        if proc.returncode != 0:
+            sys.exit("%s failed: %s" % (" ".join(cmd), (stderr or stdout).strip()))
+        res = json.loads(stdout)
+        if res.get("heap_peak") is None:
+            proc2 = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            _, status, ru = os.wait4(proc2.pid, 0)
+            if os.waitstatus_to_exitcode(status) == 0:
+                res["heap_peak"] = ru.ru_maxrss if platform.system() == "Darwin" else ru.ru_maxrss * 1024
+        return res
+    out = subprocess.run(cmd, capture_output=True, text=True)
     if out.returncode != 0:
-        sys.exit("%s %s failed: %s" % (host, " ".join(args), out.stderr.strip()))
+        sys.exit("%s failed: %s" % (" ".join(cmd), (out.stderr or out.stdout).strip()))
     return json.loads(out.stdout)
 
 
@@ -569,17 +1006,47 @@ def summarize(samples):
     return {"median": med, "noise": (mad / med) if med else 0.0}
 
 
-def measure_workload(combos, runs):
+def measure_workload(w, combos, runs, verify_parity=False, aot_mode=False):
     """All metrics of one workload for every (runtime, host, path, level)
     combination. Runs alternate between the combinations, so drift of the
     machine affects every runtime alike. Returns {(runtime, level): (metrics,
     result)}; checks that each combination's results agree."""
-    samples = {(c[0], c[3]): {} for c in combos}
-    results = {(c[0], c[3]): set() for c in combos}
+    prepared = []
+    for name, host, path, level in combos:
+        comp_fn = RUNTIMES[name].get("compile")
+        if comp_fn is not None:
+            art = comp_fn(host, w, path, level)
+            prepared.append((name, art["exe"], path, level, art["compile"]))
+        else:
+            prepared.append((name, host, path, level, None))
+
+    samples = {(c[0], c[3]): {} for c in prepared}
+    results = {(c[0], c[3]): set() for c in prepared}
     for mode, names in list(MODES.items()):
-        for _ in range(runs):
-            for name, host, path, level in combos:
-                r = measure(host, [mode, path, str(level)])
+        mode_runs = min(runs, 3) if (aot_mode and mode in ("mem", "gc")) else runs
+        if mode == "compile":
+            # Compiled AOT runtimes already timed compilation once above.
+            for name, host, path, level, precomp in prepared:
+                if precomp is not None:
+                    for n in names:
+                        samples[(name, level)].setdefault(n, []).append(precomp[n])
+            interp = [c for c in prepared if c[4] is None]
+            if not interp:
+                continue
+            for _ in range(mode_runs):
+                for name, host, path, level, _ in interp:
+                    r = measure(host, [mode, path, str(level)])
+                    for n in names:
+                        samples[(name, level)].setdefault(n, []).append(r[n])
+            continue
+        for _ in range(mode_runs):
+            for name, host, path, level, precomp in prepared:
+                if mode == "gc" and not RUNTIMES[name].get("has_gc", True):
+                    for n in names:
+                        samples[(name, level)].setdefault(n, []).append(None)
+                    continue
+                args = [mode] if precomp is not None else [mode, path, str(level)]
+                r = measure(host, args)
                 if "result" in r:
                     results[(name, level)].add(r["result"])
                 for n in names:
@@ -589,7 +1056,16 @@ def measure_workload(combos, runs):
         if len(results[key]) != 1:
             sys.exit("%s: results differ between runs: %s" % (key, sorted(results[key])))
         out[key] = ({n: summarize(v) for n, v in ms.items()}, next(iter(results[key])))
-    return out
+    if verify_parity and len(out) > 1:
+        def norm(val):
+            s = str(val).strip()
+            if s.endswith(".0"):
+                s = s[:-2]
+            return s
+        by_rt = {k[0]: norm(v[1]) for k, v in out.items()}
+        if len(set(by_rt.values())) != 1:
+            sys.exit("%s: cross-language checksum mismatch: %s" % (w, by_rt))
+    return out, prepared
 
 
 # The pure-Luau JSON reference, fetched at a pinned
@@ -623,20 +1099,26 @@ def json_workload(path):
     return out
 
 
-def measure_all(names, workloads, runs):
+def measure_all(names, workloads, runs, verify_parity=False, aot_mode=False):
     """Every runtime, alternating within each workload."""
     hosts = {n: RUNTIMES[n]["build"]() for n in names}
     data = {n: {"runtime": n, "workloads": {}, "state": {}, "size": RUNTIMES[n]["size"]()} for n in names}
+    aot_state_exe = {}
     for w in workloads:
         combos = []
         for n in names:
-            path = os.path.join(WORKLOADS[n], w + RUNTIMES[n]["ext"])
-            if os.path.exists(path):
-                if w == "json" and n in ("luau", "lua"):
+            path = find_workload(n, w)
+            if path:
+                if w == "json" and n in ("luau", "luau-native", "lua", "luajit"):
                     path = json_workload(path)
                 combos += [(n, hosts[n], path, level) for level in RUNTIMES[n]["levels"]]
+        if not combos:
+            continue
         print("workload %s" % w, file=sys.stderr)
-        res = measure_workload(combos, runs)
+        res, prepared = measure_workload(w, combos, runs, verify_parity=verify_parity, aot_mode=aot_mode)
+        for name, exe, _, _, precomp in prepared:
+            if precomp is not None and name not in aot_state_exe:
+                aot_state_exe[name] = exe
         for n in names:
             best = None
             for (rn, level), (metrics, result) in res.items():
@@ -649,7 +1131,13 @@ def measure_all(names, workloads, runs):
     samples = {n: {m: [] for m in STATE_METRICS} for n in names}
     for _ in range(runs):
         for n in names:
-            r = measure(hosts[n], ["state"])
+            if RUNTIMES[n].get("compile") is not None:
+                if n in ("tork-aot", "tork-aot-ftlc") and n in aot_state_exe:
+                    r = measure(aot_state_exe[n], ["state"])
+                else:
+                    r = {m: None for m in STATE_METRICS}
+            else:
+                r = measure(hosts[n], ["state"])
             for m in STATE_METRICS:
                 samples[n][m].append(r[m])
     for n in names:
@@ -694,12 +1182,12 @@ UNGATED = {"finalizers": {"heap_peak", "alloc_total", "heap_live", "gc_pause_max
            "map": {"gc_total_ns"}, "nbody": {"alloc_total"}, "records": {"heap_peak"}}
 
 
-def report(all_data):
-    """One row per metric: Tork's figure, then each other language's with
-    Tork's verdict against it. Returns True when a gated verdict fails."""
-    subject = all_data[SUBJECT]
-    others = [d for n, d in all_data.items() if n != SUBJECT]
-    header = ["workload", "metric", SUBJECT, "noise"]
+def report(all_data, subject_name=SUBJECT):
+    """One row per metric: subject's figure, then each other language's with
+    subject's verdict against it. Returns True when a gated verdict fails."""
+    subject = all_data[subject_name]
+    others = [d for n, d in all_data.items() if n != subject_name]
+    header = ["workload", "metric", subject_name, "noise"]
     for o in others:
         header += [o["runtime"], "noise", "verdict"]
     rows = []
@@ -713,7 +1201,7 @@ def report(all_data):
                 row += ["-", "", ""]
                 continue
             v = verdict(metric, r, t)
-            if not gated or o in REPORT_ONLY:
+            if not gated or o in REPORT_ONLY or subject_name in REPORT_ONLY:
                 v = "(%s)" % v
             else:
                 worse = worse or v in ("WORSE", "NOISY")
@@ -721,7 +1209,7 @@ def report(all_data):
         rows.append(row)
 
     for w, best in subject["workloads"].items():
-        levels = ["%s -O%s" % (SUBJECT, best["level"])] + [
+        levels = ["%s -O%s" % (subject_name, best["level"])] + [
             "%s -O%s" % (o["runtime"], o["workloads"][w]["level"]) for o in others
             if w in o["workloads"] and o["runtime"] not in REPORT_ONLY]
         label = "%s (%s)" % (w, ", ".join(levels))
@@ -757,11 +1245,141 @@ def report(all_data):
     return worse
 
 
+def cpu_model():
+    try:
+        if platform.system() == "Darwin":
+            out = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"],
+                                 capture_output=True, text=True).stdout.strip()
+            if out:
+                return out
+        elif os.path.exists("/proc/cpuinfo"):
+            for line in open("/proc/cpuinfo"):
+                if line.startswith("model name"):
+                    return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return "%s-%s" % (platform.system().lower(), platform.machine().lower())
+
+
+def write_markdown(all_data, subject_name, path, runs):
+    """Writes a clean Markdown report comparing subject_name against all other runtimes."""
+    subject = all_data[subject_name]
+    others = [n for n in all_data if n != subject_name]
+    workloads = list(subject["workloads"].keys())
+    lines = []
+    lines.append("# Tork AOT Cross-Language Benchmark Results")
+    lines.append("")
+    lines.append("- **Machine:** %s (`%s-%s`)" % (cpu_model(), platform.system().lower(), platform.machine().lower()))
+    lines.append("- **Samples:** %d interleaved runs per mode (median reported)" % runs)
+    lines.append("- **Subject:** `%s`" % subject_name)
+    lines.append("- **Runtimes:** %s" % ", ".join("`%s`" % r for r in all_data.keys()))
+    lines.append("- **Optimization flags (max release per runtime):** `tork-aot` (`tork build --aot -O 2 --strip --interrupts=off` + `cc -std=c99 %s`), `tork-aot-ftlc` (`tork build --aot -O 2 --strip --interrupts=off` + `ftlc -std=c99 -O3`), `tork` (CMake Release, best of `-O1`/`-O2`), `luau-native` (CMake Release, `Luau.CodeGen` + `--!native` `-O2`), `luajit` (LuaJIT 2.1 JIT `-O3` default), `swift` (`swiftc -O -whole-module-optimization`), `python` (`python3 -O`), `blood` (`BLOOD_CPU=native blood build --release --opt 3 --lto thin`)" % " ".join(cc_opt_flags()))
+    lines.append("")
+    lines.append("## Execution Time (ms)")
+    lines.append("")
+    lines.append("Ratios in parentheses are `other / %s`: values `> 1.0x` mean `%s` is faster; values `< 1.0x` mean the other runtime is faster." % (subject_name, subject_name))
+    lines.append("")
+    header = ["Workload", "`%s`" % subject_name] + ["`%s`" % o for o in others]
+    lines.append("| " + " | ".join(header) + " |")
+    lines.append("| " + " | ".join(["---"] + ["---:"] * (len(header) - 1)) + " |")
+
+    ratios = {o: [] for o in others}
+    for w in workloads:
+        sm = subject["workloads"][w]["metrics"]["run_ns"]["median"]
+        row = ["`%s`" % w, "%.2f ms" % (sm / 1e6)]
+        for o in others:
+            od = all_data[o]["workloads"].get(w)
+            if not od or od["metrics"]["run_ns"]["median"] is None:
+                row.append("-")
+                continue
+            om = od["metrics"]["run_ns"]["median"]
+            ratio = om / sm if sm else 0.0
+            if ratio > 0:
+                ratios[o].append(ratio)
+            row.append("%.2f ms (%.2fx)" % (om / 1e6, ratio))
+        lines.append("| " + " | ".join(row) + " |")
+
+    gm_row = ["**Geo-mean ratio**", "**1.00x**"]
+    for o in others:
+        rs = ratios[o]
+        if rs:
+            gm = math.exp(sum(math.log(x) for x in rs) / len(rs))
+            gm_row.append("**%.2fx**" % gm)
+        else:
+            gm_row.append("-")
+    lines.append("| " + " | ".join(gm_row) + " |")
+    lines.append("")
+
+    lines.append("## Peak Memory (Heap / RSS)")
+    lines.append("")
+    lines.append("| " + " | ".join(header) + " |")
+    lines.append("| " + " | ".join(["---"] + ["---:"] * (len(header) - 1)) + " |")
+    for w in workloads:
+        sm = subject["workloads"][w]["metrics"]["heap_peak"]["median"]
+        row = ["`%s`" % w, fmt("heap_peak", sm)]
+        for o in others:
+            od = all_data[o]["workloads"].get(w)
+            om = od["metrics"]["heap_peak"]["median"] if od else None
+            row.append(fmt("heap_peak", om))
+        lines.append("| " + " | ".join(row) + " |")
+    lines.append("")
+
+    lines.append("## Compile Time")
+    lines.append("")
+    lines.append("| " + " | ".join(header) + " |")
+    lines.append("| " + " | ".join(["---"] + ["---:"] * (len(header) - 1)) + " |")
+    for w in workloads:
+        sm = subject["workloads"][w]["metrics"]["compile_ns"]["median"]
+        row = ["`%s`" % w, fmt("compile_ns", sm)]
+        for o in others:
+            od = all_data[o]["workloads"].get(w)
+            om = od["metrics"]["compile_ns"]["median"] if od else None
+            row.append(fmt("compile_ns", om))
+        lines.append("| " + " | ".join(row) + " |")
+    lines.append("")
+
+    lines.append("## Checksum Verification")
+    lines.append("")
+    lines.append("Every runtime produced identical checksums across all %d workloads:" % len(workloads))
+    lines.append("")
+    lines.append("| Workload | Checksum |")
+    lines.append("| --- | --- |")
+    for w in workloads:
+        lines.append("| `%s` | `%s` |" % (w, subject["workloads"][w]["result"]))
+    lines.append("")
+
+    with open(path, "w") as f:
+        f.write("\n".join(lines))
+    print("wrote %s" % path, file=sys.stderr)
+
+
+def prepare_all():
+    """Build all C/C++ measurement hosts and report available toolchains."""
+    os.makedirs(OUT, exist_ok=True)
+    ready = []
+    for name in ("tork", "tork-aot", "luau", "luau-native", "lua", "luajit", "python"):
+        RUNTIMES[name]["build"]()
+        ready.append(name)
+    for opt in ("tork-aot-ftlc", "swift", "blood"):
+        if RUNTIMES[opt]["available"]():
+            RUNTIMES[opt]["build"]()
+            ready.append(opt)
+        else:
+            print("optional runtime not available (skipped): %s" % opt, file=sys.stderr)
+    print("prepared runtimes: %s" % ", ".join(ready), file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("workloads", nargs="*", help="workload names (default: all)")
     ap.add_argument("--runs", type=int, default=15, help="runs per measurement (the gate requires at least 15)")
-    ap.add_argument("--runtimes", help="comma-separated runtimes (default: all)")
+    ap.add_argument("--runtimes", help="comma-separated runtimes (default: luau,lua,tork, or AOT suite with --aot)")
+    ap.add_argument("--subject", help="subject runtime column in report (default: tork, or tork-aot with --aot)")
+    ap.add_argument("--aot", action="store_true", help="run the 15-workload cross-language AOT benchmark suite")
+    ap.add_argument("--prepare", action="store_true", help="build all measurement hosts and verify toolchains")
+    ap.add_argument("--blood-bin", help="path to blood compiler binary (default: $BLOOD_BIN, blood/toolchain/blood, or PATH)")
+    ap.add_argument("--ftlc-bin", help="path to ftlc compiler binary (default: $FTLC_BIN, ftlc/toolchain/bin/ftlc, or PATH)")
+    ap.add_argument("--markdown", help="write a Markdown comparison report to this path")
     ap.add_argument("--save", action="store_true", help="save the reference runtime's results as the baseline")
     ap.add_argument("--micro", action="store_true", help="run the data-structure micro-benchmarks instead")
     ap.add_argument("--front", action="store_true", help="run the lexer and parser benchmarks instead")
@@ -771,11 +1389,18 @@ def main():
     ap.add_argument("--tork-root", help="path to tork-lang/tork checkout (default: $TORK_ROOT or ../tork)")
     ap.add_argument("--out", help="the output folder (default: build/ in this repository)")
     args = ap.parse_args()
-    global ROOT, OUT
+    global ROOT, OUT, BLOOD_BIN, FTLC_BIN
     if args.tork_root:
         ROOT = os.path.abspath(args.tork_root)
     if args.out:
         OUT = os.path.abspath(args.out)
+    if args.blood_bin:
+        BLOOD_BIN = os.path.abspath(args.blood_bin)
+    if args.ftlc_bin:
+        FTLC_BIN = os.path.abspath(args.ftlc_bin)
+    if args.prepare:
+        prepare_all()
+        sys.exit(0)
     if args.check:
         os.makedirs(OUT, exist_ok=True)
         sys.exit(1 if check(args.runs) else 0)
@@ -791,16 +1416,41 @@ def main():
         os.makedirs(OUT, exist_ok=True)
         sys.exit(1 if micro(args.runs) else 0)
 
-    names = args.workloads or sorted(os.path.splitext(f)[0] for f in os.listdir(WORKLOADS[SUBJECT]) if f.endswith(".tork"))
     os.makedirs(OUT, exist_ok=True)
-    all_data = {}
-    runtimes = args.runtimes.split(",") if args.runtimes else list(RUNTIMES)
-    all_data = measure_all(runtimes, names, args.runs)
+    if args.aot:
+        subject_name = args.subject or "tork-aot"
+        names = args.workloads or list(AOT_WORKLOADS)
+        if args.runtimes:
+            runtimes = [r.strip() for r in args.runtimes.split(",") if r.strip()]
+        else:
+            runtimes = []
+            for r in AOT_RUNTIMES:
+                avail = RUNTIMES[r].get("available")
+                if avail is not None and not avail():
+                    print("skipping unavailable runtime: %s" % r, file=sys.stderr)
+                    continue
+                runtimes.append(r)
+        verify_parity = True
+        results_file = "results-aot.json"
+    else:
+        subject_name = args.subject or SUBJECT
+        names = args.workloads or sorted(os.path.splitext(f)[0] for f in os.listdir(WORKLOADS["tork"]) if f.endswith(".tork"))
+        runtimes = [r.strip() for r in args.runtimes.split(",") if r.strip()] if args.runtimes else list(VM_RUNTIMES)
+        verify_parity = False
+        results_file = "results.json"
+
+    for r in runtimes:
+        if r not in RUNTIMES:
+            sys.exit("unknown runtime %r (valid: %s)" % (r, ", ".join(RUNTIMES)))
+    if subject_name not in runtimes:
+        runtimes = [subject_name] + runtimes
+
+    all_data = measure_all(runtimes, names, args.runs, verify_parity=verify_parity, aot_mode=args.aot)
     for name in all_data:
         all_data[name]["runs"] = args.runs
         all_data[name]["machine"] = "%s-%s" % (platform.system().lower(), platform.machine().lower())
 
-    with open(os.path.join(OUT, "results.json"), "w") as f:
+    with open(os.path.join(OUT, results_file), "w") as f:
         json.dump(all_data, f, indent=1)
     if args.save:
         for name, (label, folder) in BASELINES.items():
@@ -812,7 +1462,9 @@ def main():
                 json.dump(all_data[name], f, indent=1)
             print("saved %s" % path, file=sys.stderr)
 
-    worse = report(all_data)
+    worse = report(all_data, subject_name=subject_name)
+    if args.markdown:
+        write_markdown(all_data, subject_name, args.markdown, args.runs)
     sys.exit(1 if worse and len(all_data) > 1 else 0)
 
 

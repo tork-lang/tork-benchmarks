@@ -1,9 +1,10 @@
 # Tork Benchmarks
 
 [Tork](https://github.com/tork-lang/tork) measured against other languages:
-Luau 0.741 and Lua 5.5.1. The gate: Tork is never worse than a compared
-language on any metric. Luau is gated; Lua is report-only for now, so its
-verdicts are shown in parentheses and never fail a run (`REPORT_ONLY` in
+Luau 0.741, Lua 5.5.1, Luau Native (`Luau.CodeGen`), LuaJIT 2.1, Swift,
+Python, and Blood. The VM gate (`python3 bench.py`) keeps Tork VM never
+worse than Luau VM on any gated metric; Lua and all AOT / native / JIT
+comparisons (`--aot` or `--runtimes`) are report-only (`REPORT_ONLY` in
 `bench.py`).
 
 The suite stands on its own in [tork-lang/tork-benchmarks](https://github.com/tork-lang/tork-benchmarks):
@@ -14,36 +15,47 @@ repository.
 
 ## Quick start
 
-Fetch the pinned reference language sources (`luau/src` and `lua/src`, gitignored):
+One-command turnkey setup — checks host tools, downloads all pinned reference
+sources and prebuilt toolchains (`luau/src`, `lua/src`, `luajit/src`,
+`blood/toolchain`, `ftlc/toolchain`, all gitignored), builds Tork, and compiles every
+measurement host into `build/`:
 
 ```sh
-./scripts/fetch-deps.sh
+./scripts/prepare.sh
 ```
+
+(Or fetch dependencies only via `./scripts/fetch-deps.sh`; supports `--force`
+and `--only luau,lua,luajit,blood,ftlc`.)
 
 Run benchmarks:
 
 ```sh
-python3 bench.py                            # all workloads, 15 runs each, Tork against Luau and Lua
-python3 bench.py --save                     # also save the Luau and Lua baselines
-python3 bench.py --runtimes tork,lua fib    # only some runtimes
+python3 bench.py                                          # VM gate: all 32 workloads, 15 runs, Tork VM vs Luau & Lua
+python3 bench.py --aot --markdown results-aot.md          # AOT suite: 15 cross-language workloads (Tork AOT cc & FTLC vs VM, Luau Native, LuaJIT, Swift, Python, Blood)
+python3 bench.py --runtimes tork-aot,tork,luau-native,luajit --subject tork-aot  # all 32 VM workloads + AOT comparisons
+python3 bench.py --save                                   # also save the Luau and Lua baselines
+python3 bench.py --runtimes tork,lua fib                  # only some runtimes
 python3 bench.py --runs 5 fib nbody
-python3 bench.py --micro                    # data-structure micro-benchmarks (all three)
-python3 bench.py --front                    # lexer and parser benchmarks (all three)
-python3 bench.py --embed                    # C round trip, userdata fields, file I/O, hello world, 30 modules (all three)
-python3 bench.py --check                    # tork check against luau-analyze
-python3 bench.py --lsp                      # tork lsp against luau-lsp (downloads a pinned release)
+python3 bench.py --micro                                  # data-structure micro-benchmarks (all three)
+python3 bench.py --front                                  # lexer and parser benchmarks (all three)
+python3 bench.py --embed                                  # C round trip, userdata fields, file I/O, hello world, 30 modules (all three)
+python3 bench.py --check                                  # tork check against luau-analyze
+python3 bench.py --lsp                                    # tork lsp against luau-lsp (downloads a pinned release)
 ```
 
 The type checker and language server modes (`--check`, `--lsp`) compare
 Tork with Luau only: Lua has neither.
 
-The first run builds Luau from `luau/src` and Lua from `lua/src` and the
-measurement hosts into `build/luau`, `build/lua` and `build/tork`. Results go
-to `build/results.json`; `--save` writes
+The first run builds Luau from `luau/src`, Lua from `lua/src`, LuaJIT from
+`luajit/src`, and the measurement hosts into `build/`. VM results go to
+`build/results.json`; `--aot` writes `build/results-aot.json` (and an optional
+Markdown summary with `--markdown <path>`). `--save` writes
 `luau/baseline/luau-0.741-<os>-<arch>.json` and
 `lua/baseline/lua-5.5.1-<os>-<arch>.json`, which are tracked.
 
-See the [current results](results.md) for the full 32-workload comparison.
+See [results.md](results.md) for the 32-workload VM comparison and
+[results-aot.md](results-aot.md) for the 15-workload AOT cross-language
+comparison.
 
 ## Layout
 
@@ -57,22 +69,28 @@ host that speaks the protocol of `luau/host.cpp` and its workloads, and a
 | `micro.h` | the data-structure micro-benchmarks, shared by every micro host |
 | `frontgen.py`, `checkgen.py`, `lspgen.py` | generate the equivalent programs in each language for `--front`, `--check` and `--lsp` |
 | `AGENTS.md` | the benchmark protocol |
-| `tork/` | Tork's hosts: the workload host (`tork_host`, with the batteries registered and a `require` for them), the micro-benchmark and front-end hosts |
-| `tork/workloads/<name>.tork` | the Tork version of each workload; returns a checksum of its own work |
+| `tork/` | Tork's hosts: VM workload host (`tork_host`), AOT host (`aot_host.c`), micro-benchmark and front-end hosts |
+| `tork/workloads/<name>.tork` | the 32 VM-gate workloads; each returns a checksum of its own work |
+| `tork/aot_workloads/<name>.tork` | 4 extra compute & game-loop workloads (`mandelbrot`, `matmul`, `nbody_struct`, `particles`) using `struct` value types and `@forbid(Alloc)` |
 | `tork/io/fileio.tork` | file I/O throughput: IO's `FileHandle` through `tork run`; the script times its own work |
-| `luau/` | the measurement hosts linked with Luau's VM and compiler |
+| `luau/` | measurement hosts linked with Luau's VM, compiler, and `Luau.CodeGen` (`luau_host` and `luau_native_host`) |
 | `luau/src/` | Luau 0.741's source (not tracked) |
-| `luau/workloads/<name>.luau` | the idiomatic Luau version of each workload; each returns a checksum |
+| `luau/workloads/<name>.luau`, `luau/aot_workloads/` | the idiomatic Luau versions (`--!native` on AOT workloads); each returns a checksum |
 | `luau/workloads/geometry.*`, `channels.*`, `logging.*` | for optional Math, Concurrency and Logging: the same code with Luau's `vector` library, channels and groups written over coroutines with `tasks.luau`'s scheduler, an equivalent logger written in Luau |
 | `luau/workloads/json.luau` | JSON decode and encode against Foundation, with rxi/json.lua, which bench.py fetches at a pinned release, checks by SHA-256 and prepends in `build/json/` |
 | `luau/io/fileio.luau` | file I/O through a FILE binding of the same shape in the Luau host |
 | `luau/baseline/` | saved Luau results per machine |
 | `luau/parity.md` | how each Luau feature is written in Tork |
-| `lua/` | the measurement hosts linked with Lua's library (`host.c`, `micro.c`, `front.c`), and its `CMakeLists.txt` |
+| `lua/` | measurement hosts linked with Lua 5.5.1 (`host.c`, `micro.c`, `front.c`), `workloads/`, `aot_workloads/`, and `baseline/` |
 | `lua/src/` | Lua 5.5.1's source (not tracked) |
-| `lua/workloads/<name>.lua` | the idiomatic Lua version of each workload: the Luau one in Lua's spelling, with `{x, y, z}` tables for vectors (`vectors`, `geometry`) and a byte table with bit operations and `string.pack` for buffers (`buffers`), as Lua has neither type |
-| `lua/io/fileio.lua` | file I/O through Lua's own `io` library |
-| `lua/baseline/` | saved Lua results per machine |
+| `luajit/` | LuaJIT 2.1 measurement host (`host.c`) + LuaJIT FFI override for `buffers.lua`; reuses `lua/workloads/` and `lua/aot_workloads/` |
+| `luajit/src/` | LuaJIT 2.1 source at pinned commit (not tracked) |
+| `swift/` | Swift release harness (`harness.swift`) and 15 idiomatic reference workloads (`workloads/*.swift`) compiled with `swiftc -O -whole-module-optimization` |
+| `python/` | CPython host (`host.py`, run with `python3 -O`) and 15 idiomatic reference workloads (`workloads/*.py`) |
+| `blood/` | Blood `v0.0.24` package (`package.blood`, `harness.blood`) and 15 idiomatic reference workloads (`workloads/*.blood`) compiled with `BLOOD_CPU=native blood build --release --opt 3 --lto thin` |
+| `blood/toolchain/` | pinned prebuilt Blood `v0.0.24` binary and `std-store` fetched by `scripts/fetch-deps.sh` (not tracked; override with `--blood-bin` or `$BLOOD_BIN`) |
+| `ftlc/toolchain/` | prebuilt FTLC compiler fetched by `scripts/fetch-deps.sh` for `tork-aot-ftlc` (not tracked; override with `--ftlc-bin` or `$FTLC_BIN`) |
+| `scripts/` | `fetch-deps.sh` (downloads & SHA-256 verifies pinned runtimes) and `prepare.sh` (full turnkey environment setup) |
 
 ## Method
 
@@ -116,6 +134,21 @@ host that speaks the protocol of `luau/host.cpp` and its workloads, and a
   heap and GC figures are shown in parentheses and not gated.
   So are `map`'s GC total time and `records`' peak
   heap, and `nbody`'s `alloc_total`.
+- `--aot` runs the 15-workload cross-language suite (`fib`, `loops`, `mandelbrot`,
+  `matmul`, `nbody`, `nbody_struct`, `particles`, `spectralnorm`, `fannkuch`,
+  `binarytrees`, `array`, `map`, `strings`, `classes`, `sort`) comparing
+  `tork-aot` against `tork`, `luau-native`, `luajit`, `swift`, `python`, and
+  `blood` in each runtime's maximum safe release optimization config:
+  - `tork-aot`: `tork build --aot -O 2` + `cc -std=c99 -O3 -mcpu=native` (or `-march=native`)
+  - `tork`: CMake Release (`-O3`), faster of `-O1` / `-O2`
+  - `luau-native`: CMake Release (`-O3`), `Luau.CodeGen` + `--!native` `-O2`
+  - `luajit`: LuaJIT 2.1 static build with JIT trace compiler (`-O3` default)
+  - `swift`: `swiftc -O -whole-module-optimization`
+  - `blood`: `BLOOD_CPU=native blood build --release --opt 3 --lto thin`
+  - `python`: `python3 -O`
+  Every workload enforces cross-language checksum parity across all runtimes.
+  Optional toolchains (`swift`, `blood`) are skipped automatically if absent
+  unless explicitly named in `--runtimes`.
 - `--micro` compares the allocator, strings and tables
   through each runtime's internal functions (no C API on either side), with
   the same work defined once in `micro.h`; the hosts' checksums must

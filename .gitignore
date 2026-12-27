@@ -3,9 +3,12 @@
 Thumbs.db
 desktop.ini
 
-# Third-party reference language sources (fetched by scripts/fetch-deps.sh, never committed)
+# Third-party reference language sources and toolchains (fetched by scripts/fetch-deps.sh, never committed)
 /luau/src/
 /lua/src/
+/luajit/src/
+/blood/toolchain/
+/ftlc/toolchain/
 
 # Generated hosts, intermediates, and run outputs
 /build/

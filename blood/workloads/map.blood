@@ -1,0 +1,32 @@
+namespace bench.map
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } {
+    bench.harness.run() {
+        let n: u64 = 200_000
+        let keys = Vec.with_capacity<str>(n)
+        for i in 1u64..=n {
+            keys.push("key$i")
+        }
+        let sum: u64 = 0
+        for _ in 0u64..5u64 {
+            let m = Map.new<str, u64>()
+            for i in 0..n {
+                m.insert(keys[i].clone(), i + 1)
+            }
+            for i in 0..n {
+                sum += m.get_str(keys[i]) ?? 0
+            }
+            let h = Map.new<u64, u64>()
+            for i in 1u64..=n {
+                let k = (i.to_f64() * 7.5).to_bits()
+                h.insert(k, i)
+            }
+            for i in 1u64..=n {
+                let k = (i.to_f64() * 7.5).to_bits()
+                sum += h.get(k) ?? 0
+            }
+            m.retain { _k, v => v % 1000 != 0 }
+        }
+        "$sum"
+    }
+}

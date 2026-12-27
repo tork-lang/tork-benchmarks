@@ -23,6 +23,9 @@
 #include "lua.h"
 #include "lualib.h"
 #include "luacode.h"
+#ifdef LUAU_BENCH_NATIVE
+#include "Luau/CodeGen.h"
+#endif
 
 #include <cerrno>
 #include <chrono>
@@ -151,6 +154,10 @@ static lua_State* newState(bool counting)
 {
     lua_State* L = counting ? lua_newstate(countingAlloc, nullptr) : luaL_newstate();
     luaL_openlibs(L);
+#ifdef LUAU_BENCH_NATIVE
+    if (Luau::CodeGen::isSupported())
+        Luau::CodeGen::create(L);
+#endif
     return L;
 }
 
@@ -161,6 +168,10 @@ static void load(lua_State* L, const std::string& bc)
         fprintf(stderr, "load error: %s\n", lua_tostring(L, -1));
         exit(1);
     }
+#ifdef LUAU_BENCH_NATIVE
+    if (Luau::CodeGen::isSupported())
+        Luau::CodeGen::compile(L, -1, 0);
+#endif
 }
 
 static std::string run(lua_State* L)

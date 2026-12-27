@@ -1,0 +1,40 @@
+namespace bench.binarytrees
+
+priv enum Tree {
+    Leaf
+    Node { left: Tree, right: Tree }
+}
+
+priv fn bottom_up(depth: u64) -> Tree {
+    if depth == 0 {
+        .Leaf
+    } else {
+        let d = depth - 1
+        .Node { left: bottom_up(d), right: bottom_up(d) }
+    }
+}
+
+priv fn check(t: Tree) -> u64 {
+    match t {
+        .Leaf => 1
+        .Node { left, right } => 1 + check(left) + check(right)
+    }
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } {
+    bench.harness.run() {
+        let max_depth: u64 = 15
+        let total = check(bottom_up(max_depth + 1))
+        let long_lived = bottom_up(max_depth)
+        let depth: u64 = 4
+        while depth <= max_depth {
+            let iterations: u64 = 1u64 << (max_depth - depth + 4)
+            for _ in 0..iterations {
+                total += check(bottom_up(depth))
+            }
+            depth += 2
+        }
+        total += check(long_lived)
+        "$total"
+    }
+}

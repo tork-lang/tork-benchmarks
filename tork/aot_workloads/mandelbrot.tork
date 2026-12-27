@@ -1,0 +1,31 @@
+// Pure FP64 scalar Mandelbrot set (1000x1000, max 50 iterations, zero GC).
+@forbid(Alloc)
+func mandelbrot(_ size: Double) -> Double {
+    var inside = 0.0
+    let inv = 2.0 / size
+    for y in 0..<size {
+        let ci = y * inv - 1.0
+        for x in 0..<size {
+            let cr = x * inv - 1.5
+            var zr = 0.0
+            var zi = 0.0
+            var escaped = false
+            for _ in 1...50 {
+                let zr2 = zr * zr
+                let zi2 = zi * zi
+                if zr2 + zi2 > 4.0 {
+                    escaped = true
+                    break
+                }
+                zi = 2.0 * zr * zi + ci
+                zr = zr2 - zi2 + cr
+            }
+            if !escaped {
+                inside = inside + 1.0
+            }
+        }
+    }
+    return inside
+}
+
+return mandelbrot(1000.0)

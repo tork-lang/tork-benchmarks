@@ -1,0 +1,30 @@
+namespace bench.strings
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } {
+    bench.harness.run() {
+        let total: u64 = 0
+        for round in 1u64..=40u64 {
+            let parts = Vec.with_capacity<str>(20_000)
+            for i in 1u64..=20_000u64 {
+                let prod = i * round
+                parts.push("item$i:$prod")
+            }
+            let s = std.text.join(parts, ",")
+            total += s.len()
+            let f = Vec.with_capacity<str>(5_000)
+            for i in 1u64..=5_000u64 {
+                let num = std.text.fmt_f64_fixed(i.to_f64() / 3.0, 2)
+                f.push("$i-x-$num")
+            }
+            total += std.text.join(f, "").len()
+            let acc: str = ""
+            for i in 1u64..=2_000u64 {
+                let b = (65 + (i % 26)).to_u8()
+                std.text.push_byte(mut acc, b)
+            }
+            let up = std.text.ascii_upper_str(acc)
+            total += acc.len() + up.len()
+        }
+        "$total"
+    }
+}

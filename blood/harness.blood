@@ -1,0 +1,45 @@
+namespace bench.harness
+
+priv fn escape_json(s: str) -> str {
+    let out: str = ""
+    let bytes: [u8] = s
+    for i in 0..bytes.len() {
+        let b = bytes[i]
+        if b == '"' {
+            out.push("\\\"")
+        } else if b == '\\' {
+            out.push("\\\\")
+        } else if b == '\n' {
+            out.push("\\n")
+        } else if b < 128 {
+            std.text.push_byte(mut out, b)
+        }
+    }
+    out
+}
+
+pub fn run(work: () -> str) needs { std.sys.Stdio, std.sys.Env } {
+    let args = std.os.args()
+    let mode: str = if args.len() > 0 { args[0].clone() } else { "time" }
+    if mode.eq("time") {
+        let t0 = std.perf.now_ns()
+        let res = work()
+        let t1 = std.perf.now_ns()
+        let dt = if t1 >= t0 { t1 - t0 } else { 0 }
+        let esc = escape_json(res)
+        let _ = std.sys.Stdio.write_out("{\"run_ns\":$dt,\"result\":\"$esc\"}\n") ?? ()
+    } else if mode.eq("mem") {
+        let b0 = std.perf.heap_bytes()
+        let res = work()
+        let b1 = std.perf.heap_bytes()
+        let db = if b1 >= b0 { b1 - b0 } else { 0 }
+        let esc = escape_json(res)
+        let _ = std.sys.Stdio.write_out("{\"heap_peak\":null,\"alloc_total\":$db,\"heap_live\":null,\"result\":\"$esc\"}\n") ?? ()
+    } else if mode.eq("gc") {
+        let res = work()
+        let esc = escape_json(res)
+        let _ = std.sys.Stdio.write_out("{\"gc_pause_max_ns\":null,\"gc_total_ns\":null,\"result\":\"$esc\"}\n") ?? ()
+    } else {
+        std.sys.Stdio.eprintln("unknown mode: $mode")
+    }
+}

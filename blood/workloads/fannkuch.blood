@@ -1,0 +1,66 @@
+namespace bench.fannkuch
+
+priv fn fannkuch(n: u64) -> (i64, i64) {
+    let perm = Vec.filled<u64>(n, 0)
+    let perm1 = Vec.with_capacity<u64>(n)
+    for i in 0..n {
+        perm1.push(i)
+    }
+    let count = Vec.filled<u64>(n, 0)
+    let max_flips: i64 = 0
+    let checksum: i64 = 0
+    let sign: i64 = 1
+    let r = n
+    loop {
+        while r != 1 {
+            count[r - 1] = r
+            r -= 1
+        }
+        for i in 0..n {
+            perm[i] = perm1[i]
+        }
+        let flips: i64 = 0
+        let k = perm[0]
+        while k != 0 {
+            let i: u64 = 0
+            let j = k
+            while i < j {
+                let t = perm[i]
+                perm[i] = perm[j]
+                perm[j] = t
+                i += 1
+                j -= 1
+            }
+            flips += 1
+            k = perm[0]
+        }
+        if flips > max_flips {
+            max_flips = flips
+        }
+        checksum += sign * flips
+        sign = -sign
+        loop {
+            if r == n {
+                return (checksum, max_flips)
+            }
+            let first = perm1[0]
+            for i in 0..r {
+                perm1[i] = perm1[i + 1]
+            }
+            perm1[r] = first
+            count[r] -= 1
+            if count[r] > 0 {
+                break
+            }
+            r += 1
+        }
+    }
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } {
+    bench.harness.run() {
+        let (checksum, flips) = fannkuch(9)
+        let res = checksum * 100 + flips
+        "$res"
+    }
+}

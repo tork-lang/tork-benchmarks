@@ -1,0 +1,65 @@
+namespace bench.classes
+
+@derive(Copy)
+priv struct Vec2 {
+    x: f64
+    y: f64
+}
+
+priv fn Vec2.add(a: Vec2, b: Vec2) -> Vec2 {
+    Vec2 { x: a.x + b.x, y: a.y + b.y }
+}
+
+priv fn Vec2.dot(a: Vec2, b: Vec2) -> f64 {
+    a.x * b.x + a.y * b.y
+}
+
+priv enum Shape {
+    Circle { pos: Vec2, hits: f64, r: f64 }
+}
+
+priv fn Shape.hit(mut s: Shape, n: f64) {
+    match s {
+        .Circle { pos, hits, r } => {
+            s = .Circle { pos, hits: hits + n, r }
+        }
+    }
+}
+
+priv fn Shape.area(s: Shape) -> f64 {
+    match s {
+        .Circle { pos: _, hits: _, r } => 3.0 * r * r
+    }
+}
+
+priv fn Shape.hits_val(s: Shape) -> f64 {
+    match s {
+        .Circle { pos: _, hits, r: _ } => hits
+    }
+}
+
+priv fn Shape.pos_val(s: Shape) -> Vec2 {
+    match s {
+        .Circle { pos, hits: _, r: _ } => pos
+    }
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } {
+    bench.harness.run() {
+        let total: f64 = 0.0
+        let origin = Vec2 { x: 1.0, y: 2.0 }
+        for i in 1u64..=1_000_000u64 {
+            let c: Shape = .Circle {
+                pos: Vec2 { x: (i % 7).to_f64(), y: (i % 5).to_f64() }
+                hits: 0.0
+                r: (i % 3).to_f64()
+            }
+            c.hit(2.0)
+            c.hit((i % 4).to_f64())
+            let p = c.pos_val().add(origin)
+            total += c.area() + c.hits_val() + p.dot(origin)
+        }
+        let res = total.to_i64()
+        "$res"
+    }
+}

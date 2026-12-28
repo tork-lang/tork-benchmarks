@@ -106,6 +106,12 @@ def rerun_text(meta):
     return ", ".join("`%s`" % w for w in meta.get("rerun", [])) or "none"
 
 
+def commits(meta, ameta):
+    """The Tork commit of both parts, or of each."""
+    a, b = ("commit `%s`%s" % (m["tork_commit"], " with uncommitted changes" if m["tork_modified"] else "") for m in (meta, ameta))
+    return a if a == b else "without AOT: %s; with AOT: %s" % (a, b)
+
+
 def main_report():
     meta, vm = load("results.json")
     ameta, aot = load("results-aot.json")
@@ -125,7 +131,7 @@ def main_report():
            "- **[Are these numbers right?](#are-these-numbers-right)** compares them with the real commands.", ""]
     out += ["| Measured | |", "|---|---|",
             "| Date and machine | %s, %s, %s |" % (meta["date"], meta["cpu"], meta["os"]),
-            "| Tork | %s, commit `%s`%s |" % (v["tork"], meta["tork_commit"], " with uncommitted changes" if meta["tork_modified"] else ""),
+            "| Tork | %s, %s |" % (v["tork"], commits(meta, ameta)),
             "| Others | Luau %s, Lua %s, LuaJIT %s, %s, Python %s, %s |" % (v["luau"], v["lua"], v["luajit"], v["swift"], v["python"], v["blood"]),
             "| C compiler | %s |" % v["cc"],
             "| Runs | %d for each run time, %d for memory; tables show the median |" % (counts["run_ns"], counts["heap_peak"]),

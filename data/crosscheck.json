@@ -5,11 +5,11 @@
   "machine": "darwin-arm64",
   "os": "Darwin 25.6.0",
   "load_average": [
-   3.39,
-   4.29,
-   4.54
+   4.52,
+   4.14,
+   4.56
   ],
-  "tork_commit": "108575a",
+  "tork_commit": "0772b27",
   "tork_modified": false,
   "versions": {
    "tork": "0.3.0",
@@ -28,1128 +28,1128 @@
   {
    "column": "tork",
    "workload": "alloc",
-   "harness_ms": 268.390417,
-   "command_ms": 276.32612500019604,
+   "harness_ms": 263.279917,
+   "command_ms": 272.68754100077786,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "array",
-   "harness_ms": 266.523458,
-   "command_ms": 264.700833000461,
+   "harness_ms": 263.5505,
+   "command_ms": 263.63024999955087,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "binarytrees",
-   "harness_ms": 364.017875,
-   "command_ms": 365.68879100013874,
+   "harness_ms": 339.728667,
+   "command_ms": 345.6981250001263,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "buffers",
-   "harness_ms": 111.566458,
-   "command_ms": 112.95570800029964,
+   "harness_ms": 106.081334,
+   "command_ms": 108.35174999920127,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "builtins",
-   "harness_ms": 389.113542,
-   "command_ms": 382.6603329998761,
+   "harness_ms": 379.676333,
+   "command_ms": 381.6629160010052,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "calls",
-   "harness_ms": 255.462708,
-   "command_ms": 248.3501670012629,
+   "harness_ms": 255.671833,
+   "command_ms": 250.2722499993979,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "channels",
-   "harness_ms": 28.901833,
-   "command_ms": 30.95399899939366,
+   "harness_ms": 28.248875,
+   "command_ms": 28.78233399860619,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "classes",
-   "harness_ms": 312.153375,
-   "command_ms": 313.3213750006689,
+   "harness_ms": 309.107292,
+   "command_ms": 316.0407919986028,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "closures",
-   "harness_ms": 153.658333,
-   "command_ms": 150.39008399980958,
+   "harness_ms": 148.804166,
+   "command_ms": 146.25866599999426,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "coroutines",
-   "harness_ms": 200.418875,
-   "command_ms": 199.3051249992277,
+   "harness_ms": 189.018584,
+   "command_ms": 184.40629199903924,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "dispatch",
-   "harness_ms": 137.558792,
-   "command_ms": 138.40662499933387,
+   "harness_ms": 129.807291,
+   "command_ms": 132.54812500053959,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "fannkuch",
-   "harness_ms": 171.899,
-   "command_ms": 170.8230830008688,
+   "harness_ms": 164.7295,
+   "command_ms": 172.62870800004748,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "fib",
-   "harness_ms": 152.8155,
-   "command_ms": 153.13133299969195,
+   "harness_ms": 147.338292,
+   "command_ms": 147.52016700003878,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "finalizers",
-   "harness_ms": 29.184084,
-   "command_ms": 28.707082999972044,
+   "harness_ms": 27.786792,
+   "command_ms": 28.436166001483798,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "geometry",
-   "harness_ms": 23.964833,
-   "command_ms": 24.028708001424093,
+   "harness_ms": 23.382791,
+   "command_ms": 23.315667000133544,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "json",
-   "harness_ms": 12.766459,
-   "command_ms": 13.2926669994049,
+   "harness_ms": 12.736375,
+   "command_ms": 12.972582999282167,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "logging",
-   "harness_ms": 46.988833,
-   "command_ms": 47.92454199923668,
+   "harness_ms": 46.337042,
+   "command_ms": 47.61629200038442,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "loops",
-   "harness_ms": 247.776916,
-   "command_ms": 248.09499999901163,
+   "harness_ms": 250.868042,
+   "command_ms": 249.958708000122,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "map",
-   "harness_ms": 251.031959,
-   "command_ms": 259.86979200024507,
+   "harness_ms": 240.269125,
+   "command_ms": 247.92362500011222,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "methods",
-   "harness_ms": 377.539959,
-   "command_ms": 379.00037500003236,
+   "harness_ms": 376.827959,
+   "command_ms": 375.0620409991825,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "named",
-   "harness_ms": 606.055459,
-   "command_ms": 609.8368749990186,
+   "harness_ms": 597.475292,
+   "command_ms": 606.7373749992839,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "nbody",
-   "harness_ms": 525.502834,
-   "command_ms": 525.8377910013223,
+   "harness_ms": 525.118417,
+   "command_ms": 530.1209999997809,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "operators",
-   "harness_ms": 415.567083,
-   "command_ms": 415.8994579993305,
+   "harness_ms": 417.834458,
+   "command_ms": 425.6904579997354,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "patterns",
-   "harness_ms": 92.983292,
-   "command_ms": 93.86437500143074,
+   "harness_ms": 93.755916,
+   "command_ms": 98.06487499918148,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "records",
-   "harness_ms": 249.768916,
-   "command_ms": 253.8905830006115,
+   "harness_ms": 247.004,
+   "command_ms": 252.42904199876648,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "sort",
-   "harness_ms": 384.515666,
-   "command_ms": 390.7411250002042,
+   "harness_ms": 379.077542,
+   "command_ms": 383.4868750000169,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "spectralnorm",
-   "harness_ms": 395.621958,
-   "command_ms": 375.3288749994681,
+   "harness_ms": 398.503291,
+   "command_ms": 372.3549579990504,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "strings",
-   "harness_ms": 240.086584,
-   "command_ms": 241.4227919998666,
+   "harness_ms": 237.73025,
+   "command_ms": 236.16887499883887,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "tasks",
-   "harness_ms": 24.43425,
-   "command_ms": 24.784458999420167,
+   "harness_ms": 23.951292,
+   "command_ms": 25.597292000384186,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "tryfail",
-   "harness_ms": 25.120834,
-   "command_ms": 25.41683399977046,
+   "harness_ms": 24.727791,
+   "command_ms": 25.05333299995982,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "trysuccess",
-   "harness_ms": 76.457791,
-   "command_ms": 77.04283299972303,
+   "harness_ms": 76.173458,
+   "command_ms": 76.90924999951676,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork",
    "workload": "vectors",
-   "harness_ms": 13.396542,
-   "command_ms": 13.408416998572648,
+   "harness_ms": 13.42475,
+   "command_ms": 13.323167000635294,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "alloc",
-   "harness_ms": 275.870125,
-   "command_ms": 276.73470833360625,
+   "harness_ms": 275.392833,
+   "command_ms": 275.54441666688945,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "array",
-   "harness_ms": 255.262,
-   "command_ms": 255.21454166664626,
+   "harness_ms": 254.57,
+   "command_ms": 254.40887500008103,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "binarytrees",
-   "harness_ms": 366.717458,
-   "command_ms": 366.6866250005114,
+   "harness_ms": 364.597417,
+   "command_ms": 366.0037083336647,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "buffers",
-   "harness_ms": 34.699333,
-   "command_ms": 34.65716666687513,
+   "harness_ms": 34.705417,
+   "command_ms": 34.71533333322441,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "builtins",
-   "harness_ms": 126.71775,
-   "command_ms": 128.27950000064448,
+   "harness_ms": 124.664583,
+   "command_ms": 124.71258333243895,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "calls",
-   "harness_ms": 142.217083,
-   "command_ms": 142.72033333327272,
+   "harness_ms": 138.055875,
+   "command_ms": 138.46870833185676,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "channels",
-   "harness_ms": 35.16675,
-   "command_ms": 34.97220833378378,
+   "harness_ms": 34.464875,
+   "command_ms": 34.31783333326166,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "classes",
-   "harness_ms": 422.477375,
-   "command_ms": 419.52800000035495,
+   "harness_ms": 413.990459,
+   "command_ms": 414.45229166674835,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "closures",
-   "harness_ms": 134.311667,
-   "command_ms": 132.92291666584788,
+   "harness_ms": 134.203667,
+   "command_ms": 133.54941666693776,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "coroutines",
-   "harness_ms": 161.933958,
-   "command_ms": 160.74712499903399,
+   "harness_ms": 167.31125,
+   "command_ms": 166.3624583325145,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "dispatch",
-   "harness_ms": 300.996583,
-   "command_ms": 302.9353749989241,
+   "harness_ms": 315.127125,
+   "command_ms": 317.0517916660174,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "fannkuch",
-   "harness_ms": 248.261292,
-   "command_ms": 246.77574999986973,
+   "harness_ms": 254.498167,
+   "command_ms": 251.81162499939092,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "fib",
-   "harness_ms": 226.883,
-   "command_ms": 227.09108333401673,
+   "harness_ms": 227.3225,
+   "command_ms": 227.1307083337888,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "finalizers",
-   "harness_ms": 27.49375,
-   "command_ms": 27.61020833349903,
+   "harness_ms": 26.407709,
+   "command_ms": 26.46058333448309,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "geometry",
-   "harness_ms": 20.563417,
-   "command_ms": 20.563583333569113,
+   "harness_ms": 20.348291,
+   "command_ms": 20.660083333496004,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "json",
-   "harness_ms": 129.16725,
-   "command_ms": 129.543166665826,
+   "harness_ms": 129.349541,
+   "command_ms": 129.27545833372278,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "logging",
-   "harness_ms": 61.996166,
-   "command_ms": 64.04645833390532,
+   "harness_ms": 60.10075,
+   "command_ms": 62.33566666560364,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "loops",
-   "harness_ms": 306.053875,
-   "command_ms": 304.64679166834685,
+   "harness_ms": 306.187125,
+   "command_ms": 305.94824999934644,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "map",
-   "harness_ms": 245.473458,
-   "command_ms": 245.42250000013155,
+   "harness_ms": 244.080208,
+   "command_ms": 243.0954166666197,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "methods",
-   "harness_ms": 385.781791,
-   "command_ms": 386.47754166777304,
+   "harness_ms": 386.647875,
+   "command_ms": 385.02312499986147,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "named",
-   "harness_ms": 713.289083,
-   "command_ms": 714.721083333643,
+   "harness_ms": 711.780417,
+   "command_ms": 713.5929166670394,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "nbody",
-   "harness_ms": 484.545459,
-   "command_ms": 481.6537916667585,
+   "harness_ms": 483.748041,
+   "command_ms": 480.97191666602157,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "operators",
-   "harness_ms": 491.523708,
-   "command_ms": 494.1853333330073,
+   "harness_ms": 492.745583,
+   "command_ms": 494.74270833343326,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "patterns",
-   "harness_ms": 112.075,
-   "command_ms": 114.00175000017043,
+   "harness_ms": 111.739666,
+   "command_ms": 113.83808333448542,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "records",
-   "harness_ms": 198.074542,
-   "command_ms": 201.12770833293325,
+   "harness_ms": 196.606167,
+   "command_ms": 197.21254166688595,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "sort",
-   "harness_ms": 416.922958,
-   "command_ms": 417.0712499999354,
+   "harness_ms": 415.905542,
+   "command_ms": 416.7055416655785,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "spectralnorm",
-   "harness_ms": 274.8395,
-   "command_ms": 282.69675000046846,
+   "harness_ms": 275.488334,
+   "command_ms": 283.6031250008091,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "strings",
-   "harness_ms": 261.307583,
-   "command_ms": 262.23674999891955,
+   "harness_ms": 249.870291,
+   "command_ms": 248.80450000091514,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "tasks",
-   "harness_ms": 38.143083,
-   "command_ms": 37.958625000101165,
+   "harness_ms": 36.2765,
+   "command_ms": 35.99433333329216,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "tryfail",
-   "harness_ms": 60.657042,
-   "command_ms": 60.79962500007241,
+   "harness_ms": 58.634958,
+   "command_ms": 58.17441666658851,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "trysuccess",
-   "harness_ms": 128.376459,
-   "command_ms": 127.35604166664416,
+   "harness_ms": 124.892792,
+   "command_ms": 125.49679166659189,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-sandbox",
    "workload": "vectors",
-   "harness_ms": 8.824917,
-   "command_ms": 8.397875000810018,
+   "harness_ms": 8.575875,
+   "command_ms": 8.262875000582426,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "alloc",
-   "harness_ms": 556.942,
-   "command_ms": 554.526,
+   "harness_ms": 558.07,
+   "command_ms": 556.929,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "array",
-   "harness_ms": 566.775,
-   "command_ms": 567.037,
+   "harness_ms": 586.716,
+   "command_ms": 585.342,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "binarytrees",
-   "harness_ms": 689.406,
-   "command_ms": 690.538,
+   "harness_ms": 695.021,
+   "command_ms": 698.493,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "buffers",
-   "harness_ms": 265.366,
-   "command_ms": 266.44100000000003,
+   "harness_ms": 268.225,
+   "command_ms": 267.27399999999994,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "builtins",
-   "harness_ms": 480.073,
-   "command_ms": 479.795,
+   "harness_ms": 486.525,
+   "command_ms": 479.736,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "calls",
-   "harness_ms": 352.703,
-   "command_ms": 361.66099999999994,
+   "harness_ms": 354.115,
+   "command_ms": 362.041,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "channels",
-   "harness_ms": 50.249,
-   "command_ms": 50.242,
+   "harness_ms": 50.829,
+   "command_ms": 51.717,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "classes",
-   "harness_ms": 695.231,
-   "command_ms": 686.936,
+   "harness_ms": 699.764,
+   "command_ms": 711.3629999999999,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "closures",
-   "harness_ms": 294.765,
-   "command_ms": 295.099,
+   "harness_ms": 291.65,
+   "command_ms": 293.703,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "coroutines",
-   "harness_ms": 370.542,
-   "command_ms": 371.718,
+   "harness_ms": 379.62,
+   "command_ms": 376.072,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "dispatch",
-   "harness_ms": 255.73,
-   "command_ms": 257.215,
+   "harness_ms": 259.059,
+   "command_ms": 256.478,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "fannkuch",
-   "harness_ms": 199.392,
-   "command_ms": 197.406,
+   "harness_ms": 205.589,
+   "command_ms": 204.429,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "fib",
-   "harness_ms": 206.838,
-   "command_ms": 206.74,
+   "harness_ms": 212.369,
+   "command_ms": 213.19500000000002,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "finalizers",
-   "harness_ms": 47.937,
-   "command_ms": 47.679,
+   "harness_ms": 48.673,
+   "command_ms": 48.742,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "geometry",
-   "harness_ms": 234.005,
-   "command_ms": 233.46,
+   "harness_ms": 235.962,
+   "command_ms": 235.088,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "json",
-   "harness_ms": 171.951,
-   "command_ms": 169.807,
+   "harness_ms": 169.381,
+   "command_ms": 167.075,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "logging",
-   "harness_ms": 100.687,
-   "command_ms": 99.715,
+   "harness_ms": 98.1,
+   "command_ms": 97.73899999999999,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "loops",
-   "harness_ms": 331.578,
-   "command_ms": 330.245,
+   "harness_ms": 320.957,
+   "command_ms": 324.42099999999994,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "map",
-   "harness_ms": 290.87,
-   "command_ms": 291.23900000000003,
+   "harness_ms": 270.881,
+   "command_ms": 270.767,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "methods",
-   "harness_ms": 492.055,
-   "command_ms": 487.918,
+   "harness_ms": 532.529,
+   "command_ms": 516.1129999999999,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "named",
-   "harness_ms": 2003.416,
-   "command_ms": 1985.376,
+   "harness_ms": 2035.829,
+   "command_ms": 2007.3919999999998,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "nbody",
-   "harness_ms": 745.849,
-   "command_ms": 748.451,
+   "harness_ms": 756.412,
+   "command_ms": 747.2760000000001,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "operators",
-   "harness_ms": 996.564,
-   "command_ms": 989.0920000000001,
+   "harness_ms": 1008.278,
+   "command_ms": 999.798,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "patterns",
-   "harness_ms": 124.713,
-   "command_ms": 124.93300000000002,
+   "harness_ms": 125.416,
+   "command_ms": 125.79399999999998,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "records",
-   "harness_ms": 366.094,
-   "command_ms": 365.435,
+   "harness_ms": 373.459,
+   "command_ms": 370.475,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "sort",
-   "harness_ms": 788.378,
-   "command_ms": 792.906,
+   "harness_ms": 770.45,
+   "command_ms": 771.187,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "spectralnorm",
-   "harness_ms": 557.751,
-   "command_ms": 560.0430000000001,
+   "harness_ms": 576.661,
+   "command_ms": 581.341,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "strings",
-   "harness_ms": 358.433,
-   "command_ms": 358.067,
+   "harness_ms": 377.268,
+   "command_ms": 374.813,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "tasks",
-   "harness_ms": 77.366,
-   "command_ms": 78.128,
+   "harness_ms": 79.312,
+   "command_ms": 78.036,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "tryfail",
-   "harness_ms": 130.664,
-   "command_ms": 131.57100000000003,
+   "harness_ms": 132.746,
+   "command_ms": 134.089,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "trysuccess",
-   "harness_ms": 187.865,
-   "command_ms": 187.391,
+   "harness_ms": 187.051,
+   "command_ms": 189.73499999999999,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "lua",
    "workload": "vectors",
-   "harness_ms": 163.012,
-   "command_ms": 162.78599999999997,
+   "harness_ms": 167.19,
+   "command_ms": 165.38699999999997,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "fib",
-   "harness_ms": 14.198,
-   "command_ms": 13.171041999157751,
+   "harness_ms": 14.284,
+   "command_ms": 15.730208000604762,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "loops",
-   "harness_ms": 43.953,
-   "command_ms": 43.699124998966,
+   "harness_ms": 44.4,
+   "command_ms": 44.460874998549116,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "mandelbrot",
-   "harness_ms": 57.542,
-   "command_ms": 54.967458001556224,
+   "harness_ms": 56.189,
+   "command_ms": 55.99516600159404,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "matmul",
-   "harness_ms": 85.87,
-   "command_ms": 87.00741800021206,
+   "harness_ms": 86.504,
+   "command_ms": 87.6569579995703,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "nbody",
-   "harness_ms": 21.584,
-   "command_ms": 22.080417002143804,
+   "harness_ms": 21.538,
+   "command_ms": 21.659250998709467,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "nbody_struct",
-   "harness_ms": 23.638,
-   "command_ms": 22.261541000261786,
+   "harness_ms": 22.322,
+   "command_ms": 23.204334000183735,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "particles",
-   "harness_ms": 14.932,
-   "command_ms": 16.803999998955987,
+   "harness_ms": 14.777,
+   "command_ms": 14.7491669995361,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "spectralnorm",
-   "harness_ms": 13.897,
-   "command_ms": 14.656957999250153,
+   "harness_ms": 13.343,
+   "command_ms": 14.06495800074481,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "fannkuch",
-   "harness_ms": 138.824,
-   "command_ms": 140.137541002332,
+   "harness_ms": 141.847,
+   "command_ms": 140.46120900093229,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "binarytrees",
-   "harness_ms": 233.885,
-   "command_ms": 236.23441600102524,
+   "harness_ms": 230.549,
+   "command_ms": 237.02925000179675,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "array",
-   "harness_ms": 61.604,
-   "command_ms": 63.0276669999148,
+   "harness_ms": 62.856,
+   "command_ms": 64.60145900018688,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "map",
-   "harness_ms": 128.96,
-   "command_ms": 130.13387500177487,
+   "harness_ms": 141.515,
+   "command_ms": 146.77787500113482,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "strings",
-   "harness_ms": 40.155,
-   "command_ms": 39.87858300024527,
+   "harness_ms": 41.038,
+   "command_ms": 40.898458997617126,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "classes",
-   "harness_ms": 4.244,
-   "command_ms": 3.7062499995954568,
+   "harness_ms": 3.18,
+   "command_ms": 3.4448749993316596,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "tork-aot",
    "workload": "sort",
-   "harness_ms": 89.144,
-   "command_ms": 88.92920800099091,
+   "harness_ms": 89.025,
+   "command_ms": 89.71337500224763,
    "whole_process": true,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "fib",
-   "harness_ms": 99.611208,
-   "command_ms": 100.99950000039826,
+   "harness_ms": 102.126458,
+   "command_ms": 103.55891666586103,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "loops",
-   "harness_ms": 144.398875,
-   "command_ms": 144.09224999872094,
+   "harness_ms": 149.913042,
+   "command_ms": 150.65129166578117,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "mandelbrot",
-   "harness_ms": 189.037,
-   "command_ms": 189.48712500059628,
+   "harness_ms": 200.034584,
+   "command_ms": 199.9427500013553,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "matmul",
-   "harness_ms": 37.45,
-   "command_ms": 37.512666665861616,
+   "harness_ms": 39.537917,
+   "command_ms": 39.62987500017334,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "nbody",
-   "harness_ms": 159.81025,
-   "command_ms": 159.22049999971932,
+   "harness_ms": 160.526458,
+   "command_ms": 160.78087499954563,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "nbody_struct",
-   "harness_ms": 158.9655,
-   "command_ms": 156.8252916658821,
+   "harness_ms": 158.720708,
+   "command_ms": 158.84120833288762,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "particles",
-   "harness_ms": 123.564375,
-   "command_ms": 123.63162499968894,
+   "harness_ms": 126.54125,
+   "command_ms": 126.62133333287784,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "spectralnorm",
-   "harness_ms": 51.984333,
-   "command_ms": 53.596416666550795,
+   "harness_ms": 53.573667,
+   "command_ms": 53.62249999961932,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "fannkuch",
-   "harness_ms": 108.61175,
-   "command_ms": 110.1308750003227,
+   "harness_ms": 110.929875,
+   "command_ms": 111.48300000058953,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "binarytrees",
-   "harness_ms": 296.697041,
-   "command_ms": 295.17079166726035,
+   "harness_ms": 300.531666,
+   "command_ms": 302.08062500059896,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "array",
-   "harness_ms": 201.476459,
-   "command_ms": 200.50558333241497,
+   "harness_ms": 206.905417,
+   "command_ms": 207.51091666716093,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "map",
-   "harness_ms": 224.533833,
-   "command_ms": 227.90358333259064,
+   "harness_ms": 241.42125,
+   "command_ms": 245.04983333281416,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "strings",
-   "harness_ms": 242.200584,
-   "command_ms": 242.66504166735103,
+   "harness_ms": 243.999792,
+   "command_ms": 242.3961666663672,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "classes",
-   "harness_ms": 341.409667,
-   "command_ms": 352.8915833339852,
+   "harness_ms": 346.017417,
+   "command_ms": 355.64204166621494,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luau-native-sandbox",
    "workload": "sort",
-   "harness_ms": 372.141625,
-   "command_ms": 371.7062916675786,
+   "harness_ms": 375.533416,
+   "command_ms": 372.2800833329529,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "fib",
-   "harness_ms": 21.531542,
-   "command_ms": 22.043,
+   "harness_ms": 22.142917,
+   "command_ms": 22.176,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "loops",
-   "harness_ms": 62.686083,
-   "command_ms": 62.819,
+   "harness_ms": 62.749792,
+   "command_ms": 62.996,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "mandelbrot",
-   "harness_ms": 73.809375,
-   "command_ms": 74.207,
+   "harness_ms": 73.485584,
+   "command_ms": 73.543,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "matmul",
-   "harness_ms": 11.771417,
-   "command_ms": 11.89,
+   "harness_ms": 11.930917,
+   "command_ms": 11.922,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "nbody",
-   "harness_ms": 51.526916,
-   "command_ms": 51.534,
+   "harness_ms": 52.998,
+   "command_ms": 52.91,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "nbody_struct",
-   "harness_ms": 44.201875,
-   "command_ms": 44.13,
+   "harness_ms": 45.259375,
+   "command_ms": 45.164,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "particles",
-   "harness_ms": 35.804083,
-   "command_ms": 36.131,
+   "harness_ms": 36.073458,
+   "command_ms": 36.345,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "spectralnorm",
-   "harness_ms": 16.588959,
-   "command_ms": 16.553,
+   "harness_ms": 17.05875,
+   "command_ms": 16.995,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "fannkuch",
-   "harness_ms": 27.085792,
-   "command_ms": 27.096,
+   "harness_ms": 27.257917,
+   "command_ms": 27.089,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "binarytrees",
-   "harness_ms": 253.967458,
-   "command_ms": 254.711,
+   "harness_ms": 259.457083,
+   "command_ms": 260.307,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "array",
-   "harness_ms": 80.25225,
-   "command_ms": 80.622,
+   "harness_ms": 80.601542,
+   "command_ms": 80.347,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "map",
-   "harness_ms": 124.076167,
-   "command_ms": 122.721,
+   "harness_ms": 125.749375,
+   "command_ms": 123.384,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "strings",
-   "harness_ms": 157.426042,
-   "command_ms": 157.076,
+   "harness_ms": 155.278458,
+   "command_ms": 157.626,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "classes",
-   "harness_ms": 142.252625,
-   "command_ms": 145.723,
+   "harness_ms": 143.682291,
+   "command_ms": 145.708,
    "whole_process": false,
    "agree": true
   },
   {
    "column": "luajit",
    "workload": "sort",
-   "harness_ms": 558.009125,
-   "command_ms": 555.394,
+   "harness_ms": 558.628209,
+   "command_ms": 558.101,
    "whole_process": false,
    "agree": true
   }

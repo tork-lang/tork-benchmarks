@@ -96,10 +96,7 @@ CHECKSUM_EXCEPTIONS = {
 
 
 # Columns that cannot run a workload, with the reason; the report says so.
-KNOWN_FAILURES = {
-    ("spectralnorm", "tork-aot-sandbox"):
-        "a Tork bug, fixed after this measurement: with frozen globals the compiled code dropped the result of `Math.sqrt` in a call's last argument",
-}
+KNOWN_FAILURES = {}
 
 
 def rotated(items, i):

@@ -1,0 +1,349 @@
+{
+ "meta": {
+  "date": "2026-12-28",
+  "cpu": "Apple M1 Max",
+  "machine": "darwin-arm64",
+  "os": "Darwin 25.6.0",
+  "load_average": [
+   6.38,
+   5.77,
+   6.53
+  ],
+  "tork_commit": "108575a",
+  "tork_modified": false,
+  "versions": {
+   "tork": "0.3.0",
+   "luau": "0.741",
+   "lua": "5.5.1",
+   "luajit": "2.1",
+   "python": "3.14.6",
+   "cc": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+   "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+   "ftlc": "ftlc 0.4.28 (a64-macos, experimental)",
+   "blood": "blood 0.0.24 (store vintage #e480e909)"
+  }
+ },
+ "runtimes": {
+  "luau": {
+   "alloc_ns": {
+    "median": 30.1375,
+    "noise": 0.007920364993778564,
+    "n": 15
+   },
+   "alloc_peak": {
+    "median": 7618820.0,
+    "noise": 0.0,
+    "n": 15
+   },
+   "str_short_new_ns": {
+    "median": 74.26,
+    "noise": 0.046593051440883486,
+    "n": 15
+   },
+   "str_short_hit_ns": {
+    "median": 50.429,
+    "noise": 0.014356818497293297,
+    "n": 15
+   },
+   "str_short_bytes": {
+    "median": 63.574,
+    "noise": 0.0,
+    "n": 15
+   },
+   "str_long_new_ns": {
+    "median": 357.75,
+    "noise": 0.031446540880503145,
+    "n": 15
+   },
+   "str_long_hit_ns": {
+    "median": 293.7,
+    "noise": 0.020429009193054137,
+    "n": 15
+   },
+   "str_long_bytes": {
+    "median": 1182.18,
+    "noise": 0.0,
+    "n": 15
+   },
+   "tab_arr_insert_ns": {
+    "median": 18.8183,
+    "noise": 0.009070957525387526,
+    "n": 15
+   },
+   "tab_arr_get_ns": {
+    "median": 1.28887,
+    "noise": 0.020126157021266747,
+    "n": 15
+   },
+   "tab_arr_next_ns": {
+    "median": 7.7426,
+    "noise": 0.005247591248417751,
+    "n": 15
+   },
+   "tab_arr_len_ns": {
+    "median": 2.65525,
+    "noise": 0.016830806892006278,
+    "n": 15
+   },
+   "tab_arr_bytes": {
+    "median": 27.27,
+    "noise": 0.0,
+    "n": 15
+   },
+   "tab_str_insert_ns": {
+    "median": 34.206,
+    "noise": 0.003920364848272132,
+    "n": 15
+   },
+   "tab_str_get_ns": {
+    "median": 3.30719,
+    "noise": 0.03109286131126424,
+    "n": 15
+   },
+   "tab_str_next_ns": {
+    "median": 11.5995,
+    "noise": 0.0047674468727100985,
+    "n": 15
+   },
+   "tab_str_bytes": {
+    "median": 49.7834,
+    "noise": 0.0,
+    "n": 15
+   },
+   "tab_mix_insert_ns": {
+    "median": 38.213,
+    "noise": 0.004956428440583025,
+    "n": 15
+   },
+   "tab_mix_get_ns": {
+    "median": 3.50345,
+    "noise": 0.019181092922690532,
+    "n": 15
+   },
+   "tab_mix_next_ns": {
+    "median": 10.3675,
+    "noise": 0.011912225705329148,
+    "n": 15
+   },
+   "tab_mix_bytes": {
+    "median": 34.6525,
+    "noise": 0.0,
+    "n": 15
+   }
+  },
+  "lua": {
+   "alloc_ns": {
+    "median": 56.8513,
+    "noise": 0.004091375219212314,
+    "n": 15
+   },
+   "alloc_peak": {
+    "median": 6957440.0,
+    "noise": 0.0,
+    "n": 15
+   },
+   "str_short_new_ns": {
+    "median": 92.515,
+    "noise": 0.02869804896503271,
+    "n": 15
+   },
+   "str_short_hit_ns": {
+    "median": 57.814,
+    "noise": 0.025876085377244305,
+    "n": 15
+   },
+   "str_short_bytes": {
+    "median": 59.4806,
+    "noise": 0.0,
+    "n": 15
+   },
+   "str_long_new_ns": {
+    "median": 131.25,
+    "noise": 0.0380952380952381,
+    "n": 15
+   },
+   "str_long_hit_ns": {
+    "median": 140.4,
+    "noise": 0.038105413105413065,
+    "n": 15
+   },
+   "str_long_bytes": {
+    "median": 1069.85,
+    "noise": 0.0,
+    "n": 15
+   },
+   "tab_arr_insert_ns": {
+    "median": 20.4685,
+    "noise": 0.0034638591005692523,
+    "n": 15
+   },
+   "tab_arr_get_ns": {
+    "median": 1.29887,
+    "noise": 0.017084080777906897,
+    "n": 15
+   },
+   "tab_arr_next_ns": {
+    "median": 3.78692,
+    "noise": 0.006107866023047662,
+    "n": 15
+   },
+   "tab_arr_len_ns": {
+    "median": 2.99966,
+    "noise": 0.01583512798117116,
+    "n": 15
+   },
+   "tab_arr_bytes": {
+    "median": 16.9494,
+    "noise": 0.0,
+    "n": 15
+   },
+   "tab_str_insert_ns": {
+    "median": 40.0544,
+    "noise": 0.010003894703203656,
+    "n": 15
+   },
+   "tab_str_get_ns": {
+    "median": 4.05507,
+    "noise": 0.03337303671699866,
+    "n": 15
+   },
+   "tab_str_next_ns": {
+    "median": 12.5546,
+    "noise": 0.013023115033533452,
+    "n": 15
+   },
+   "tab_str_bytes": {
+    "median": 37.9837,
+    "noise": 0.0,
+    "n": 15
+   },
+   "tab_mix_insert_ns": {
+    "median": 44.7601,
+    "noise": 0.009756457201838285,
+    "n": 15
+   },
+   "tab_mix_get_ns": {
+    "median": 5.46333,
+    "noise": 0.013444181479061349,
+    "n": 15
+   },
+   "tab_mix_next_ns": {
+    "median": 8.60831,
+    "noise": 0.01237989802876539,
+    "n": 15
+   },
+   "tab_mix_bytes": {
+    "median": 24.099,
+    "noise": 0.0,
+    "n": 15
+   }
+  },
+  "tork": {
+   "alloc_ns": {
+    "median": 26.9875,
+    "noise": 0.013524779990736395,
+    "n": 15
+   },
+   "alloc_peak": {
+    "median": 7456370.0,
+    "noise": 0.0,
+    "n": 15
+   },
+   "str_short_new_ns": {
+    "median": 50.14,
+    "noise": 0.022038292780215477,
+    "n": 15
+   },
+   "str_short_hit_ns": {
+    "median": 26.688,
+    "noise": 0.02169514388489211,
+    "n": 15
+   },
+   "str_short_bytes": {
+    "median": 63.3842,
+    "noise": 0.0,
+    "n": 15
+   },
+   "str_long_new_ns": {
+    "median": 324.25,
+    "noise": 0.02235929067077872,
+    "n": 15
+   },
+   "str_long_hit_ns": {
+    "median": 264.1,
+    "noise": 0.02101476713366132,
+    "n": 15
+   },
+   "str_long_bytes": {
+    "median": 1161.31,
+    "noise": 0.0,
+    "n": 15
+   },
+   "tab_arr_insert_ns": {
+    "median": 7.10911,
+    "noise": 0.011341785399297423,
+    "n": 15
+   },
+   "tab_arr_get_ns": {
+    "median": 0.917899,
+    "noise": 0.021110165715400035,
+    "n": 15
+   },
+   "tab_arr_next_ns": {
+    "median": 7.15005,
+    "noise": 0.005026538275956124,
+    "n": 15
+   },
+   "tab_arr_len_ns": {
+    "median": 1.62234,
+    "noise": 0.024273580137332478,
+    "n": 15
+   },
+   "tab_arr_bytes": {
+    "median": 27.2766,
+    "noise": 0.0,
+    "n": 15
+   },
+   "tab_str_insert_ns": {
+    "median": 27.682,
+    "noise": 0.0036016183801747914,
+    "n": 15
+   },
+   "tab_str_get_ns": {
+    "median": 2.59837,
+    "noise": 0.016718173316348298,
+    "n": 15
+   },
+   "tab_str_next_ns": {
+    "median": 9.8653,
+    "noise": 0.010390966316280172,
+    "n": 15
+   },
+   "tab_str_bytes": {
+    "median": 49.767,
+    "noise": 0.0,
+    "n": 15
+   },
+   "tab_mix_insert_ns": {
+    "median": 18.7643,
+    "noise": 0.005233342037805754,
+    "n": 15
+   },
+   "tab_mix_get_ns": {
+    "median": 2.36303,
+    "noise": 0.017189794458809284,
+    "n": 15
+   },
+   "tab_mix_next_ns": {
+    "median": 8.35422,
+    "noise": 0.008679445836954187,
+    "n": 15
+   },
+   "tab_mix_bytes": {
+    "median": 34.6144,
+    "noise": 0.0,
+    "n": 15
+   }
+  }
+ }
+}

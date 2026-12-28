@@ -1,0 +1,102 @@
+{
+ "meta": {
+  "date": "2026-12-28",
+  "cpu": "Apple M1 Max",
+  "machine": "darwin-arm64",
+  "os": "Darwin 25.6.0",
+  "load_average": [
+   11.21,
+   7.23,
+   7.01
+  ],
+  "tork_commit": "108575a",
+  "tork_modified": false,
+  "versions": {
+   "tork": "0.3.0",
+   "luau": "0.741",
+   "lua": "5.5.1",
+   "luajit": "2.1",
+   "python": "3.14.6",
+   "cc": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+   "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+   "ftlc": "ftlc 0.4.28 (a64-macos, experimental)",
+   "blood": "blood 0.0.24 (store vintage #e480e909)"
+  }
+ },
+ "runtimes": {
+  "luau": {
+   "lsp_hover_ns": {
+    "median": 87792.0,
+    "noise": 0.06596273008930198,
+    "n": 15
+   },
+   "lsp_completion_ns": {
+    "median": 364125.0,
+    "noise": 0.03038105046343975,
+    "n": 15
+   },
+   "lsp_definition_ns": {
+    "median": 94770.5,
+    "noise": 0.018022485900148252,
+    "n": 15
+   },
+   "lsp_edit_ns": {
+    "median": 907895.5,
+    "noise": 0.031734379121826244,
+    "n": 15
+   },
+   "lsp_edit_import_ns": {
+    "median": 6122750.0,
+    "noise": 0.008424809113551916,
+    "n": 15
+   },
+   "lsp_first_ns": {
+    "median": 122346583,
+    "noise": 0.018992496096110832,
+    "n": 15
+   },
+   "lsp_peak": {
+    "median": 55001088,
+    "noise": 0.0014894250819183796,
+    "n": 15
+   }
+  },
+  "tork": {
+   "lsp_hover_ns": {
+    "median": 36999.5,
+    "noise": 0.03718969175259125,
+    "n": 15
+   },
+   "lsp_completion_ns": {
+    "median": 115896.0,
+    "noise": 0.024983605991578655,
+    "n": 15
+   },
+   "lsp_definition_ns": {
+    "median": 33875.0,
+    "noise": 0.03690036900369004,
+    "n": 15
+   },
+   "lsp_edit_ns": {
+    "median": 388437.5,
+    "noise": 0.07143877715205149,
+    "n": 15
+   },
+   "lsp_edit_import_ns": {
+    "median": 1411854.0,
+    "noise": 0.04091818275827387,
+    "n": 15
+   },
+   "lsp_first_ns": {
+    "median": 41402875,
+    "noise": 0.028909031075740513,
+    "n": 15
+   },
+   "lsp_peak": {
+    "median": 28508160,
+    "noise": 0.03620689655172414,
+    "n": 15
+   }
+  }
+ }
+}

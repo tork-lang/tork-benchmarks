@@ -1,0 +1,109 @@
+{
+ "meta": {
+  "date": "2026-12-28",
+  "cpu": "Apple M1 Max",
+  "machine": "darwin-arm64",
+  "os": "Darwin 25.6.0",
+  "load_average": [
+   6.49,
+   5.81,
+   6.53
+  ],
+  "tork_commit": "108575a",
+  "tork_modified": false,
+  "versions": {
+   "tork": "0.3.0",
+   "luau": "0.741",
+   "lua": "5.5.1",
+   "luajit": "2.1",
+   "python": "3.14.6",
+   "cc": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+   "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+   "ftlc": "ftlc 0.4.28 (a64-macos, experimental)",
+   "blood": "blood 0.0.24 (store vintage #e480e909)"
+  }
+ },
+ "runtimes": {
+  "luau": {
+   "lex_ns_per_byte": {
+    "median": 5.08341,
+    "noise": 0.00809889424618517,
+    "n": 15
+   },
+   "lex_ms": {
+    "median": 8.272,
+    "noise": 0.008099613152804663,
+    "n": 15
+   },
+   "parse_ns_per_byte": {
+    "median": 9.17251,
+    "noise": 0.014471502347776135,
+    "n": 15
+   },
+   "parse_ms": {
+    "median": 14.926,
+    "noise": 0.014471392201527489,
+    "n": 15
+   },
+   "parse_peak": {
+    "median": 28518128,
+    "noise": 0.0,
+    "n": 15
+   }
+  },
+  "lua": {
+   "lex_ns_per_byte": {
+    "median": 7.01412,
+    "noise": 0.010313481947842425,
+    "n": 15
+   },
+   "lex_ms": {
+    "median": 12.023,
+    "noise": 0.01031356566580725,
+    "n": 15
+   },
+   "parse_ns_per_byte": {
+    "median": 18.6458,
+    "noise": 0.00966973795707358,
+    "n": 15
+   },
+   "parse_ms": {
+    "median": 31.961,
+    "noise": 0.00966803291511522,
+    "n": 15
+   },
+   "parse_peak": {
+    "median": 5405035,
+    "noise": 0.0,
+    "n": 15
+   }
+  },
+  "tork": {
+   "lex_ns_per_byte": {
+    "median": 4.69534,
+    "noise": 0.007498924465533952,
+    "n": 15
+   },
+   "lex_ms": {
+    "median": 7.067,
+    "noise": 0.007499646243101731,
+    "n": 15
+   },
+   "parse_ns_per_byte": {
+    "median": 9.40861,
+    "noise": 0.004096248011130351,
+    "n": 15
+   },
+   "parse_ms": {
+    "median": 14.161,
+    "noise": 0.004095755949438587,
+    "n": 15
+   },
+   "parse_peak": {
+    "median": 16393152,
+    "noise": 0.0,
+    "n": 15
+   }
+  }
+ }
+}

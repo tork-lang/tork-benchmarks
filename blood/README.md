@@ -11,4 +11,4 @@ implementations of the 15 cross-language AOT benchmark workloads.
 - `scripts/fetch-deps.sh` downloads the pinned prebuilt Blood archive +
   `std-store` into `blood/toolchain/` (gitignored).
 - `bench.py` compiles each workload in release mode (`blood build --release
-  --opt 2`) with `--db build/blood/db` so nothing is written outside `build/`.
+  --opt 3 --lto thin`) with `--db build/blood/db-bench` (new for each build) so nothing is written outside `build/`.

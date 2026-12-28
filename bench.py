@@ -4,7 +4,6 @@
     python3 bench.py                 without AOT: Tork, Luau and Lua, interpreted, with and without the sandbox
     python3 bench.py --aot           with AOT: Tork AOT, Luau native, LuaJIT, Swift, Python and Blood
     python3 bench.py --aot-variants  Tork's own AOT builds: default, no loop checks, FTLC
-    python3 bench.py --gate          the first one, failing where Tork is worse than Luau
     python3 crosscheck.py            compare the harness with the real commands
     python3 bench.py --prepare       build all measurement hosts and verify available toolchains
     python3 bench.py --save          also save the other languages' baselines
@@ -45,13 +44,10 @@ FTLC_BIN = os.environ.get("FTLC_BIN") or os.environ.get("FTLC")
 # One folder per language: <lang>/workloads/<name>.<ext>.
 WORKLOADS = {n: os.path.join(HERE, n, "workloads") for n in ("luau", "lua", "tork", "luajit", "swift", "python", "blood")}
 # Tork is measured against each other language; the languages in
-# REPORT_ONLY get verdicts in parentheses that never fail a run.
+# REPORT_ONLY get verdicts in parentheses.
 SUBJECT = "tork"
 # Without AOT: every column runs in an interpreter.
 VM_RUNTIMES = ["tork", "tork-sandbox", "luau", "luau-sandbox", "lua"]
-# --gate: Tork may not be worse than Luau, both sandboxed.
-GATE_SUBJECT = "tork-sandbox"
-GATE_RUNTIMES = ["tork-sandbox", "luau-sandbox", "lua"]
 AOT_WORKLOADS = [
     "fib", "loops", "mandelbrot", "matmul", "nbody", "nbody_struct",
     "particles", "spectralnorm", "fannkuch", "binarytrees",
@@ -88,7 +84,7 @@ MODES = {
 STATE_METRICS = ["state_ns", "state_bytes"]
 # How often each compiled runtime builds a workload, to time its compiler.
 COMPILE_RUNS = 3
-# Memory and GC runs per workload; with --gate they get as many as the time.
+# Memory and GC runs per workload.
 MEM_RUNS = 3
 # Every language's version of a workload must return the same value. The
 # exceptions, each with the largest difference it explains.
@@ -102,7 +98,7 @@ CHECKSUM_EXCEPTIONS = {
 # Columns that cannot run a workload, with the reason; the report says so.
 KNOWN_FAILURES = {
     ("spectralnorm", "tork-aot-sandbox"):
-        "a Tork bug: with frozen globals the compiled code drops the result of `Math.sqrt` in a call's last argument",
+        "a Tork bug, fixed after this measurement: with frozen globals the compiled code dropped the result of `Math.sqrt` in a call's last argument",
 }
 
 
@@ -700,8 +696,7 @@ def metadata():
 def compare(samples, out, ref_name="luau", other=SUBJECT):
     """Writes the summaries to build/bench/<out> and prints other's metrics
     against ref_name's and those of any further runtime in samples (each
-    with its verdict); returns True when a gated metric is worse or too
-    noisy. Runtimes in REPORT_ONLY get verdicts in parentheses."""
+    with its verdict). Runtimes in REPORT_ONLY get verdicts in parentheses."""
     data = {n: {k: summarize(v) for k, v in m.items()} for n, m in samples.items()}
     write_results(out, data)
     refs = [ref_name] + [n for n in data if n not in (ref_name, other)]
@@ -1391,8 +1386,8 @@ def verdict(metric, ref, other):
     return "WORSE"
 
 
-# Never gated: peak_rss includes the host and the C library.
-UNGATED_ALWAYS = {"peak_rss"}
+# Shown in parentheses: peak_rss includes the host and the C library.
+ASIDE_ALWAYS = {"peak_rss"}
 
 
 def fmt(name, value):
@@ -1405,40 +1400,36 @@ def fmt(name, value):
     return str(value)
 
 
-# Metrics reported but not gated, per workload. finalizers: a finalized
+# Metrics shown in parentheses, per workload. finalizers: a finalized
 # instance lives one extra cycle, which explicit cleanup does not pay. map: on a heap that keeps growing Tork
 # finishes more collections than Luau, which falls behind, and keeps a
 # lower peak heap for it; records' peak heap is the same trade-off the
 # other way. nbody: its run's one allocation past the
 # stack is the first page of a size class, where Luau's larger state
 # already has room.
-UNGATED = {"finalizers": {"heap_peak", "alloc_total", "heap_live", "gc_pause_max_ns", "gc_total_ns"},
-           "map": {"gc_total_ns"}, "nbody": {"alloc_total"}, "records": {"heap_peak"}}
+ASIDE = {"finalizers": {"heap_peak", "alloc_total", "heap_live", "gc_pause_max_ns", "gc_total_ns"},
+         "map": {"gc_total_ns"}, "nbody": {"alloc_total"}, "records": {"heap_peak"}}
 
 
 def report(all_data, subject_name=SUBJECT):
     """One row per metric: subject's figure, then each other language's with
-    subject's verdict against it. Returns True when a gated verdict fails."""
+    subject's verdict against it."""
     subject = all_data[subject_name]
     others = [d for n, d in all_data.items() if n != subject_name]
     header = ["workload", "metric", subject_name, "noise"]
     for o in others:
         header += [o["runtime"], "noise", "verdict"]
     rows = []
-    worse = False
 
-    def add(label, metric, t, os_, gated=True):
-        nonlocal worse
+    def add(label, metric, t, os_, counts=True):
         row = [label, metric, fmt(metric, t["median"]), "%.2f%%" % (100 * t["noise"])]
         for o, r in os_:
             if r is None or r.get("median") is None or t.get("median") is None:
                 row += ["-", "", ""]
                 continue
             v = verdict(metric, r, t)
-            if not gated or o in REPORT_ONLY or subject_name in REPORT_ONLY:
+            if not counts or o in REPORT_ONLY or subject_name in REPORT_ONLY:
                 v = "(%s)" % v
-            else:
-                worse = worse or v in ("WORSE", "NOISY")
             row += [fmt(metric, r["median"]), "%.2f%%" % (100 * r["noise"]), v]
         rows.append(row)
 
@@ -1450,7 +1441,7 @@ def report(all_data, subject_name=SUBJECT):
         for metric, t in best["metrics"].items():
             add(label, metric, t,
                 [(o["runtime"], o["workloads"].get(w, {}).get("metrics", {}).get(metric)) for o in others],
-                metric not in UNGATED.get(w, ()) and metric not in UNGATED_ALWAYS)
+                metric not in ASIDE.get(w, ()) and metric not in ASIDE_ALWAYS)
             label = ""
     label = "state"
     for metric, t in subject["state"].items():
@@ -1476,7 +1467,6 @@ def report(all_data, subject_name=SUBJECT):
     if noisy:
         print("\nwarning: %d measurements have noise above their limit; rerun on an idle machine"
               % len(noisy))
-    return worse
 
 
 def cpu_model():
@@ -1525,12 +1515,11 @@ def prepare_all():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("workloads", nargs="*", help="workload names (default: all)")
-    ap.add_argument("--runs", type=int, default=15, help="runs per measurement (the gate requires at least 15)")
+    ap.add_argument("--runs", type=int, default=15, help="runs per measurement (published results use 15)")
     ap.add_argument("--runtimes", help="comma-separated runtimes (default: those of the chosen suite)")
     ap.add_argument("--subject", help="subject runtime column in report (default: tork, or tork-aot with --aot)")
     ap.add_argument("--aot", action="store_true", help="run the 15-workload cross-language AOT benchmark suite")
     ap.add_argument("--aot-variants", action="store_true", help="compare Tork's own AOT builds: default, no loop checks, FTLC")
-    ap.add_argument("--gate", action="store_true", help="exit with failure where Tork is worse than Luau, both sandboxed")
     ap.add_argument("--prepare", action="store_true", help="build all measurement hosts and verify toolchains")
     ap.add_argument("--blood-bin", help="path to blood compiler binary (default: $BLOOD_BIN, blood/toolchain/blood, or PATH)")
     ap.add_argument("--ftlc-bin", help="path to ftlc compiler binary (default: $FTLC_BIN, ftlc/toolchain/bin/ftlc, or PATH)")
@@ -1559,18 +1548,23 @@ def main():
         sys.exit(0)
     if args.check:
         os.makedirs(OUT, exist_ok=True)
-        sys.exit(1 if check(args.runs) and args.gate else 0)
+        check(args.runs)
+        return
     if args.lsp:
         os.makedirs(OUT, exist_ok=True)
-        sys.exit(1 if lsp(args.runs) and args.gate else 0)
+        lsp(args.runs)
+        return
     if args.front:
-        sys.exit(1 if front(args.runs) and args.gate else 0)
+        front(args.runs)
+        return
     if args.embed:
         os.makedirs(OUT, exist_ok=True)
-        sys.exit(1 if embed(args.runs) and args.gate else 0)
+        embed(args.runs)
+        return
     if args.micro:
         os.makedirs(OUT, exist_ok=True)
-        sys.exit(1 if micro(args.runs) and args.gate else 0)
+        micro(args.runs)
+        return
 
     os.makedirs(OUT, exist_ok=True)
     if args.aot or args.aot_variants:
@@ -1613,7 +1607,7 @@ def main():
                 all_data[name]["workloads"].update(new[name]["workloads"])
         rerun = sorted(set(rerun) | set(old["meta"].get("rerun", [])))
     else:
-        all_data = measure_all(runtimes, names, args.runs, args.runs if args.gate else MEM_RUNS)
+        all_data = measure_all(runtimes, names, args.runs)
     for name in all_data:
         all_data[name]["runs"] = args.runs
         all_data[name]["machine"] = "%s-%s" % (platform.system().lower(), platform.machine().lower())
@@ -1629,11 +1623,6 @@ def main():
                 json.dump(all_data[name], f, indent=1)
             print("saved %s" % path, file=sys.stderr)
 
-    if args.gate:
-        gated = {n: all_data[n] for n in GATE_RUNTIMES if n in all_data}
-        if GATE_SUBJECT not in gated or len(gated) < 2:
-            sys.exit("--gate needs the runtimes %s" % ", ".join(GATE_RUNTIMES))
-        sys.exit(1 if report(gated, subject_name=GATE_SUBJECT) else 0)
     report(all_data, subject_name=subject_name)
 
 

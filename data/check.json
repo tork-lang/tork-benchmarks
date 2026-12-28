@@ -5,9 +5,9 @@
   "machine": "darwin-arm64",
   "os": "Darwin 25.6.0",
   "load_average": [
-   10.36,
-   7.0,
-   6.92
+   6.54,
+   6.03,
+   5.28
   ],
   "tork_commit": "108575a",
   "tork_modified": false,
@@ -26,25 +26,25 @@
  "runtimes": {
   "luau": {
    "check_ns": {
-    "median": 559219958,
-    "noise": 0.012312389608955981,
+    "median": 546483834,
+    "noise": 0.009004154732233122,
     "n": 15
    },
    "check_peak": {
-    "median": 167608320,
-    "noise": 0.004789833822091887,
+    "median": 167772160,
+    "noise": 0.00537109375,
     "n": 15
    }
   },
   "tork": {
    "check_ns": {
-    "median": 42992083,
-    "noise": 0.04864946878707877,
+    "median": 43729125,
+    "noise": 0.03872227034041957,
     "n": 15
    },
    "check_peak": {
-    "median": 27148288,
-    "noise": 0.009052504526252263,
+    "median": 27262976,
+    "noise": 0.010216346153846154,
     "n": 15
    }
   }

@@ -78,5 +78,5 @@ python3 "$ROOT/bench.py" --prepare --tork-root "$TORK_ROOT"
 
 echo ""
 echo "Ready! Run benchmarks with:"
-echo "  python3 bench.py                 # VM gate (tork vs luau, lua)"
+echo "  python3 bench.py                 # without AOT: tork, luau and lua"
 echo "  python3 bench.py --aot           # AOT / native / JIT suite (tork-aot vs all)"

@@ -5,9 +5,9 @@
   "machine": "darwin-arm64",
   "os": "Darwin 25.6.0",
   "load_average": [
-   6.98,
-   5.78,
-   6.56
+   7.97,
+   6.17,
+   5.06
   ],
   "tork_commit": "108575a",
   "tork_modified": false,
@@ -34,8 +34,8 @@
      "result": "3524578",
      "metrics": {
       "run_ns": {
-       "median": 14024000,
-       "noise": 0.003636622932116372,
+       "median": 14116000,
+       "noise": 0.010059506942476622,
        "n": 15
       },
       "peak_rss": {
@@ -69,8 +69,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 105545500,
-       "noise": 0.00914732508728463,
+       "median": 106231375,
+       "noise": 0.011664397641468916,
        "n": 3
       },
       "compile_peak": {
@@ -100,12 +100,12 @@
      "result": "100000007",
      "metrics": {
       "run_ns": {
-       "median": 44462000,
-       "noise": 0.014416805361882057,
+       "median": 43701000,
+       "noise": 0.0009381936340129517,
        "n": 15
       },
       "peak_rss": {
-       "median": 1867776,
+       "median": 1884160,
        "noise": 0.0,
        "n": 15
       },
@@ -135,8 +135,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 109681958,
-       "noise": 0.03840498543981135,
+       "median": 114852833,
+       "noise": 0.05921636256025135,
        "n": 3
       },
       "compile_peak": {
@@ -166,12 +166,12 @@
      "result": "397380",
      "metrics": {
       "run_ns": {
-       "median": 57186000,
-       "noise": 0.015528276151505612,
+       "median": 56075000,
+       "noise": 0.005670976370931788,
        "n": 15
       },
       "peak_rss": {
-       "median": 1867776,
+       "median": 1884160,
        "noise": 0.0,
        "n": 15
       },
@@ -201,8 +201,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 113960292,
-       "noise": 0.01258260201720087,
+       "median": 116242709,
+       "noise": 0.0028005283324909437,
        "n": 3
       },
       "compile_peak": {
@@ -232,12 +232,12 @@
      "result": "9802.000000",
      "metrics": {
       "run_ns": {
-       "median": 86473000,
-       "noise": 0.0036196269355752665,
+       "median": 86122000,
+       "noise": 0.0011611434941130026,
        "n": 15
       },
       "peak_rss": {
-       "median": 3915776,
+       "median": 3932160,
        "noise": 0.0,
        "n": 15
       },
@@ -262,1026 +262,13 @@
        "n": 3
       },
       "gc_total_ns": {
-       "median": 5000,
-       "noise": 0.2,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 132999458,
-       "noise": 0.029417413114570738,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 409600,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "nbody": {
-     "level": 2,
-     "result": "-0.169237033",
-     "metrics": {
-      "run_ns": {
-       "median": 21685000,
-       "noise": 0.009084620705556837,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 2015232,
-       "noise": 0.008130081300813009,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 177843,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 27536,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 174688,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 258707000,
-       "noise": 0.012204443637010209,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 425984,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "nbody_struct": {
-     "level": 2,
-     "result": "-0.169237033",
-     "metrics": {
-      "run_ns": {
-       "median": 23351000,
-       "noise": 0.027322170356729906,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 1998848,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 179283,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 28976,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 176128,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 332957625,
-       "noise": 0.04036674937238635,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 425984,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "particles": {
-     "level": 2,
-     "result": "434016.6273",
-     "metrics": {
-      "run_ns": {
-       "median": 15189000,
-       "noise": 0.008427151227862268,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 2555904,
-       "noise": 0.00641025641025641,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 354083,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 234432,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 136336,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
        "median": 3000,
        "noise": 0.3333333333333333,
        "n": 3
       },
-      "gc_total_ns": {
-       "median": 117000,
-       "noise": 0.008547008547008548,
-       "n": 3
-      },
       "compile_ns": {
-       "median": 195677542,
-       "noise": 0.00026957615810607434,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 409600,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "spectralnorm": {
-     "level": 2,
-     "result": "1.274224131",
-     "metrics": {
-      "run_ns": {
-       "median": 13759000,
-       "noise": 0.020422995857257067,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 1982464,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 179283,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 49392,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 176128,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 186585917,
-       "noise": 0.006766319882545047,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 409600,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "fannkuch": {
-     "level": 2,
-     "result": "862930",
-     "metrics": {
-      "run_ns": {
-       "median": 141122000,
-       "noise": 0.006115276144045578,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 1884160,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 136003,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 118544,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 155760083,
-       "noise": 0.0177246374477086,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 409600,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "binarytrees": {
-     "level": 2,
-     "result": "6444382",
-     "metrics": {
-      "run_ns": {
-       "median": 228493000,
-       "noise": 0.006065831338377981,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 25034752,
-       "noise": 0.0006544502617801048,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 23063280,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 306553824,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 121424,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 71000,
-       "noise": 0.014084507042253521,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 92633000,
-       "noise": 0.03239666209666102,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 141300125,
-       "noise": 0.06796703116858531,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 409600,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "array": {
-     "level": 2,
-     "result": "5000000",
-     "metrics": {
-      "run_ns": {
-       "median": 63257000,
-       "noise": 0.008362710846230456,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 86605824,
-       "noise": 0.00037835792659856227,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 131939,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 114480,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 111037500,
-       "noise": 0.03570940448046831,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 393216,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "map": {
-     "level": 2,
-     "result": "200001000000",
-     "metrics": {
-      "run_ns": {
-       "median": 140109000,
-       "noise": 0.006102391709312036,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 138543104,
-       "noise": 0.00804162724692526,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 34344528,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 36312896,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 116528,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 10000,
-       "noise": 0.2,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 569000,
-       "noise": 0.0035149384885764497,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 146231084,
-       "noise": 0.056672006890135615,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 409600,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "strings": {
-     "level": 2,
-     "result": "15591416",
-     "metrics": {
-      "run_ns": {
-       "median": 41501000,
-       "noise": 0.01633695573600636,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 24592384,
-       "noise": 0.039973351099267154,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 2175297,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 13031575,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 125488,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 4000,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 120000,
-       "noise": 0.2,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 135469166,
-       "noise": 0.03292783983035667,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 409600,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "classes": {
-     "level": 2,
-     "result": "20499996",
-     "metrics": {
-      "run_ns": {
-       "median": 3199000,
-       "noise": 0.008440137542982182,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 1916928,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 148291,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 130832,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 169276291,
-       "noise": 0.009652119563512885,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 409600,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "sort": {
-     "level": 2,
-     "result": "1009425",
-     "metrics": {
-      "run_ns": {
-       "median": 91360000,
-       "noise": 0.0022110332749562174,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 28917760,
-       "noise": 0.0113314447592068,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 156419,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 20416,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 122608,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 146792166,
-       "noise": 0.019706991720525466,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 409600,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    }
-   },
-   "state": {
-    "state_ns": {
-     "median": 19180,
-     "noise": 0.023983315954118872,
-     "n": 15
-    },
-    "state_bytes": {
-     "median": 115587,
-     "noise": 0.0,
-     "n": 15
-    }
-   },
-   "size": {
-    "size_runtime": 291575,
-    "size_runtime_compiler": 513255
-   },
-   "runs": 15,
-   "machine": "darwin-arm64"
-  },
-  "tork-aot-nochecks": {
-   "runtime": "tork-aot-nochecks",
-   "workloads": {
-    "fib": {
-     "level": 2,
-     "result": "3524578",
-     "metrics": {
-      "run_ns": {
-       "median": 14068000,
-       "noise": 0.006042081319306227,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 1884160,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 136003,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 118544,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 121473375,
-       "noise": 0.022437361273612427,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 393216,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "loops": {
-     "level": 2,
-     "result": "100000007",
-     "metrics": {
-      "run_ns": {
-       "median": 45142000,
-       "noise": 0.025386557972619732,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 1867776,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 131939,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 114480,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 102905583,
-       "noise": 0.023468114455947448,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 393216,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "mandelbrot": {
-     "level": 2,
-     "result": "397380",
-     "metrics": {
-      "run_ns": {
-       "median": 56807000,
-       "noise": 0.009945957364409315,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 1867776,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 136003,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 118544,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 118551959,
-       "noise": 0.05256519632880972,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 393216,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "matmul": {
-     "level": 2,
-     "result": "9802.000000",
-     "metrics": {
-      "run_ns": {
-       "median": 87107000,
-       "noise": 0.009608871847268302,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 3915776,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 2056003,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 1920000,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 118544,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 2000,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 4000,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 136924125,
-       "noise": 0.007103992813538155,
+       "median": 132043500,
+       "noise": 0.004705835576912154,
        "n": 3
       },
       "compile_peak": {
@@ -1311,12 +298,12 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 21761000,
-       "noise": 0.012407518036854925,
+       "median": 21750000,
+       "noise": 0.005425287356321839,
        "n": 15
       },
       "peak_rss": {
-       "median": 2015232,
+       "median": 1998848,
        "noise": 0.0,
        "n": 15
       },
@@ -1346,8 +333,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 252848458,
-       "noise": 0.005202388855383093,
+       "median": 257652958,
+       "noise": 0.024983866088585716,
        "n": 3
       },
       "compile_peak": {
@@ -1377,12 +364,12 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 22614000,
-       "noise": 0.020606703811798,
+       "median": 23432000,
+       "noise": 0.013528508023216115,
        "n": 15
       },
       "peak_rss": {
-       "median": 1998848,
+       "median": 2015232,
        "noise": 0.0,
        "n": 15
       },
@@ -1412,8 +399,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 315825792,
-       "noise": 0.006240256653896082,
+       "median": 310859250,
+       "noise": 0.0001360487101477598,
        "n": 3
       },
       "compile_peak": {
@@ -1443,8 +430,8 @@
      "result": "434016.6273",
      "metrics": {
       "run_ns": {
-       "median": 15117000,
-       "noise": 0.011113316134153601,
+       "median": 14855000,
+       "noise": 0.007943453382699427,
        "n": 15
       },
       "peak_rss": {
@@ -1473,13 +460,13 @@
        "n": 3
       },
       "gc_total_ns": {
-       "median": 123000,
-       "noise": 0.0,
+       "median": 121000,
+       "noise": 0.04132231404958678,
        "n": 3
       },
       "compile_ns": {
-       "median": 200203042,
-       "noise": 0.018838789672336747,
+       "median": 196523417,
+       "noise": 0.039776435395482666,
        "n": 3
       },
       "compile_peak": {
@@ -1509,12 +496,12 @@
      "result": "1.274224131",
      "metrics": {
       "run_ns": {
-       "median": 13712000,
-       "noise": 0.013273045507584598,
+       "median": 13355000,
+       "noise": 0.0037439161362785474,
        "n": 15
       },
       "peak_rss": {
-       "median": 1982464,
+       "median": 2015232,
        "noise": 0.0,
        "n": 15
       },
@@ -1544,8 +531,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 186904958,
-       "noise": 0.00645604596535101,
+       "median": 189776875,
+       "noise": 0.008015771152307151,
        "n": 3
       },
       "compile_peak": {
@@ -1575,12 +562,12 @@
      "result": "862930",
      "metrics": {
       "run_ns": {
-       "median": 125166000,
-       "noise": 0.024111979291500888,
+       "median": 140466000,
+       "noise": 0.004228781342104139,
        "n": 15
       },
       "peak_rss": {
-       "median": 1884160,
+       "median": 1900544,
        "noise": 0.0,
        "n": 15
       },
@@ -1610,8 +597,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 163386208,
-       "noise": 0.030026757215639646,
+       "median": 159341875,
+       "noise": 0.028017060800872337,
        "n": 3
       },
       "compile_peak": {
@@ -1641,22 +628,22 @@
      "result": "6444382",
      "metrics": {
       "run_ns": {
-       "median": 230732000,
-       "noise": 0.014822391345803789,
+       "median": 230578000,
+       "noise": 0.015500177814015213,
        "n": 15
       },
       "peak_rss": {
-       "median": 25034752,
-       "noise": 0.0,
+       "median": 25051136,
+       "noise": 0.0006540222367560497,
        "n": 15
       },
       "heap_peak": {
-       "median": 23063280,
+       "median": 23864528,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 306553824,
+       "median": 306848160,
        "noise": 0.0,
        "n": 3
       },
@@ -1666,18 +653,18 @@
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 32000,
-       "noise": 0.09375,
+       "median": 25000,
+       "noise": 0.08,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 90703000,
-       "noise": 0.013130767449808716,
+       "median": 88908000,
+       "noise": 0.0031943132226571287,
        "n": 3
       },
       "compile_ns": {
-       "median": 136265083,
-       "noise": 0.02106770081371469,
+       "median": 130843083,
+       "noise": 0.006599821558775101,
        "n": 3
       },
       "compile_peak": {
@@ -1707,13 +694,13 @@
      "result": "5000000",
      "metrics": {
       "run_ns": {
-       "median": 61809000,
-       "noise": 0.015984727143296285,
+       "median": 62352000,
+       "noise": 0.018363484731845008,
        "n": 15
       },
       "peak_rss": {
-       "median": 86605824,
-       "noise": 0.00018917896329928113,
+       "median": 84475904,
+       "noise": 0.0001939487975174554,
        "n": 15
       },
       "heap_peak": {
@@ -1742,8 +729,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 105007791,
-       "noise": 0.02042982696398213,
+       "median": 104203208,
+       "noise": 0.021109791552674655,
        "n": 3
       },
       "compile_peak": {
@@ -1773,13 +760,13 @@
      "result": "200001000000",
      "metrics": {
       "run_ns": {
-       "median": 143045000,
-       "noise": 0.024915236464049775,
+       "median": 137213000,
+       "noise": 0.010188538986830694,
        "n": 15
       },
       "peak_rss": {
-       "median": 137478144,
-       "noise": 0.008342271481349065,
+       "median": 137510912,
+       "noise": 0.015131657333492195,
        "n": 15
       },
       "heap_peak": {
@@ -1799,17 +786,17 @@
       },
       "gc_pause_max_ns": {
        "median": 7000,
-       "noise": 0.2857142857142857,
+       "noise": 0.14285714285714285,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 532000,
-       "noise": 0.03383458646616541,
+       "median": 535000,
+       "noise": 0.029906542056074768,
        "n": 3
       },
       "compile_ns": {
-       "median": 141634083,
-       "noise": 0.01001347253400864,
+       "median": 131150041,
+       "noise": 0.009923748327307042,
        "n": 3
       },
       "compile_peak": {
@@ -1839,13 +826,13 @@
      "result": "15591416",
      "metrics": {
       "run_ns": {
-       "median": 41682000,
-       "noise": 0.01211554148073509,
+       "median": 41079000,
+       "noise": 0.007351688210521191,
        "n": 15
       },
       "peak_rss": {
-       "median": 25165824,
-       "noise": 0.055989583333333336,
+       "median": 19447808,
+       "noise": 0.0008424599831508003,
        "n": 15
       },
       "heap_peak": {
@@ -1864,18 +851,18 @@
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 3000,
-       "noise": 0.0,
+       "median": 4000,
+       "noise": 0.5,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 137000,
-       "noise": 0.058394160583941604,
+       "median": 82000,
+       "noise": 0.07317073170731707,
        "n": 3
       },
       "compile_ns": {
-       "median": 136887416,
-       "noise": 0.01660792545021085,
+       "median": 130216875,
+       "noise": 0.013929323676366831,
        "n": 3
       },
       "compile_peak": {
@@ -1905,12 +892,12 @@
      "result": "20499996",
      "metrics": {
       "run_ns": {
-       "median": 3209000,
-       "noise": 0.020255531318167652,
+       "median": 3029000,
+       "noise": 0.00924397490921096,
        "n": 15
       },
       "peak_rss": {
-       "median": 1916928,
+       "median": 1933312,
        "noise": 0.0,
        "n": 15
       },
@@ -1940,8 +927,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 169451875,
-       "noise": 0.019511687315351335,
+       "median": 156518916,
+       "noise": 0.02063728194999766,
        "n": 3
       },
       "compile_peak": {
@@ -1971,13 +958,13 @@
      "result": "1009425",
      "metrics": {
       "run_ns": {
-       "median": 91431000,
-       "noise": 0.004899869847207183,
+       "median": 87815000,
+       "noise": 0.009565563969709047,
        "n": 15
       },
       "peak_rss": {
-       "median": 29261824,
-       "noise": 0.013437849944008958,
+       "median": 27836416,
+       "noise": 0.0,
        "n": 15
       },
       "heap_peak": {
@@ -2006,8 +993,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 143404500,
-       "noise": 0.0020527598506323024,
+       "median": 136013042,
+       "noise": 0.023594862322099966,
        "n": 3
       },
       "compile_peak": {
@@ -2035,8 +1022,8 @@
    },
    "state": {
     "state_ns": {
-     "median": 19230,
-     "noise": 0.021320852834113363,
+     "median": 18620,
+     "noise": 0.015574650912996778,
      "n": 15
     },
     "state_bytes": {
@@ -2052,16 +1039,16 @@
    "runs": 15,
    "machine": "darwin-arm64"
   },
-  "tork-aot-ftlc": {
-   "runtime": "tork-aot-ftlc",
+  "tork-aot-sandbox": {
+   "runtime": "tork-aot-sandbox",
    "workloads": {
     "fib": {
      "level": 2,
      "result": "3524578",
      "metrics": {
       "run_ns": {
-       "median": 14856000,
-       "noise": 0.0037022078621432417,
+       "median": 14096000,
+       "noise": 0.007307037457434733,
        "n": 15
       },
       "peak_rss": {
@@ -2095,8 +1082,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 200556625,
-       "noise": 0.07715547167788649,
+       "median": 106231375,
+       "noise": 0.011664397641468916,
        "n": 3
       },
       "compile_peak": {
@@ -2105,7 +1092,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 606208,
+       "median": 393216,
        "noise": 0.0,
        "n": 3
       },
@@ -2126,12 +1113,12 @@
      "result": "100000007",
      "metrics": {
       "run_ns": {
-       "median": 53441000,
-       "noise": 0.014258715218652346,
+       "median": 43704000,
+       "noise": 0.0010754164378546586,
        "n": 15
       },
       "peak_rss": {
-       "median": 1900544,
+       "median": 1884160,
        "noise": 0.0,
        "n": 15
       },
@@ -2161,8 +1148,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 204640458,
-       "noise": 0.08015501020819646,
+       "median": 114852833,
+       "noise": 0.05921636256025135,
        "n": 3
       },
       "compile_peak": {
@@ -2171,7 +1158,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 589824,
+       "median": 393216,
        "noise": 0.0,
        "n": 3
       },
@@ -2192,12 +1179,12 @@
      "result": "397380",
      "metrics": {
       "run_ns": {
-       "median": 57755000,
-       "noise": 0.013037832222318415,
+       "median": 56484000,
+       "noise": 0.01232207350754196,
        "n": 15
       },
       "peak_rss": {
-       "median": 1900544,
+       "median": 1884160,
        "noise": 0.0,
        "n": 15
       },
@@ -2227,8 +1214,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 182140166,
-       "noise": 0.050142009862887686,
+       "median": 116242709,
+       "noise": 0.0028005283324909437,
        "n": 3
       },
       "compile_peak": {
@@ -2237,7 +1224,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 606208,
+       "median": 393216,
        "noise": 0.0,
        "n": 3
       },
@@ -2258,12 +1245,12 @@
      "result": "9802.000000",
      "metrics": {
       "run_ns": {
-       "median": 120684000,
-       "noise": 0.012180570746743561,
+       "median": 86288000,
+       "noise": 0.0006721676246986835,
        "n": 15
       },
       "peak_rss": {
-       "median": 3915776,
+       "median": 3932160,
        "noise": 0.0,
        "n": 15
       },
@@ -2283,18 +1270,18 @@
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 2000,
+       "median": 1000,
        "noise": 0.0,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 4000,
+       "median": 2000,
        "noise": 0.0,
        "n": 3
       },
       "compile_ns": {
-       "median": 182441416,
-       "noise": 0.054907127008924334,
+       "median": 132043500,
+       "noise": 0.004705835576912154,
        "n": 3
       },
       "compile_peak": {
@@ -2303,7 +1290,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 606208,
+       "median": 409600,
        "noise": 0.0,
        "n": 3
       },
@@ -2324,12 +1311,12 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 29671000,
-       "noise": 0.010279397391392268,
+       "median": 21744000,
+       "noise": 0.004644959529065489,
        "n": 15
       },
       "peak_rss": {
-       "median": 2064384,
+       "median": 1998848,
        "noise": 0.0,
        "n": 15
       },
@@ -2359,8 +1346,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 174949792,
-       "noise": 0.0007444993132658312,
+       "median": 257652958,
+       "noise": 0.024983866088585716,
        "n": 3
       },
       "compile_peak": {
@@ -2369,7 +1356,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 638976,
+       "median": 425984,
        "noise": 0.0,
        "n": 3
       },
@@ -2390,12 +1377,12 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 31084000,
-       "noise": 0.01489512289280659,
+       "median": 23423000,
+       "noise": 0.007215130427357725,
        "n": 15
       },
       "peak_rss": {
-       "median": 2064384,
+       "median": 2015232,
        "noise": 0.0,
        "n": 15
       },
@@ -2425,8 +1412,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 184371833,
-       "noise": 0.0032298859880619617,
+       "median": 310859250,
+       "noise": 0.0001360487101477598,
        "n": 3
       },
       "compile_peak": {
@@ -2435,7 +1422,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 638976,
+       "median": 425984,
        "noise": 0.0,
        "n": 3
       },
@@ -2456,12 +1443,12 @@
      "result": "434016.6273",
      "metrics": {
       "run_ns": {
-       "median": 17637000,
-       "noise": 0.004989510687758689,
+       "median": 14872000,
+       "noise": 0.008741258741258742,
        "n": 15
       },
       "peak_rss": {
-       "median": 2621440,
+       "median": 2539520,
        "noise": 0.0,
        "n": 15
       },
@@ -2481,18 +1468,18 @@
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 3000,
+       "median": 2000,
        "noise": 0.0,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 141000,
-       "noise": 0.03546099290780142,
+       "median": 115000,
+       "noise": 0.008695652173913044,
        "n": 3
       },
       "compile_ns": {
-       "median": 194406500,
-       "noise": 0.013221862437727133,
+       "median": 196523417,
+       "noise": 0.039776435395482666,
        "n": 3
       },
       "compile_peak": {
@@ -2501,73 +1488,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 622592,
-       "noise": 0.0,
-       "n": 3
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "spectralnorm": {
-     "level": 2,
-     "result": "1.274224131",
-     "metrics": {
-      "run_ns": {
-       "median": 13867000,
-       "noise": 0.015288094036201053,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 2080768,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 179283,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 49392,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 176128,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 172087041,
-       "noise": 0.010892737704752561,
-       "n": 3
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 622592,
+       "median": 409600,
        "noise": 0.0,
        "n": 3
       },
@@ -2588,8 +1509,8 @@
      "result": "862930",
      "metrics": {
       "run_ns": {
-       "median": 166350000,
-       "noise": 0.0038954012623985575,
+       "median": 140285000,
+       "noise": 0.003770894963823645,
        "n": 15
       },
       "peak_rss": {
@@ -2623,8 +1544,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 179886667,
-       "noise": 0.03885525323563864,
+       "median": 159341875,
+       "noise": 0.028017060800872337,
        "n": 3
       },
       "compile_peak": {
@@ -2633,7 +1554,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 606208,
+       "median": 409600,
        "noise": 0.0,
        "n": 3
       },
@@ -2654,12 +1575,12 @@
      "result": "6444382",
      "metrics": {
       "run_ns": {
-       "median": 273195000,
-       "noise": 0.014945368692692033,
+       "median": 228147000,
+       "noise": 0.0033574844288989116,
        "n": 15
       },
       "peak_rss": {
-       "median": 24969216,
+       "median": 25051136,
        "noise": 0.0,
        "n": 15
       },
@@ -2669,7 +1590,7 @@
        "n": 3
       },
       "alloc_total": {
-       "median": 306553824,
+       "median": 306390304,
        "noise": 0.0,
        "n": 3
       },
@@ -2679,18 +1600,18 @@
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 52000,
-       "noise": 0.21153846153846154,
+       "median": 27000,
+       "noise": 0.3333333333333333,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 90370000,
-       "noise": 0.011508243886245436,
+       "median": 89249000,
+       "noise": 0.0012661206288025635,
        "n": 3
       },
       "compile_ns": {
-       "median": 192710458,
-       "noise": 0.0005699379324810696,
+       "median": 130843083,
+       "noise": 0.006599821558775101,
        "n": 3
       },
       "compile_peak": {
@@ -2699,7 +1620,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 606208,
+       "median": 409600,
        "noise": 0.0,
        "n": 3
       },
@@ -2720,13 +1641,13 @@
      "result": "5000000",
      "metrics": {
       "run_ns": {
-       "median": 59445000,
-       "noise": 0.014416687694507529,
+       "median": 63338000,
+       "noise": 0.012235940509646657,
        "n": 15
       },
       "peak_rss": {
-       "median": 83214336,
-       "noise": 0.0,
+       "median": 84508672,
+       "noise": 0.00038774718883288094,
        "n": 15
       },
       "heap_peak": {
@@ -2755,8 +1676,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 176169917,
-       "noise": 0.006305230875484831,
+       "median": 104203208,
+       "noise": 0.021109791552674655,
        "n": 3
       },
       "compile_peak": {
@@ -2765,7 +1686,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 606208,
+       "median": 393216,
        "noise": 0.0,
        "n": 3
       },
@@ -2786,13 +1707,13 @@
      "result": "200001000000",
      "metrics": {
       "run_ns": {
-       "median": 150096000,
-       "noise": 0.013031659737767829,
+       "median": 137727000,
+       "noise": 0.011094411408075395,
        "n": 15
       },
       "peak_rss": {
-       "median": 132087808,
-       "noise": 0.0,
+       "median": 137641984,
+       "noise": 0.014164980359481015,
        "n": 15
       },
       "heap_peak": {
@@ -2811,18 +1732,18 @@
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 9000,
-       "noise": 0.2222222222222222,
+       "median": 7000,
+       "noise": 0.0,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 857000,
-       "noise": 0.10268378063010501,
+       "median": 525000,
+       "noise": 0.0019047619047619048,
        "n": 3
       },
       "compile_ns": {
-       "median": 186734000,
-       "noise": 0.027136193730118777,
+       "median": 131150041,
+       "noise": 0.009923748327307042,
        "n": 3
       },
       "compile_peak": {
@@ -2831,7 +1752,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 606208,
+       "median": 409600,
        "noise": 0.0,
        "n": 3
       },
@@ -2852,43 +1773,43 @@
      "result": "15591416",
      "metrics": {
       "run_ns": {
-       "median": 33270000,
-       "noise": 0.011151187255785993,
+       "median": 86811000,
+       "noise": 0.006819412286461393,
        "n": 15
       },
       "peak_rss": {
-       "median": 19300352,
+       "median": 6602752,
        "noise": 0.0,
        "n": 15
       },
       "heap_peak": {
-       "median": 2175297,
+       "median": 1123471,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 13031575,
+       "median": 18487440,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 125488,
+       "median": 127536,
        "noise": 0.0,
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 6000,
-       "noise": 0.16666666666666666,
+       "median": 4000,
+       "noise": 0.0,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 131000,
-       "noise": 0.10687022900763359,
+       "median": 1511000,
+       "noise": 0.015221707478491065,
        "n": 3
       },
       "compile_ns": {
-       "median": 182934084,
-       "noise": 0.00423193963132644,
+       "median": 130216875,
+       "noise": 0.013929323676366831,
        "n": 3
       },
       "compile_peak": {
@@ -2897,7 +1818,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 606208,
+       "median": 409600,
        "noise": 0.0,
        "n": 3
       },
@@ -2918,12 +1839,12 @@
      "result": "20499996",
      "metrics": {
       "run_ns": {
-       "median": 3173000,
-       "noise": 0.007248660573589662,
+       "median": 3027000,
+       "noise": 0.00958044268252395,
        "n": 15
       },
       "peak_rss": {
-       "median": 1900544,
+       "median": 1933312,
        "noise": 0.0,
        "n": 15
       },
@@ -2953,8 +1874,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 180032333,
-       "noise": 0.004951888281090042,
+       "median": 156518916,
+       "noise": 0.02063728194999766,
        "n": 3
       },
       "compile_peak": {
@@ -2963,7 +1884,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 622592,
+       "median": 409600,
        "noise": 0.0,
        "n": 3
       },
@@ -2984,12 +1905,12 @@
      "result": "1009425",
      "metrics": {
       "run_ns": {
-       "median": 81875000,
-       "noise": 0.0034931297709923665,
+       "median": 87557000,
+       "noise": 0.007263839555946412,
        "n": 15
       },
       "peak_rss": {
-       "median": 27295744,
+       "median": 27836416,
        "noise": 0.0,
        "n": 15
       },
@@ -3019,8 +1940,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 179163250,
-       "noise": 0.0011372309890560705,
+       "median": 136013042,
+       "noise": 0.023594862322099966,
        "n": 3
       },
       "compile_peak": {
@@ -3029,7 +1950,7 @@
        "n": 0
       },
       "bytecode_size": {
-       "median": 622592,
+       "median": 409600,
        "noise": 0.0,
        "n": 3
       },
@@ -3048,8 +1969,8 @@
    },
    "state": {
     "state_ns": {
-     "median": 18160,
-     "noise": 0.015418502202643172,
+     "median": 18680,
+     "noise": 0.010706638115631691,
      "n": 15
     },
     "state_bytes": {
@@ -3059,1021 +1980,8 @@
     }
    },
    "size": {
-    "size_runtime": null,
-    "size_runtime_compiler": null
-   },
-   "runs": 15,
-   "machine": "darwin-arm64"
-  },
-  "tork": {
-   "runtime": "tork",
-   "workloads": {
-    "fib": {
-     "level": 2,
-     "result": "3524578",
-     "metrics": {
-      "run_ns": {
-       "median": 147375125,
-       "noise": 0.004522187852257971,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 2080768,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 134915,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 2976,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 117456,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 3000,
-       "noise": 0.031,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 14043,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 138,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 158,
-       "noise": 0.0189873417721519,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "loops": {
-     "level": 1,
-     "result": "100000007",
-     "metrics": {
-      "run_ns": {
-       "median": 242260917,
-       "noise": 0.0036169721920106495,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 2097152,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 131939,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 114480,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 3253,
-       "noise": 0.013525976022133415,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 14735,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 191,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 138,
-       "noise": 0.021739130434782608,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "mandelbrot": {
-     "level": 2,
-     "result": "397380",
-     "metrics": {
-      "run_ns": {
-       "median": 390895083,
-       "noise": 0.004520394542798585,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 2097152,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 131939,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 114480,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 5745,
-       "noise": 0.006788511749347258,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 17822,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 282,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 163,
-       "noise": 0.012269938650306749,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "matmul": {
-     "level": 2,
-     "result": "9802.000000",
-     "metrics": {
-      "run_ns": {
-       "median": 139864167,
-       "noise": 0.004941701758392484,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 4112384,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 2051939,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 1920000,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 114480,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 1167,
-       "noise": 0.35732647814910024,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 2542,
-       "noise": 0.1966955153422502,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 9373,
-       "noise": 0.009495359009922117,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 27255,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 582,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 350,
-       "noise": 0.005714285714285714,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "nbody": {
-     "level": 1,
-     "result": "-0.169237033",
-     "metrics": {
-      "run_ns": {
-       "median": 529632125,
-       "noise": 0.005690978431491481,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 2244608,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 177843,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 28976,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 176128,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 22996,
-       "noise": 0.016046268916333276,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 42197,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 1632,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 1197,
-       "noise": 0.006683375104427736,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 20416,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "nbody_struct": {
-     "level": 2,
-     "result": "-0.169237033",
-     "metrics": {
-      "run_ns": {
-       "median": 672234000,
-       "noise": 0.002354276933329763,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 2293760,
-       "noise": 0.007142857142857143,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 179451,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 33040,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 176128,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 30102,
-       "noise": 0.008006112550661085,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 55851,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 2260,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 929,
-       "noise": 0.01829924650161464,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 17960,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "particles": {
-     "level": 2,
-     "result": "434016.6273",
-     "metrics": {
-      "run_ns": {
-       "median": 294475625,
-       "noise": 0.006709101984247423,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 4358144,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 2261168,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 2130336,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 130832,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 3208,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 141342,
-       "noise": 0.01768051959077981,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 12280,
-       "noise": 0.010667752442996743,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 34843,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 846,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 474,
-       "noise": 0.012658227848101266,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "spectralnorm": {
-     "level": 2,
-     "result": "1.274224131",
-     "metrics": {
-      "run_ns": {
-       "median": 270210958,
-       "noise": 0.015171786630503711,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 2260992,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 206035,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 78192,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 176128,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 14462,
-       "noise": 0.007260406582768635,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 28561,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 924,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 576,
-       "noise": 0.012152777777777778,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "fannkuch": {
-     "level": 1,
-     "result": "862930",
-     "metrics": {
-      "run_ns": {
-       "median": 164846084,
-       "noise": 0.006580890329187316,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 2097152,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 131939,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 114480,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 9918,
-       "noise": 0.007965315587820125,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 23771,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 512,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 178,
-       "noise": 0.028089887640449437,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "binarytrees": {
-     "level": 2,
-     "result": "6444382",
-     "metrics": {
-      "run_ns": {
-       "median": 344752875,
-       "noise": 0.0027184921953152673,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 25755648,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 23602896,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 306700992,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 121424,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 52709,
-       "noise": 0.41818285302320285,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 87683055,
-       "noise": 0.01756009755818841,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 6950,
-       "noise": 0.025611510791366907,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 20582,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 422,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 228,
-       "noise": 0.021929824561403508,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 4064,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "array": {
-     "level": 2,
-     "result": "5000000",
-     "metrics": {
-      "run_ns": {
-       "median": 271052958,
-       "noise": 0.002828015623426622,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 174424064,
-       "noise": 9.393199323689649e-05,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 34737904,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 167772160,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 118544,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 12208,
-       "noise": 0.3310124508519004,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 3306005,
-       "noise": 0.03734204878698005,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 3894,
-       "noise": 0.01926040061633282,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 15448,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 205,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 116,
-       "noise": 0.02586206896551724,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 4064,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "map": {
-     "level": 2,
-     "result": "200001000000",
-     "metrics": {
-      "run_ns": {
-       "median": 247927000,
-       "noise": 0.03183934383911393,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 99827712,
-       "noise": 0.0003282455276546857,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 87427480,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 192340368,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 116528,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 270500,
-       "noise": 0.3638336414048059,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 15454279,
-       "noise": 0.040474227235058974,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 6150,
-       "noise": 0.01869918699186992,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 20209,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 381,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 207,
-       "noise": 0.014492753623188406,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "strings": {
-     "level": 2,
-     "result": "15591416",
-     "metrics": {
-      "run_ns": {
-       "median": 248273875,
-       "noise": 0.021144661314042808,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 15384576,
-       "noise": 0.03194888178913738,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 7129625,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 220425360,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 234768,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 64541,
-       "noise": 0.11428394353976543,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 38585936,
-       "noise": 0.0029058514998832733,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 7002,
-       "noise": 0.01213938874607255,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 21400,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 464,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 337,
-       "noise": 0.017804154302670624,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "classes": {
-     "level": 2,
-     "result": "20499996",
-     "metrics": {
-      "run_ns": {
-       "median": 319352625,
-       "noise": 0.004788073998139204,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 2408448,
-       "noise": 0.0,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 401699,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 543680,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 134896,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 25166,
-       "noise": 0.2119128983549233,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 25525755,
-       "noise": 0.003973437808205869,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 13780,
-       "noise": 0.017706821480406386,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 37212,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 1062,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 1053,
-       "noise": 0.01899335232668566,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    },
-    "sort": {
-     "level": 2,
-     "result": "1009425",
-     "metrics": {
-      "run_ns": {
-       "median": 407902625,
-       "noise": 0.005426846664691114,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 29163520,
-       "noise": 0.035955056179775284,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": 19702800,
-       "noise": 0.0,
-       "n": 3
-      },
-      "alloc_total": {
-       "median": 75613440,
-       "noise": 0.0,
-       "n": 3
-      },
-      "heap_live": {
-       "median": 120592,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_pause_max_ns": {
-       "median": 59542,
-       "noise": 0.2526116018944611,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 12509511,
-       "noise": 7.88999665934184e-05,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 6910,
-       "noise": 0.008104196816208394,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": 20792,
-       "noise": 0.0,
-       "n": 15
-      },
-      "bytecode_size": {
-       "median": 467,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": 362,
-       "noise": 0.011049723756906077,
-       "n": 15
-      },
-      "load_bytes": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 15
-      }
-     }
-    }
-   },
-   "state": {
-    "state_ns": {
-     "median": 18106,
-     "noise": 0.009223461835855517,
-     "n": 15
-    },
-    "state_bytes": {
-     "median": 115587,
-     "noise": 0.0,
-     "n": 15
-    }
-   },
-   "size": {
-    "size_runtime": 262409,
-    "size_runtime_compiler": 501409
+    "size_runtime": 291575,
+    "size_runtime_compiler": 513255
    },
    "runs": 15,
    "machine": "darwin-arm64"
@@ -4086,8 +1994,8 @@
      "result": "3524578",
      "metrics": {
       "run_ns": {
-       "median": 98366458,
-       "noise": 0.005110563196247241,
+       "median": 99662250,
+       "noise": 0.012001364608966785,
        "n": 15
       },
       "peak_rss": {
@@ -4096,17 +2004,17 @@
        "n": 15
       },
       "heap_peak": {
-       "median": 320016,
+       "median": 393696,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 6192,
+       "median": 22552,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 208640,
+       "median": 272984,
        "noise": 0.0,
        "n": 3
       },
@@ -4121,27 +2029,27 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 8092,
-       "noise": 0.0365793376173999,
+       "median": 8217,
+       "noise": 0.029572836801752465,
        "n": 15
       },
       "compile_peak": {
-       "median": 20956,
+       "median": 20988,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 196,
+       "median": 215,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 14825,
-       "noise": 0.011399662731871839,
+       "median": 14677,
+       "noise": 0.015466375962390134,
        "n": 15
       },
       "load_bytes": {
-       "median": 65440,
+       "median": 98160,
        "noise": 0.0,
        "n": 15
       }
@@ -4152,8 +2060,8 @@
      "result": "100000007",
      "metrics": {
       "run_ns": {
-       "median": 144978709,
-       "noise": 0.007359708245160329,
+       "median": 143343833,
+       "noise": 0.0005903637305415155,
        "n": 15
       },
       "peak_rss": {
@@ -4162,17 +2070,17 @@
        "n": 15
       },
       "heap_peak": {
-       "median": 320016,
+       "median": 354784,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 0,
+       "median": 16360,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 254576,
+       "median": 272984,
        "noise": 0.0,
        "n": 3
       },
@@ -4187,8 +2095,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 8255,
-       "noise": 0.014900060569351907,
+       "median": 8985,
+       "noise": 0.020923761825264328,
        "n": 15
       },
       "compile_peak": {
@@ -4197,13 +2105,13 @@
        "n": 15
       },
       "bytecode_size": {
-       "median": 270,
+       "median": 274,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 23428,
-       "noise": 0.02428717773604234,
+       "median": 24563,
+       "noise": 0.008427309367748239,
        "n": 15
       },
       "load_bytes": {
@@ -4218,8 +2126,8 @@
      "result": "397380",
      "metrics": {
       "run_ns": {
-       "median": 194307667,
-       "noise": 0.009254441822926113,
+       "median": 188967000,
+       "noise": 0.002924896939677298,
        "n": 15
       },
       "peak_rss": {
@@ -4228,17 +2136,17 @@
        "n": 15
       },
       "heap_peak": {
-       "median": 369096,
+       "median": 403864,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 0,
+       "median": 16360,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 254576,
+       "median": 272984,
        "noise": 0.0,
        "n": 3
       },
@@ -4253,23 +2161,23 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 17893,
-       "noise": 0.005085787738221651,
+       "median": 19132,
+       "noise": 0.006167677190048087,
        "n": 15
       },
       "compile_peak": {
-       "median": 28480,
+       "median": 29248,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 374,
+       "median": 382,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 34261,
-       "noise": 0.0016345115437377776,
+       "median": 35142,
+       "noise": 0.0017642706732684536,
        "n": 15
       },
       "load_bytes": {
@@ -4284,8 +2192,8 @@
      "result": "9802.000000",
      "metrics": {
       "run_ns": {
-       "median": 38293584,
-       "noise": 0.004470957850275911,
+       "median": 137699875,
+       "noise": 0.0015180986910845054,
        "n": 15
       },
       "peak_rss": {
@@ -4294,48 +2202,48 @@
        "n": 15
       },
       "heap_peak": {
-       "median": 2305456,
+       "median": 2340224,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 1920000,
+       "median": 1936360,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 254576,
+       "median": 272984,
        "noise": 0.0,
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 4084,
-       "noise": 0.3876101860920666,
+       "median": 33166,
+       "noise": 0.007507688596755714,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 6918,
-       "noise": 0.10870193697600462,
+       "median": 50624,
+       "noise": 0.003259323640960809,
        "n": 3
       },
       "compile_ns": {
-       "median": 29344,
-       "noise": 0.007360959651035987,
+       "median": 30124,
+       "noise": 0.019984065861107424,
        "n": 15
       },
       "compile_peak": {
-       "median": 47608,
+       "median": 47728,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 711,
+       "median": 739,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 95461,
-       "noise": 0.007657577440001676,
+       "median": 94166,
+       "noise": 0.010810696004927468,
        "n": 15
       },
       "load_bytes": {
@@ -4350,8 +2258,8 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 154332167,
-       "noise": 0.006615328611306287,
+       "median": 519371917,
+       "noise": 0.0024411697253935278,
        "n": 15
       },
       "peak_rss": {
@@ -4360,17 +2268,17 @@
        "n": 15
       },
       "heap_peak": {
-       "median": 434560,
+       "median": 470848,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 0,
+       "median": 17880,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 254576,
+       "median": 272984,
        "noise": 0.0,
        "n": 3
       },
@@ -4385,23 +2293,23 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 70922,
-       "noise": 0.020303995939200813,
+       "median": 73955,
+       "noise": 0.006639172469745116,
        "n": 15
       },
       "compile_peak": {
-       "median": 86276,
+       "median": 86532,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 1824,
+       "median": 1833,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 363710,
-       "noise": 0.009554315251161639,
+       "median": 368986,
+       "noise": 0.00645552947808318,
        "n": 15
       },
       "load_bytes": {
@@ -4416,8 +2324,8 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 149597000,
-       "noise": 0.004314090523205679,
+       "median": 484575666,
+       "noise": 0.0022354630576930374,
        "n": 15
       },
       "peak_rss": {
@@ -4426,17 +2334,17 @@
        "n": 15
       },
       "heap_peak": {
-       "median": 419720,
+       "median": 454488,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 34264,
+       "median": 17880,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 254576,
+       "median": 272984,
        "noise": 0.0,
        "n": 3
       },
@@ -4451,23 +2359,23 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 73848,
-       "noise": 0.018226627667641642,
+       "median": 72539,
+       "noise": 0.00765105667296213,
        "n": 15
       },
       "compile_peak": {
-       "median": 86244,
+       "median": 86500,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 1815,
+       "median": 1824,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 375821,
-       "noise": 0.020685379475867502,
+       "median": 360221,
+       "noise": 0.011776104113863433,
        "n": 15
       },
       "load_bytes": {
@@ -4482,8 +2390,8 @@
      "result": "434016.6273",
      "metrics": {
       "run_ns": {
-       "median": 120229958,
-       "noise": 0.005873469572367313,
+       "median": 120548708,
+       "noise": 0.005913236332653188,
        "n": 15
       },
       "peak_rss": {
@@ -4492,52 +2400,52 @@
        "n": 15
       },
       "heap_peak": {
-       "median": 2529000,
+       "median": 2547408,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 2127184,
+       "median": 2403640,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 254576,
+       "median": 272984,
        "noise": 0.0,
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 10500,
-       "noise": 0.003904761904761905,
+       "median": 12959,
+       "noise": 7.716644802839726e-05,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 178124,
-       "noise": 5.614066605286205e-06,
+       "median": 181744,
+       "noise": 0.001584646535786601,
        "n": 3
       },
       "compile_ns": {
-       "median": 33673,
-       "noise": 0.02063968164404716,
+       "median": 34560,
+       "noise": 0.008362268518518519,
        "n": 15
       },
       "compile_peak": {
-       "median": 47864,
+       "median": 47992,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 870,
+       "median": 877,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 145552,
-       "noise": 0.005097834450917885,
+       "median": 151995,
+       "noise": 0.00526991019441429,
        "n": 15
       },
       "load_bytes": {
-       "median": 147240,
+       "median": 130880,
        "noise": 0.0,
        "n": 15
       }
@@ -4548,8 +2456,8 @@
      "result": "1.274224131",
      "metrics": {
       "run_ns": {
-       "median": 51761667,
-       "noise": 0.012997881231298056,
+       "median": 51107500,
+       "noise": 0.004260627109524042,
        "n": 15
       },
       "peak_rss": {
@@ -4558,17 +2466,17 @@
        "n": 15
       },
       "heap_peak": {
-       "median": 397896,
+       "median": 449024,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 28800,
+       "median": 45160,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 254576,
+       "median": 272984,
        "noise": 0.0,
        "n": 3
       },
@@ -4583,27 +2491,27 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 35611,
-       "noise": 0.014349498750386117,
+       "median": 36357,
+       "noise": 0.01463267046235938,
        "n": 15
       },
       "compile_peak": {
-       "median": 49384,
+       "median": 49568,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 1097,
+       "median": 1127,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 143714,
-       "noise": 0.0031451354774065157,
+       "median": 144857,
+       "noise": 0.009423086216061357,
        "n": 15
       },
       "load_bytes": {
-       "median": 114520,
+       "median": 130880,
        "noise": 0.0,
        "n": 15
       }
@@ -4614,8 +2522,8 @@
      "result": "862930",
      "metrics": {
       "run_ns": {
-       "median": 108828584,
-       "noise": 0.006111666398232288,
+       "median": 107133041,
+       "noise": 0.010038145001409976,
        "n": 15
       },
       "peak_rss": {
@@ -4624,17 +2532,17 @@
        "n": 15
       },
       "heap_peak": {
-       "median": 352736,
+       "median": 371144,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 0,
+       "median": 16360,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 254576,
+       "median": 272984,
        "noise": 0.0,
        "n": 3
       },
@@ -4649,27 +2557,27 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 31807,
-       "noise": 0.015405413902600057,
+       "median": 33891,
+       "noise": 0.01758578973768847,
        "n": 15
       },
       "compile_peak": {
-       "median": 44064,
+       "median": 44128,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 612,
+       "median": 620,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 104006,
-       "noise": 0.0049035632559660015,
+       "median": 107968,
+       "noise": 0.009623221695317132,
        "n": 15
       },
       "load_bytes": {
-       "median": 98160,
+       "median": 81800,
        "noise": 0.0,
        "n": 15
       }
@@ -4680,62 +2588,62 @@
      "result": "6444382",
      "metrics": {
       "run_ns": {
-       "median": 296055709,
-       "noise": 0.005666159945593213,
+       "median": 297576958,
+       "noise": 0.007636679987836962,
        "n": 15
       },
       "peak_rss": {
-       "median": 28934144,
-       "noise": 0.039637599093997736,
+       "median": 29229056,
+       "noise": 0.053251121076233185,
        "n": 15
       },
       "heap_peak": {
-       "median": 25337936,
-       "noise": 0.009039410313452524,
+       "median": 26239808,
+       "noise": 0.02308583965248526,
        "n": 3
       },
       "alloc_total": {
-       "median": 321989560,
-       "noise": 0.001219418418410833,
+       "median": 321629592,
+       "noise": 0.0008682534410577494,
        "n": 3
       },
       "heap_live": {
-       "median": 239272,
+       "median": 272984,
        "noise": 0.0,
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 129541,
-       "noise": 0.09326776850572406,
+       "median": 114584,
+       "noise": 0.009102492494589122,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 89027539,
-       "noise": 0.02281324433779979,
+       "median": 84311614,
+       "noise": 0.015830808315447503,
        "n": 3
       },
       "compile_ns": {
-       "median": 21021,
-       "noise": 0.020122734408448695,
+       "median": 21869,
+       "noise": 0.013626594723124058,
        "n": 15
       },
       "compile_peak": {
-       "median": 34052,
+       "median": 34116,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 677,
+       "median": 707,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 87280,
-       "noise": 0.01856095325389551,
+       "median": 88729,
+       "noise": 0.00360648716879487,
        "n": 15
       },
       "load_bytes": {
-       "median": 130880,
+       "median": 114520,
        "noise": 0.0,
        "n": 15
       }
@@ -4746,43 +2654,43 @@
      "result": "5000000",
      "metrics": {
       "run_ns": {
-       "median": 209304083,
-       "noise": 0.011045130925611232,
+       "median": 458551500,
+       "noise": 0.01061331169999444,
        "n": 15
       },
       "peak_rss": {
-       "median": 175816704,
-       "noise": 0.0,
+       "median": 70811648,
+       "noise": 0.00023137436372049977,
        "n": 15
       },
       "heap_peak": {
-       "median": 168108536,
+       "median": 59091400,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 167935760,
+       "median": 335703800,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 254576,
+       "median": 272984,
        "noise": 0.0,
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 414917,
-       "noise": 0.06427068546239369,
+       "median": 377833,
+       "noise": 0.0039673612416067415,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 835001,
-       "noise": 0.04695802759517653,
+       "median": 2819121,
+       "noise": 0.05610578616526215,
        "n": 3
       },
       "compile_ns": {
-       "median": 10780,
-       "noise": 0.03766233766233766,
+       "median": 11254,
+       "noise": 0.020970321663408564,
        "n": 15
       },
       "compile_peak": {
@@ -4791,13 +2699,13 @@
        "n": 15
       },
       "bytecode_size": {
-       "median": 309,
+       "median": 313,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 42357,
-       "noise": 0.017305286021200746,
+       "median": 41543,
+       "noise": 0.011795007582504874,
        "n": 15
       },
       "load_bytes": {
@@ -4812,58 +2720,58 @@
      "result": "200001000000",
      "metrics": {
       "run_ns": {
-       "median": 261142459,
-       "noise": 0.015118824472737312,
+       "median": 264002958,
+       "noise": 0.014328123550797487,
        "n": 15
       },
       "peak_rss": {
-       "median": 119259136,
-       "noise": 0.00013738150844896276,
+       "median": 92160000,
+       "noise": 0.00017777777777777779,
        "n": 15
       },
       "heap_peak": {
-       "median": 107277376,
-       "noise": 0.00015250186581744878,
+       "median": 78907040,
+       "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 195441600,
+       "median": 195114400,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 256624,
+       "median": 275032,
        "noise": 0.0,
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 2009583,
-       "noise": 0.0013067387612255876,
+       "median": 1628000,
+       "noise": 0.033604422604422604,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 4869616,
-       "noise": 0.04454211584650617,
+       "median": 12270668,
+       "noise": 0.08125841233745383,
        "n": 3
       },
       "compile_ns": {
-       "median": 16396,
-       "noise": 0.01890705050012198,
+       "median": 18114,
+       "noise": 0.01231091973059512,
        "n": 15
       },
       "compile_peak": {
-       "median": 24416,
+       "median": 24448,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 477,
+       "median": 481,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 52927,
-       "noise": 0.00683960927314981,
+       "median": 57288,
+       "noise": 0.0228494623655914,
        "n": 15
       },
       "load_bytes": {
@@ -4878,58 +2786,58 @@
      "result": "15591416",
      "metrics": {
       "run_ns": {
-       "median": 257437500,
-       "noise": 0.026275958242291817,
+       "median": 262449583,
+       "noise": 0.01655000533950172,
        "n": 15
       },
       "peak_rss": {
-       "median": 18104320,
-       "noise": 0.00904977375565611,
+       "median": 13205504,
+       "noise": 0.00620347394540943,
        "n": 15
       },
       "heap_peak": {
-       "median": 7900249,
-       "noise": 0.011658746452168786,
+       "median": 7091916,
+       "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 325557016,
-       "noise": 0.0024125543649779614,
+       "median": 352358656,
+       "noise": 0.0027971045502001232,
        "n": 3
       },
       "heap_live": {
-       "median": 256624,
+       "median": 275032,
        "noise": 0.0,
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 312167,
-       "noise": 0.05058830689983246,
+       "median": 800292,
+       "noise": 0.1900881178369895,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 42748850,
-       "noise": 0.0023110797132554445,
+       "median": 36239638,
+       "noise": 0.03230015708214304,
        "n": 3
       },
       "compile_ns": {
-       "median": 16897,
-       "noise": 0.017221992069598152,
+       "median": 17107,
+       "noise": 0.009762085695913953,
        "n": 15
       },
       "compile_peak": {
-       "median": 25240,
+       "median": 25312,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 569,
+       "median": 573,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 58449,
-       "noise": 0.010641756060839364,
+       "median": 54424,
+       "noise": 0.002204909598706453,
        "n": 15
       },
       "load_bytes": {
@@ -4944,8 +2852,8 @@
      "result": "20499996",
      "metrics": {
       "run_ns": {
-       "median": 361523125,
-       "noise": 0.009036650145132486,
+       "median": 464046292,
+       "noise": 0.0014492110196626677,
        "n": 15
       },
       "peak_rss": {
@@ -4954,48 +2862,48 @@
        "n": 15
       },
       "heap_peak": {
-       "median": 450896,
+       "median": 551128,
        "noise": 0.0,
        "n": 3
       },
       "alloc_total": {
-       "median": 80671160,
+       "median": 68991664,
        "noise": 0.0,
        "n": 3
       },
       "heap_live": {
-       "median": 254576,
+       "median": 272984,
        "noise": 0.0,
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 37834,
-       "noise": 0.015435851350636994,
+       "median": 12583,
+       "noise": 0.36422156878327905,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 38442454,
-       "noise": 0.00798317922159704,
+       "median": 36533876,
+       "noise": 0.0017990152482041599,
        "n": 3
       },
       "compile_ns": {
-       "median": 34242,
-       "noise": 0.015098417148531044,
+       "median": 35428,
+       "noise": 0.0101332279552896,
        "n": 15
       },
       "compile_peak": {
-       "median": 50400,
+       "median": 50472,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 1387,
+       "median": 1426,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 240199,
-       "noise": 0.0036719553370330436,
+       "median": 239106,
+       "noise": 0.006486662819000778,
        "n": 15
       },
       "load_bytes": {
@@ -5010,58 +2918,58 @@
      "result": "1009425",
      "metrics": {
       "run_ns": {
-       "median": 388502916,
-       "noise": 0.005284817476119021,
+       "median": 392716709,
+       "noise": 0.01087573281736785,
        "n": 15
       },
       "peak_rss": {
-       "median": 40845312,
-       "noise": 0.06257521058965103,
+       "median": 38633472,
+       "noise": 0.03435114503816794,
        "n": 15
       },
       "heap_peak": {
-       "median": 33087200,
-       "noise": 0.10586474527914118,
+       "median": 32566112,
+       "noise": 0.1804160103607087,
        "n": 3
       },
       "alloc_total": {
-       "median": 75842920,
-       "noise": 0.015098363828818828,
+       "median": 114339000,
+       "noise": 0.003291755219129081,
        "n": 3
       },
       "heap_live": {
-       "median": 256624,
+       "median": 275032,
        "noise": 0.0,
        "n": 3
       },
       "gc_pause_max_ns": {
-       "median": 287750,
-       "noise": 0.03518679409209383,
+       "median": 655125,
+       "noise": 0.08185460789925587,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 12254616,
-       "noise": 0.006751333538317317,
+       "median": 10874229,
+       "noise": 0.04265415046896658,
        "n": 3
       },
       "compile_ns": {
-       "median": 19049,
-       "noise": 0.009029345372460496,
+       "median": 19955,
+       "noise": 0.02235028814833375,
        "n": 15
       },
       "compile_peak": {
-       "median": 37568,
+       "median": 37608,
        "noise": 0.0,
        "n": 15
       },
       "bytecode_size": {
-       "median": 567,
+       "median": 574,
        "noise": 0.0,
        "n": 15
       },
       "load_ns": {
-       "median": 115980,
-       "noise": 0.004138644593895499,
+       "median": 110516,
+       "noise": 0.007075898512432589,
        "n": 15
       },
       "load_bytes": {
@@ -5074,12 +2982,1025 @@
    },
    "state": {
     "state_ns": {
-     "median": 29089,
-     "noise": 0.025095396885420607,
+     "median": 30056,
+     "noise": 0.026417354272025552,
      "n": 15
     },
     "state_bytes": {
-     "median": 254576,
+     "median": 272984,
+     "noise": 0.0,
+     "n": 15
+    }
+   },
+   "size": {
+    "size_runtime": 992334,
+    "size_runtime_compiler": 1508414
+   },
+   "runs": 15,
+   "machine": "darwin-arm64"
+  },
+  "luau-native-sandbox": {
+   "runtime": "luau-native-sandbox",
+   "workloads": {
+    "fib": {
+     "level": 2,
+     "result": "3524578",
+     "metrics": {
+      "run_ns": {
+       "median": 99767584,
+       "noise": 0.011943177856246373,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 8699904,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 393696,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 22552,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 272984,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 8217,
+       "noise": 0.029572836801752465,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 20988,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 215,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 14677,
+       "noise": 0.015466375962390134,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 98160,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "loops": {
+     "level": 2,
+     "result": "100000007",
+     "metrics": {
+      "run_ns": {
+       "median": 143445167,
+       "noise": 0.0011450368348764235,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 8699904,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 354784,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 16360,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 272984,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 8985,
+       "noise": 0.020923761825264328,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 19760,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 274,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 24563,
+       "noise": 0.008427309367748239,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 65440,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "mandelbrot": {
+     "level": 2,
+     "result": "397380",
+     "metrics": {
+      "run_ns": {
+       "median": 189218541,
+       "noise": 0.0038438727841158017,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 8699904,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 403864,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 16360,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 272984,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 19132,
+       "noise": 0.006167677190048087,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 29248,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 382,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 35142,
+       "noise": 0.0017642706732684536,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 114520,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "matmul": {
+     "level": 2,
+     "result": "9802.000000",
+     "metrics": {
+      "run_ns": {
+       "median": 37834792,
+       "noise": 0.0012169222444780455,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 8699904,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 2340224,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 1936360,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 272984,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 33125,
+       "noise": 0.0012377358490566037,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 50208,
+       "noise": 0.0024896430847673678,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 30124,
+       "noise": 0.019984065861107424,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 47728,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 739,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 94166,
+       "noise": 0.010810696004927468,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 130880,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "nbody": {
+     "level": 2,
+     "result": "-0.169237033",
+     "metrics": {
+      "run_ns": {
+       "median": 153327041,
+       "noise": 0.002638686544534568,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 8699904,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 469328,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 16360,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 272984,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 73955,
+       "noise": 0.006639172469745116,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 86532,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 1833,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 368986,
+       "noise": 0.00645552947808318,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 179984,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "nbody_struct": {
+     "level": 2,
+     "result": "-0.169237033",
+     "metrics": {
+      "run_ns": {
+       "median": 150340417,
+       "noise": 0.0038695515923705334,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 8699904,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 454488,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 17880,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 272984,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 72539,
+       "noise": 0.00765105667296213,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 86500,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 1824,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 360221,
+       "noise": 0.011776104113863433,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 163624,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "particles": {
+     "level": 2,
+     "result": "434016.6273",
+     "metrics": {
+      "run_ns": {
+       "median": 120064750,
+       "noise": 0.005778132216158365,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 8699904,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 2547408,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 2403640,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 272984,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 12833,
+       "noise": 0.013013325021429129,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 179160,
+       "noise": 0.0060727841035945525,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 34560,
+       "noise": 0.008362268518518519,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 47992,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 877,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 151995,
+       "noise": 0.00526991019441429,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 130880,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "spectralnorm": {
+     "level": 2,
+     "result": "1.274224131",
+     "metrics": {
+      "run_ns": {
+       "median": 51132709,
+       "noise": 0.002635299451863581,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 8699904,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 449024,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 45160,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 272984,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 36357,
+       "noise": 0.01463267046235938,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 49568,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 1127,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 144857,
+       "noise": 0.009423086216061357,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 130880,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "fannkuch": {
+     "level": 2,
+     "result": "862930",
+     "metrics": {
+      "run_ns": {
+       "median": 106507875,
+       "noise": 0.004063464790749041,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 8699904,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 371144,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 16360,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 272984,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 33891,
+       "noise": 0.01758578973768847,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 44128,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 620,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 107968,
+       "noise": 0.009623221695317132,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 81800,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "binarytrees": {
+     "level": 2,
+     "result": "6444382",
+     "metrics": {
+      "run_ns": {
+       "median": 299345917,
+       "noise": 0.006919529822750179,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 28540928,
+       "noise": 0.03501722158438576,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 26010544,
+       "noise": 0.03333571185593043,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 321823920,
+       "noise": 0.0011183755390214625,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 272984,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 115042,
+       "noise": 0.022452669459849445,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 84260059,
+       "noise": 0.004725097569656342,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 21869,
+       "noise": 0.013626594723124058,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 34116,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 707,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 88729,
+       "noise": 0.00360648716879487,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 114520,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "array": {
+     "level": 2,
+     "result": "5000000",
+     "metrics": {
+      "run_ns": {
+       "median": 204422000,
+       "noise": 0.010286319476377297,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 41369600,
+       "noise": 0.100990099009901,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 29731272,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 335703800,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 272984,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 386750,
+       "noise": 0.02553329023917259,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 2772497,
+       "noise": 0.002256810377071643,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 11254,
+       "noise": 0.020970321663408564,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 20384,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 313,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 41543,
+       "noise": 0.011795007582504874,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 81800,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "map": {
+     "level": 2,
+     "result": "200001000000",
+     "metrics": {
+      "run_ns": {
+       "median": 241171833,
+       "noise": 0.016516580524559017,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 92012544,
+       "noise": 0.002136752136752137,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 78907040,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 195130760,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 275032,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 1774833,
+       "noise": 0.14250185792128048,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 12535831,
+       "noise": 0.0850573049365455,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 18114,
+       "noise": 0.01231091973059512,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 24448,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 481,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 57288,
+       "noise": 0.0228494623655914,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 49080,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "strings": {
+     "level": 2,
+     "result": "15591416",
+     "metrics": {
+      "run_ns": {
+       "median": 246552125,
+       "noise": 0.010296163539454384,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 13205504,
+       "noise": 0.00620347394540943,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 7111747,
+       "noise": 0.0070518537850123185,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 354504216,
+       "noise": 0.0024031307994373755,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 275032,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 644333,
+       "noise": 0.049859311877554,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 35118937,
+       "noise": 0.0006423315147608254,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 17107,
+       "noise": 0.009762085695913953,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 25312,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 573,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 54424,
+       "noise": 0.002204909598706453,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 65440,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "classes": {
+     "level": 2,
+     "result": "20499996",
+     "metrics": {
+      "run_ns": {
+       "median": 344331417,
+       "noise": 0.006379754769806555,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 8699904,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 518384,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 68286640,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 272984,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 12709,
+       "noise": 0.13124557400267528,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 36390436,
+       "noise": 0.002660863969862851,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 35428,
+       "noise": 0.0101332279552896,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 50472,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 1426,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 239106,
+       "noise": 0.006486662819000778,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 130880,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "sort": {
+     "level": 2,
+     "result": "1009425",
+     "metrics": {
+      "run_ns": {
+       "median": 375767042,
+       "noise": 0.007647025094872477,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 37339136,
+       "noise": 0.10969723562966213,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 32549752,
+       "noise": 0.025118962503923224,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 111018304,
+       "noise": 0.0007394096022219904,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 275032,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 507333,
+       "noise": 0.2536953046618296,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 10671704,
+       "noise": 0.027620893533029028,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 19955,
+       "noise": 0.02235028814833375,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 37608,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 574,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 110516,
+       "noise": 0.007075898512432589,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 114520,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    }
+   },
+   "state": {
+    "state_ns": {
+     "median": 29146,
+     "noise": 0.01979688464969464,
+     "n": 15
+    },
+    "state_bytes": {
+     "median": 272984,
      "noise": 0.0,
      "n": 15
     }
@@ -5099,8 +4020,8 @@
      "result": "3524578",
      "metrics": {
       "run_ns": {
-       "median": 21914292,
-       "noise": 0.004276113506199516,
+       "median": 21955750,
+       "noise": 0.01135615954818214,
        "n": 15
       },
       "peak_rss": {
@@ -5134,8 +4055,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 2019,
-       "noise": 0.026250619118375434,
+       "median": 1955,
+       "noise": 0.014833759590792838,
        "n": 15
       },
       "compile_peak": {
@@ -5149,8 +4070,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 166,
-       "noise": 0.012048192771084338,
+       "median": 160,
+       "noise": 0.00625,
        "n": 15
       },
       "load_bytes": {
@@ -5165,8 +4086,8 @@
      "result": "100000007",
      "metrics": {
       "run_ns": {
-       "median": 63574000,
-       "noise": 0.006680545506024475,
+       "median": 62497000,
+       "noise": 0.001130054242603645,
        "n": 15
       },
       "peak_rss": {
@@ -5200,8 +4121,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 3275,
-       "noise": 0.01587786259541985,
+       "median": 3380,
+       "noise": 0.009171597633136094,
        "n": 15
       },
       "compile_peak": {
@@ -5215,8 +4136,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 179,
-       "noise": 0.0111731843575419,
+       "median": 183,
+       "noise": 0.01092896174863388,
        "n": 15
       },
       "load_bytes": {
@@ -5231,8 +4152,8 @@
      "result": "397380",
      "metrics": {
       "run_ns": {
-       "median": 74702500,
-       "noise": 0.012553127405374653,
+       "median": 73494875,
+       "noise": 0.003283671140334615,
        "n": 15
       },
       "peak_rss": {
@@ -5266,8 +4187,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 6261,
-       "noise": 0.005590161316083693,
+       "median": 6259,
+       "noise": 0.005432177664163604,
        "n": 15
       },
       "compile_peak": {
@@ -5282,7 +4203,7 @@
       },
       "load_ns": {
        "median": 184,
-       "noise": 0.005434782608695652,
+       "noise": 0.0,
        "n": 15
       },
       "load_bytes": {
@@ -5297,8 +4218,8 @@
      "result": "9802.000000",
      "metrics": {
       "run_ns": {
-       "median": 11652917,
-       "noise": 0.008595873462412888,
+       "median": 11614083,
+       "noise": 0.0046172392603014804,
        "n": 15
       },
       "peak_rss": {
@@ -5332,8 +4253,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 9511,
-       "noise": 0.01692776784775523,
+       "median": 9259,
+       "noise": 0.020520574576088132,
        "n": 15
       },
       "compile_peak": {
@@ -5347,8 +4268,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 261,
-       "noise": 0.01532567049808429,
+       "median": 255,
+       "noise": 0.023529411764705882,
        "n": 15
       },
       "load_bytes": {
@@ -5363,8 +4284,8 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 52685959,
-       "noise": 0.011498186831903354,
+       "median": 52200000,
+       "noise": 0.008850574712643678,
        "n": 15
       },
       "peak_rss": {
@@ -5398,8 +4319,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 35441,
-       "noise": 0.017634942580626957,
+       "median": 34960,
+       "noise": 0.004662471395881007,
        "n": 15
       },
       "compile_peak": {
@@ -5413,8 +4334,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 1608,
-       "noise": 0.014925373134328358,
+       "median": 1588,
+       "noise": 0.008816120906801008,
        "n": 15
       },
       "load_bytes": {
@@ -5429,8 +4350,8 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 44685875,
-       "noise": 0.008259522723903246,
+       "median": 44763709,
+       "noise": 0.0019733172691297767,
        "n": 15
       },
       "peak_rss": {
@@ -5464,8 +4385,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 37429,
-       "noise": 0.008843410189959657,
+       "median": 35720,
+       "noise": 0.010862262038073908,
        "n": 15
       },
       "compile_peak": {
@@ -5479,8 +4400,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 1636,
-       "noise": 0.02078239608801956,
+       "median": 1572,
+       "noise": 0.007633587786259542,
        "n": 15
       },
       "load_bytes": {
@@ -5495,8 +4416,8 @@
      "result": "434016.6273",
      "metrics": {
       "run_ns": {
-       "median": 35758583,
-       "noise": 0.005514983633439837,
+       "median": 35334958,
+       "noise": 0.005112981880436932,
        "n": 15
       },
       "peak_rss": {
@@ -5530,8 +4451,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 11461,
-       "noise": 0.021027833522380246,
+       "median": 11216,
+       "noise": 0.008380884450784594,
        "n": 15
       },
       "compile_peak": {
@@ -5545,8 +4466,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 536,
-       "noise": 0.011194029850746268,
+       "median": 531,
+       "noise": 0.013182674199623353,
        "n": 15
       },
       "load_bytes": {
@@ -5561,8 +4482,8 @@
      "result": "1.274224131",
      "metrics": {
       "run_ns": {
-       "median": 17310792,
-       "noise": 0.024852069160093887,
+       "median": 16740125,
+       "noise": 0.0038629938545859128,
        "n": 15
       },
       "peak_rss": {
@@ -5596,8 +4517,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 10899,
-       "noise": 0.012294705936324434,
+       "median": 10661,
+       "noise": 0.0060969890254197546,
        "n": 15
       },
       "compile_peak": {
@@ -5611,8 +4532,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 422,
-       "noise": 0.0071090047393364926,
+       "median": 415,
+       "noise": 0.007228915662650603,
        "n": 15
       },
       "load_bytes": {
@@ -5627,8 +4548,8 @@
      "result": "862930",
      "metrics": {
       "run_ns": {
-       "median": 27559917,
-       "noise": 0.011694193418652169,
+       "median": 27399792,
+       "noise": 0.010164310736373474,
        "n": 15
       },
       "peak_rss": {
@@ -5662,8 +4583,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 9733,
-       "noise": 0.010068837973903216,
+       "median": 9797,
+       "noise": 0.010513422476268245,
        "n": 15
       },
       "compile_peak": {
@@ -5677,8 +4598,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 215,
-       "noise": 0.013953488372093023,
+       "median": 214,
+       "noise": 0.018691588785046728,
        "n": 15
       },
       "load_bytes": {
@@ -5693,13 +4614,13 @@
      "result": "6444382",
      "metrics": {
       "run_ns": {
-       "median": 260404125,
-       "noise": 0.005984928234143756,
+       "median": 259450542,
+       "noise": 0.007739914453522321,
        "n": 15
       },
       "peak_rss": {
-       "median": 37191680,
-       "noise": 0.01277533039647577,
+       "median": 27770880,
+       "noise": 0.09026548672566372,
        "n": 15
       },
       "heap_peak": {
@@ -5714,7 +4635,7 @@
       },
       "heap_live": {
        "median": 41560,
-       "noise": 0.009239653512993263,
+       "noise": 0.0,
        "n": 3
       },
       "gc_pause_max_ns": {
@@ -5728,8 +4649,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 6254,
-       "noise": 0.007834985609210105,
+       "median": 6314,
+       "noise": 0.013778904022806461,
        "n": 15
       },
       "compile_peak": {
@@ -5743,8 +4664,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 263,
-       "noise": 0.015209125475285171,
+       "median": 259,
+       "noise": 0.007722007722007722,
        "n": 15
       },
       "load_bytes": {
@@ -5759,8 +4680,8 @@
      "result": "5000000",
      "metrics": {
       "run_ns": {
-       "median": 83306292,
-       "noise": 0.011802337811410452,
+       "median": 81868834,
+       "noise": 0.01415525229051143,
        "n": 15
       },
       "peak_rss": {
@@ -5794,8 +4715,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 3797,
-       "noise": 0.02870687384777456,
+       "median": 3759,
+       "noise": 0.0111731843575419,
        "n": 15
       },
       "compile_peak": {
@@ -5810,7 +4731,7 @@
       },
       "load_ns": {
        "median": 152,
-       "noise": 0.02631578947368421,
+       "noise": 0.019736842105263157,
        "n": 15
       },
       "load_bytes": {
@@ -5825,8 +4746,8 @@
      "result": "200001000000",
      "metrics": {
       "run_ns": {
-       "median": 134690709,
-       "noise": 0.010453571819864725,
+       "median": 130663458,
+       "noise": 0.013932740093255453,
        "n": 15
       },
       "peak_rss": {
@@ -5860,8 +4781,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 5501,
-       "noise": 0.00618069441919651,
+       "median": 5727,
+       "noise": 0.03335079448227694,
        "n": 15
       },
       "compile_peak": {
@@ -5875,8 +4796,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 184,
-       "noise": 0.005434782608695652,
+       "median": 186,
+       "noise": 0.021505376344086023,
        "n": 15
       },
       "load_bytes": {
@@ -5891,13 +4812,13 @@
      "result": "15591416",
      "metrics": {
       "run_ns": {
-       "median": 167210208,
-       "noise": 0.021211073429201165,
+       "median": 155421708,
+       "noise": 0.007450690221471508,
        "n": 15
       },
       "peak_rss": {
        "median": 8732672,
-       "noise": 0.005628517823639775,
+       "noise": 0.00375234521575985,
        "n": 15
       },
       "heap_peak": {
@@ -5911,7 +4832,7 @@
        "n": 0
       },
       "heap_live": {
-       "median": 364728,
+       "median": 430264,
        "noise": 0.0,
        "n": 3
       },
@@ -5926,8 +4847,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 5810,
-       "noise": 0.011187607573149742,
+       "median": 5542,
+       "noise": 0.012630819198845183,
        "n": 15
       },
       "compile_peak": {
@@ -5941,8 +4862,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 279,
-       "noise": 0.007168458781362007,
+       "median": 264,
+       "noise": 0.011363636363636364,
        "n": 15
       },
       "load_bytes": {
@@ -5957,8 +4878,8 @@
      "result": "20499996",
      "metrics": {
       "run_ns": {
-       "median": 149504875,
-       "noise": 0.009181412980680396,
+       "median": 143579042,
+       "noise": 0.007517058095428719,
        "n": 15
       },
       "peak_rss": {
@@ -5992,8 +4913,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 15315,
-       "noise": 0.015670910871694418,
+       "median": 14715,
+       "noise": 0.011756710839279646,
        "n": 15
       },
       "compile_peak": {
@@ -6007,8 +4928,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 1082,
-       "noise": 0.015711645101663587,
+       "median": 1031,
+       "noise": 0.01066925315227934,
        "n": 15
       },
       "load_bytes": {
@@ -6023,8 +4944,8 @@
      "result": "1009425",
      "metrics": {
       "run_ns": {
-       "median": 593255416,
-       "noise": 0.0036481605420354054,
+       "median": 565009792,
+       "noise": 0.010782705160621358,
        "n": 15
       },
       "peak_rss": {
@@ -6058,8 +4979,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 6099,
-       "noise": 0.01688801442859485,
+       "median": 5827,
+       "noise": 0.0063497511584005495,
        "n": 15
       },
       "compile_peak": {
@@ -6073,8 +4994,8 @@
        "n": 15
       },
       "load_ns": {
-       "median": 374,
-       "noise": 0.029411764705882353,
+       "median": 356,
+       "noise": 0.008426966292134831,
        "n": 15
       },
       "load_bytes": {
@@ -6087,8 +5008,8 @@
    },
    "state": {
     "state_ns": {
-     "median": 33519,
-     "noise": 0.014499239237447418,
+     "median": 31766,
+     "noise": 0.01690486683875842,
      "n": 15
     },
     "state_bytes": {
@@ -6112,8 +5033,8 @@
      "result": "3524578",
      "metrics": {
       "run_ns": {
-       "median": 16120875,
-       "noise": 0.010470337373126458,
+       "median": 15855667,
+       "noise": 0.004404292799539748,
        "n": 15
       },
       "peak_rss": {
@@ -6147,8 +5068,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 412760334,
-       "noise": 0.031243314673739944,
+       "median": 386273209,
+       "noise": 0.013877374550198225,
        "n": 3
       },
       "compile_peak": {
@@ -6178,8 +5099,8 @@
      "result": "100000007",
      "metrics": {
       "run_ns": {
-       "median": 46206667,
-       "noise": 0.008025530168622636,
+       "median": 45657625,
+       "noise": 0.0023106764751780235,
        "n": 15
       },
       "peak_rss": {
@@ -6213,8 +5134,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 504511750,
-       "noise": 0.034022250225093864,
+       "median": 473476042,
+       "noise": 0.005693971311857845,
        "n": 3
       },
       "compile_peak": {
@@ -6244,8 +5165,8 @@
      "result": "397380",
      "metrics": {
       "run_ns": {
-       "median": 56067000,
-       "noise": 0.009068025754900387,
+       "median": 55074167,
+       "noise": 0.001782450926584146,
        "n": 15
       },
       "peak_rss": {
@@ -6279,8 +5200,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 439402417,
-       "noise": 0.02342120480416019,
+       "median": 419297375,
+       "noise": 0.015424813952150309,
        "n": 3
       },
       "compile_peak": {
@@ -6310,8 +5231,8 @@
      "result": "9802.000000",
      "metrics": {
       "run_ns": {
-       "median": 5598583,
-       "noise": 0.013314440457522912,
+       "median": 5558083,
+       "noise": 0.005877386141948582,
        "n": 15
       },
       "peak_rss": {
@@ -6345,8 +5266,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 490343292,
-       "noise": 0.007946049356784104,
+       "median": 484265500,
+       "noise": 0.0001469586414890179,
        "n": 3
       },
       "compile_peak": {
@@ -6376,8 +5297,8 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 34531333,
-       "noise": 0.0046274205516479774,
+       "median": 34583625,
+       "noise": 0.00342407714633732,
        "n": 15
       },
       "peak_rss": {
@@ -6411,8 +5332,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 517503041,
-       "noise": 0.013214817031384362,
+       "median": 507398959,
+       "noise": 0.014289463688079818,
        "n": 3
       },
       "compile_peak": {
@@ -6442,8 +5363,8 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 20651500,
-       "noise": 0.009020749098128465,
+       "median": 20524709,
+       "noise": 0.004257015288255731,
        "n": 15
       },
       "peak_rss": {
@@ -6477,8 +5398,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 585146209,
-       "noise": 0.027024086897912383,
+       "median": 547407208,
+       "noise": 0.011266672981039737,
        "n": 3
       },
       "compile_peak": {
@@ -6508,8 +5429,8 @@
      "result": "434016.6273",
      "metrics": {
       "run_ns": {
-       "median": 7924541,
-       "noise": 0.009337954084659289,
+       "median": 7823791,
+       "noise": 0.00669432504012441,
        "n": 15
       },
       "peak_rss": {
@@ -6543,8 +5464,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 550185125,
-       "noise": 0.002237655916270001,
+       "median": 517867125,
+       "noise": 0.020359469622637273,
        "n": 3
       },
       "compile_peak": {
@@ -6574,8 +5495,8 @@
      "result": "1.274224131",
      "metrics": {
       "run_ns": {
-       "median": 14007875,
-       "noise": 0.020414088503788046,
+       "median": 13521375,
+       "noise": 0.012356953342393062,
        "n": 15
       },
       "peak_rss": {
@@ -6609,8 +5530,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 548606833,
-       "noise": 0.008784221613951352,
+       "median": 552682542,
+       "noise": 0.04492067889490166,
        "n": 3
       },
       "compile_peak": {
@@ -6640,8 +5561,8 @@
      "result": "862930",
      "metrics": {
       "run_ns": {
-       "median": 14553500,
-       "noise": 0.008296973236678462,
+       "median": 14517833,
+       "noise": 0.005857692398032131,
        "n": 15
       },
       "peak_rss": {
@@ -6675,8 +5596,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 449531458,
-       "noise": 0.019885520447825922,
+       "median": 466671209,
+       "noise": 0.0015236444552121492,
        "n": 3
       },
       "compile_peak": {
@@ -6706,8 +5627,8 @@
      "result": "6444382",
      "metrics": {
       "run_ns": {
-       "median": 229080750,
-       "noise": 0.004109179841606071,
+       "median": 228577708,
+       "noise": 0.0015933706011261606,
        "n": 15
       },
       "peak_rss": {
@@ -6741,8 +5662,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 425249167,
-       "noise": 0.025625957310811145,
+       "median": 411761625,
+       "noise": 0.022802433325349345,
        "n": 3
       },
       "compile_peak": {
@@ -6772,13 +5693,13 @@
      "result": "5000000",
      "metrics": {
       "run_ns": {
-       "median": 30967042,
-       "noise": 0.023868149886579416,
+       "median": 29691416,
+       "noise": 0.02063306782000562,
        "n": 15
       },
       "peak_rss": {
-       "median": 25640960,
-       "noise": 0.0006389776357827476,
+       "median": 22511616,
+       "noise": 0.0,
        "n": 15
       },
       "heap_peak": {
@@ -6807,8 +5728,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 495816958,
-       "noise": 0.00851473498814859,
+       "median": 435476917,
+       "noise": 0.0003520071765365235,
        "n": 3
       },
       "compile_peak": {
@@ -6838,13 +5759,13 @@
      "result": "200001000000",
      "metrics": {
       "run_ns": {
-       "median": 222123500,
-       "noise": 0.00950053011050159,
+       "median": 218455750,
+       "noise": 0.017725749951649248,
        "n": 15
       },
       "peak_rss": {
-       "median": 45694976,
-       "noise": 0.0,
+       "median": 44646400,
+       "noise": 0.02348623853211009,
        "n": 15
       },
       "heap_peak": {
@@ -6873,8 +5794,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 615107667,
-       "noise": 0.004017724266148677,
+       "median": 574114208,
+       "noise": 0.0008976872420478401,
        "n": 3
       },
       "compile_peak": {
@@ -6904,13 +5825,13 @@
      "result": "15591416",
      "metrics": {
       "run_ns": {
-       "median": 550781833,
-       "noise": 0.00880589138821505,
+       "median": 520541041,
+       "noise": 0.006421363037155797,
        "n": 15
       },
       "peak_rss": {
-       "median": 10829824,
-       "noise": 0.009077155824508321,
+       "median": 9568256,
+       "noise": 0.0,
        "n": 15
       },
       "heap_peak": {
@@ -6939,8 +5860,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 544904375,
-       "noise": 0.03108832811261609,
+       "median": 519254167,
+       "noise": 0.016250392459537064,
        "n": 3
       },
       "compile_peak": {
@@ -6970,8 +5891,8 @@
      "result": "20499996",
      "metrics": {
       "run_ns": {
-       "median": 1666208,
-       "noise": 0.006026858591484377,
+       "median": 1603542,
+       "noise": 0.016083769555147294,
        "n": 15
       },
       "peak_rss": {
@@ -7005,8 +5926,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 449265875,
-       "noise": 0.014372520503588214,
+       "median": 418784334,
+       "noise": 0.03895292558866349,
        "n": 3
       },
       "compile_peak": {
@@ -7036,13 +5957,13 @@
      "result": "1009425",
      "metrics": {
       "run_ns": {
-       "median": 105199875,
-       "noise": 0.0069534303153877325,
+       "median": 102442916,
+       "noise": 0.010967483588616317,
        "n": 15
       },
       "peak_rss": {
-       "median": 13189120,
-       "noise": 0.11304347826086956,
+       "median": 8421376,
+       "noise": 0.0,
        "n": 15
       },
       "heap_peak": {
@@ -7071,8 +5992,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 948116291,
-       "noise": 0.0009590943733715466,
+       "median": 853854042,
+       "noise": 0.005314774864062774,
        "n": 3
       },
       "compile_peak": {
@@ -7125,13 +6046,13 @@
      "result": "3524578",
      "metrics": {
       "run_ns": {
-       "median": 383551959,
-       "noise": 0.006682385371417175,
+       "median": 383941208,
+       "noise": 0.01415961060371514,
        "n": 15
       },
       "peak_rss": {
        "median": 16171008,
-       "noise": 0.0010131712259371835,
+       "noise": 0.002026342451874367,
        "n": 15
       },
       "heap_peak": {
@@ -7160,8 +6081,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 36466,
-       "noise": 0.014890583008830144,
+       "median": 34482,
+       "noise": 0.007598167159677513,
        "n": 15
       },
       "compile_peak": {
@@ -7191,206 +6112,8 @@
      "result": "100000007",
      "metrics": {
       "run_ns": {
-       "median": 1205150583,
-       "noise": 0.004219666049815121,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 16285696,
-       "noise": 0.002012072434607646,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "alloc_total": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "heap_live": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 44702,
-       "noise": 0.007046664578766051,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 700,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "mandelbrot": {
-     "level": 0,
-     "result": "397380",
-     "metrics": {
-      "run_ns": {
-       "median": 1861197125,
-       "noise": 0.004960875382826524,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 16187392,
-       "noise": 0.0020242914979757085,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "alloc_total": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "heap_live": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 68807,
-       "noise": 0.002296277994971442,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 906,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "matmul": {
-     "level": 0,
-     "result": "9802.000000",
-     "metrics": {
-      "run_ns": {
-       "median": 386120667,
-       "noise": 0.00574205213418426,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 20807680,
-       "noise": 0.0007874015748031496,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "alloc_total": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "heap_live": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 102587,
-       "noise": 0.0068722157778276,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 1364,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "nbody": {
-     "level": 0,
-     "result": "-0.169237033",
-     "metrics": {
-      "run_ns": {
-       "median": 2692390041,
-       "noise": 0.007743181961948135,
+       "median": 1203131125,
+       "noise": 0.0018019299434215868,
        "n": 15
       },
       "peak_rss": {
@@ -7424,8 +6147,206 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 312127,
-       "noise": 0.021693092875656385,
+       "median": 45933,
+       "noise": 0.009448544619336861,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "bytecode_size": {
+       "median": 700,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "load_bytes": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      }
+     }
+    },
+    "mandelbrot": {
+     "level": 0,
+     "result": "397380",
+     "metrics": {
+      "run_ns": {
+       "median": 1856627292,
+       "noise": 0.0039490963165266235,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 16154624,
+       "noise": 0.002028397565922921,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "alloc_total": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "heap_live": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 69022,
+       "noise": 0.002999043783141607,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "bytecode_size": {
+       "median": 906,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "load_bytes": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      }
+     }
+    },
+    "matmul": {
+     "level": 0,
+     "result": "9802.000000",
+     "metrics": {
+      "run_ns": {
+       "median": 382905041,
+       "noise": 0.0014824145394314618,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 20824064,
+       "noise": 0.0015735641227380016,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "alloc_total": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "heap_live": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 99726,
+       "noise": 0.01002747528227343,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "bytecode_size": {
+       "median": 1364,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "load_bytes": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      }
+     }
+    },
+    "nbody": {
+     "level": 0,
+     "result": "-0.169237033",
+     "metrics": {
+      "run_ns": {
+       "median": 2676580500,
+       "noise": 0.005452339281407752,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 16252928,
+       "noise": 0.0010080645161290322,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "alloc_total": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "heap_live": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 306121,
+       "noise": 0.0020939432446646913,
        "n": 15
       },
       "compile_peak": {
@@ -7455,8 +6376,140 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 1918368792,
-       "noise": 0.004465773231782224,
+       "median": 1917996583,
+       "noise": 0.003425362202535269,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 16252928,
+       "noise": 0.0010080645161290322,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "alloc_total": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "heap_live": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 304091,
+       "noise": 0.00877368945480136,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "bytecode_size": {
+       "median": 4695,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "load_bytes": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      }
+     }
+    },
+    "particles": {
+     "level": 0,
+     "result": "434016.6273",
+     "metrics": {
+      "run_ns": {
+       "median": 497460792,
+       "noise": 0.005966383778844625,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 18251776,
+       "noise": 0.0017953321364452424,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "alloc_total": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "heap_live": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "gc_pause_max_ns": {
+       "median": 153667,
+       "noise": 0.0019002127978030416,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 382832,
+       "noise": 0.0002115810590546245,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 144151,
+       "noise": 0.0021713342259158798,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "bytecode_size": {
+       "median": 2268,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      },
+      "load_bytes": {
+       "median": null,
+       "noise": 0.0,
+       "n": 0
+      }
+     }
+    },
+    "spectralnorm": {
+     "level": 0,
+     "result": "1.274224131",
+     "metrics": {
+      "run_ns": {
+       "median": 1676730250,
+       "noise": 0.002633796342613846,
        "n": 15
       },
       "peak_rss": {
@@ -7490,140 +6543,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 323869,
-       "noise": 0.01802580673049906,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 4695,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "particles": {
-     "level": 0,
-     "result": "434016.6273",
-     "metrics": {
-      "run_ns": {
-       "median": 500818292,
-       "noise": 0.0035816383479859,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 18317312,
-       "noise": 0.0026833631484794273,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "alloc_total": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "heap_live": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "gc_pause_max_ns": {
-       "median": 150625,
-       "noise": 0.008849792531120332,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 394834,
-       "noise": 0.0005268036693901741,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 144537,
-       "noise": 0.006275209807869265,
-       "n": 15
-      },
-      "compile_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "bytecode_size": {
-       "median": 2268,
-       "noise": 0.0,
-       "n": 15
-      },
-      "load_ns": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "load_bytes": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      }
-     }
-    },
-    "spectralnorm": {
-     "level": 0,
-     "result": "1.274224131",
-     "metrics": {
-      "run_ns": {
-       "median": 1708067542,
-       "noise": 0.014634984498757017,
-       "n": 15
-      },
-      "peak_rss": {
-       "median": 16318464,
-       "noise": 0.002008032128514056,
-       "n": 15
-      },
-      "heap_peak": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "alloc_total": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "heap_live": {
-       "median": null,
-       "noise": 0.0,
-       "n": 0
-      },
-      "gc_pause_max_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "gc_total_ns": {
-       "median": 0,
-       "noise": 0.0,
-       "n": 3
-      },
-      "compile_ns": {
-       "median": 154326,
-       "noise": 0.005060715627956404,
+       "median": 145758,
+       "noise": 0.003341154516390181,
        "n": 15
       },
       "compile_peak": {
@@ -7653,13 +6574,13 @@
      "result": "862930",
      "metrics": {
       "run_ns": {
-       "median": 421312000,
-       "noise": 0.012250619493392071,
+       "median": 414566083,
+       "noise": 0.00464019387712429,
        "n": 15
       },
       "peak_rss": {
-       "median": 16138240,
-       "noise": 0.0020304568527918783,
+       "median": 16171008,
+       "noise": 0.0010131712259371835,
        "n": 15
       },
       "heap_peak": {
@@ -7688,8 +6609,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 141246,
-       "noise": 0.008000226555088285,
+       "median": 143881,
+       "noise": 0.01354591641703908,
        "n": 15
       },
       "compile_peak": {
@@ -7719,8 +6640,8 @@
      "result": "6444382",
      "metrics": {
       "run_ns": {
-       "median": 633687000,
-       "noise": 0.00444652959584148,
+       "median": 632408083,
+       "noise": 0.003304959339047537,
        "n": 15
       },
       "peak_rss": {
@@ -7744,18 +6665,18 @@
        "n": 0
       },
       "gc_pause_max_ns": {
-       "median": 4097833,
-       "noise": 0.014184570235048622,
+       "median": 3622583,
+       "noise": 0.09905445920769793,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 96991171,
-       "noise": 0.01320652165339874,
+       "median": 91699873,
+       "noise": 0.0187616835630732,
        "n": 3
       },
       "compile_ns": {
-       "median": 93118,
-       "noise": 0.014390343435211237,
+       "median": 91120,
+       "noise": 0.009877085162423178,
        "n": 15
       },
       "compile_peak": {
@@ -7785,13 +6706,13 @@
      "result": "5000000",
      "metrics": {
       "run_ns": {
-       "median": 1058610875,
-       "noise": 0.0058814887953989705,
+       "median": 1037073709,
+       "noise": 0.010853978750318507,
        "n": 15
       },
       "peak_rss": {
-       "median": 132710400,
-       "noise": 0.0004938271604938272,
+       "median": 130875392,
+       "noise": 0.0018778167250876315,
        "n": 15
       },
       "heap_peak": {
@@ -7820,8 +6741,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 57775,
-       "noise": 0.01701427953266984,
+       "median": 55898,
+       "noise": 0.009392107052130666,
        "n": 15
       },
       "compile_peak": {
@@ -7851,13 +6772,13 @@
      "result": "200001000000",
      "metrics": {
       "run_ns": {
-       "median": 364319250,
-       "noise": 0.009730018383601744,
+       "median": 363581208,
+       "noise": 0.021975145646141316,
        "n": 15
       },
       "peak_rss": {
-       "median": 85245952,
-       "noise": 0.007111281952719585,
+       "median": 83820544,
+       "noise": 0.01563721657544957,
        "n": 15
       },
       "heap_peak": {
@@ -7886,8 +6807,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 102868,
-       "noise": 0.00901154878096201,
+       "median": 103145,
+       "noise": 0.017887440011634108,
        "n": 15
       },
       "compile_peak": {
@@ -7917,13 +6838,13 @@
      "result": "15591416",
      "metrics": {
       "run_ns": {
-       "median": 197481292,
-       "noise": 0.009006129046390886,
+       "median": 193935667,
+       "noise": 0.006005429625278779,
        "n": 15
       },
       "peak_rss": {
-       "median": 22085632,
-       "noise": 0.005934718100890208,
+       "median": 20987904,
+       "noise": 0.00078064012490242,
        "n": 15
       },
       "heap_peak": {
@@ -7952,8 +6873,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 93273,
-       "noise": 0.019255304321722257,
+       "median": 85831,
+       "noise": 0.006198226747911594,
        "n": 15
       },
       "compile_peak": {
@@ -7983,13 +6904,13 @@
      "result": "20499996",
      "metrics": {
       "run_ns": {
-       "median": 596634541,
-       "noise": 0.00557132175825536,
+       "median": 576779750,
+       "noise": 0.004299663779805029,
        "n": 15
       },
       "peak_rss": {
-       "median": 16252928,
-       "noise": 0.0020161290322580645,
+       "median": 16171008,
+       "noise": 0.0010131712259371835,
        "n": 15
       },
       "heap_peak": {
@@ -8018,8 +6939,8 @@
        "n": 3
       },
       "compile_ns": {
-       "median": 203200,
-       "noise": 0.010059055118110236,
+       "median": 188945,
+       "noise": 0.0031384794516922912,
        "n": 15
       },
       "compile_peak": {
@@ -8049,13 +6970,13 @@
      "result": "1009425",
      "metrics": {
       "run_ns": {
-       "median": 403513292,
-       "noise": 0.010125545009307896,
+       "median": 376125084,
+       "noise": 0.014422505253598028,
        "n": 15
       },
       "peak_rss": {
-       "median": 31195136,
-       "noise": 0.0021008403361344537,
+       "median": 29491200,
+       "noise": 0.0022222222222222222,
        "n": 15
       },
       "heap_peak": {
@@ -8074,18 +6995,18 @@
        "n": 0
       },
       "gc_pause_max_ns": {
-       "median": 1192375,
-       "noise": 0.09585239542929028,
+       "median": 882833,
+       "noise": 0.029592233185664785,
        "n": 3
       },
       "gc_total_ns": {
-       "median": 4167584,
-       "noise": 0.016727437287406804,
+       "median": 3276150,
+       "noise": 0.017672878225966453,
        "n": 3
       },
       "compile_ns": {
-       "median": 103157,
-       "noise": 0.017991992787692545,
+       "median": 96840,
+       "noise": 0.00896323833126807,
        "n": 15
       },
       "compile_peak": {
@@ -8118,8 +7039,8 @@
      "n": 0
     },
     "state_bytes": {
-     "median": 16154624,
-     "noise": 0.0030425963488843813,
+     "median": 16121856,
+     "noise": 0.0010162601626016261,
      "n": 15
     }
    },
@@ -8138,8 +7059,8 @@
      "result": "3524578",
      "metrics": {
       "run_ns": {
-       "median": 15876750,
-       "noise": 0.005849748846583841,
+       "median": 16021417,
+       "noise": 0.014308971547273253,
        "n": 15
       },
       "peak_rss": {
@@ -8173,8 +7094,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1105002000,
-       "noise": 0.010383390256307228,
+       "median": 1033787750,
+       "noise": 0.0021586471691118414,
        "n": 3
       },
       "compile_peak": {
@@ -8204,8 +7125,8 @@
      "result": "100000007",
      "metrics": {
       "run_ns": {
-       "median": 45095291,
-       "noise": 0.0040284915779787295,
+       "median": 44677167,
+       "noise": 0.0021916564226196348,
        "n": 15
       },
       "peak_rss": {
@@ -8239,8 +7160,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1127244916,
-       "noise": 0.05576413085370704,
+       "median": 1091542416,
+       "noise": 0.05543879203682727,
        "n": 3
       },
       "compile_peak": {
@@ -8270,8 +7191,8 @@
      "result": "397380",
      "metrics": {
       "run_ns": {
-       "median": 57158875,
-       "noise": 0.013327624100369365,
+       "median": 56212541,
+       "noise": 0.0022214793670330612,
        "n": 15
       },
       "peak_rss": {
@@ -8305,8 +7226,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1203275542,
-       "noise": 0.010690229752878996,
+       "median": 1052176833,
+       "noise": 0.021414927884085052,
        "n": 3
       },
       "compile_peak": {
@@ -8336,8 +7257,8 @@
      "result": "9802.000000",
      "metrics": {
       "run_ns": {
-       "median": 1332792,
-       "noise": 0.01825716240793762,
+       "median": 1315583,
+       "noise": 0.005447014745553872,
        "n": 15
       },
       "peak_rss": {
@@ -8371,8 +7292,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1201082875,
-       "noise": 0.02243635103031504,
+       "median": 1124018125,
+       "noise": 0.006265060894814307,
        "n": 3
       },
       "compile_peak": {
@@ -8402,8 +7323,8 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 18974041,
-       "noise": 0.0118451836380031,
+       "median": 18632542,
+       "noise": 0.0028691200588733413,
        "n": 15
       },
       "peak_rss": {
@@ -8437,8 +7358,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1090615959,
-       "noise": 0.03299626206918544,
+       "median": 1029385916,
+       "noise": 0.0012579917598173162,
        "n": 3
       },
       "compile_peak": {
@@ -8468,8 +7389,8 @@
      "result": "-0.169237033",
      "metrics": {
       "run_ns": {
-       "median": 18980000,
-       "noise": 0.020512802950474182,
+       "median": 18727584,
+       "noise": 0.007304305776975824,
        "n": 15
       },
       "peak_rss": {
@@ -8503,8 +7424,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1036121083,
-       "noise": 0.0020483851113760223,
+       "median": 1119668541,
+       "noise": 0.037484457643612586,
        "n": 3
       },
       "compile_peak": {
@@ -8534,8 +7455,8 @@
      "result": "434016.6273",
      "metrics": {
       "run_ns": {
-       "median": 7579750,
-       "noise": 0.009856261750057719,
+       "median": 7547250,
+       "noise": 0.007933353208122164,
        "n": 15
       },
       "peak_rss": {
@@ -8569,8 +7490,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1170325750,
-       "noise": 0.01764711662543527,
+       "median": 1127138209,
+       "noise": 0.02681166937532148,
        "n": 3
       },
       "compile_peak": {
@@ -8600,8 +7521,8 @@
      "result": "1.274224131",
      "metrics": {
       "run_ns": {
-       "median": 13329500,
-       "noise": 0.02179691661352639,
+       "median": 12889667,
+       "noise": 0.0036107992549380833,
        "n": 15
       },
       "peak_rss": {
@@ -8635,8 +7556,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1100225125,
-       "noise": 0.00938349594588653,
+       "median": 1242042417,
+       "noise": 0.06999932032111911,
        "n": 3
       },
       "compile_peak": {
@@ -8666,8 +7587,8 @@
      "result": "862930",
      "metrics": {
       "run_ns": {
-       "median": 12401709,
-       "noise": 0.015092032880307062,
+       "median": 12115208,
+       "noise": 0.004109875785871774,
        "n": 15
       },
       "peak_rss": {
@@ -8701,8 +7622,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1039547708,
-       "noise": 0.010115055729601974,
+       "median": 1043140583,
+       "noise": 0.04061904568811125,
        "n": 3
       },
       "compile_peak": {
@@ -8732,8 +7653,8 @@
      "result": "6444382",
      "metrics": {
       "run_ns": {
-       "median": 146773125,
-       "noise": 0.006420058168005893,
+       "median": 146561417,
+       "noise": 0.0036804843392036803,
        "n": 15
       },
       "peak_rss": {
@@ -8767,8 +7688,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1085122792,
-       "noise": 0.03550450721709659,
+       "median": 1061248500,
+       "noise": 0.009759299542001708,
        "n": 3
       },
       "compile_peak": {
@@ -8798,13 +7719,13 @@
      "result": "5000000",
      "metrics": {
       "run_ns": {
-       "median": 17642666,
-       "noise": 0.016472907212549397,
+       "median": 17065959,
+       "noise": 0.009407206474596592,
        "n": 15
       },
       "peak_rss": {
-       "median": 18284544,
-       "noise": 0.05913978494623656,
+       "median": 17203200,
+       "noise": 0.0,
        "n": 15
       },
       "heap_peak": {
@@ -8833,8 +7754,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1190662167,
-       "noise": 0.048768836878647547,
+       "median": 1104488333,
+       "noise": 0.02881315270534415,
        "n": 3
       },
       "compile_peak": {
@@ -8864,13 +7785,13 @@
      "result": "200001000000",
      "metrics": {
       "run_ns": {
-       "median": 48123667,
-       "noise": 0.008836608398940172,
+       "median": 46663584,
+       "noise": 0.022215760366799085,
        "n": 15
       },
       "peak_rss": {
-       "median": 40697856,
-       "noise": 0.033816425120772944,
+       "median": 28803072,
+       "noise": 0.0005688282138794084,
        "n": 15
       },
       "heap_peak": {
@@ -8899,8 +7820,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1248978000,
-       "noise": 0.08995227858296943,
+       "median": 1055196209,
+       "noise": 0.0063383955921699105,
        "n": 3
       },
       "compile_peak": {
@@ -8930,13 +7851,13 @@
      "result": "15591416",
      "metrics": {
       "run_ns": {
-       "median": 34348000,
-       "noise": 0.007872860137417026,
+       "median": 33801167,
+       "noise": 0.0033282874523237614,
        "n": 15
       },
       "peak_rss": {
-       "median": 3506176,
-       "noise": 0.004672897196261682,
+       "median": 2637824,
+       "noise": 0.0,
        "n": 15
       },
       "heap_peak": {
@@ -8965,8 +7886,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1132524709,
-       "noise": 0.017180383655541063,
+       "median": 1069968834,
+       "noise": 0.0039569675914504256,
        "n": 3
       },
       "compile_peak": {
@@ -8996,8 +7917,8 @@
      "result": "20499996",
      "metrics": {
       "run_ns": {
-       "median": 1857208,
-       "noise": 0.018644115252572677,
+       "median": 1773333,
+       "noise": 0.014379701951071796,
        "n": 15
       },
       "peak_rss": {
@@ -9031,8 +7952,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1037687834,
-       "noise": 0.05913796903973339,
+       "median": 1098624875,
+       "noise": 0.022624153672107596,
        "n": 3
       },
       "compile_peak": {
@@ -9062,13 +7983,13 @@
      "result": "1009425",
      "metrics": {
       "run_ns": {
-       "median": 136804125,
-       "noise": 0.003254953021336162,
+       "median": 133108708,
+       "noise": 0.01806386701612339,
        "n": 15
       },
       "peak_rss": {
-       "median": 9797632,
-       "noise": 0.0016722408026755853,
+       "median": 5865472,
+       "noise": 0.0,
        "n": 15
       },
       "heap_peak": {
@@ -9097,8 +8018,8 @@
        "n": 0
       },
       "compile_ns": {
-       "median": 1108036375,
-       "noise": 0.034519925395048515,
+       "median": 1153630500,
+       "noise": 0.009071180937050468,
        "n": 3
       },
       "compile_peak": {
@@ -9139,6 +8060,1019 @@
    "size": {
     "size_runtime": null,
     "size_runtime_compiler": null
+   },
+   "runs": 15,
+   "machine": "darwin-arm64"
+  },
+  "tork": {
+   "runtime": "tork",
+   "workloads": {
+    "fib": {
+     "level": 2,
+     "result": "3524578",
+     "metrics": {
+      "run_ns": {
+       "median": 147458792,
+       "noise": 0.014454607765944536,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 2080768,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 134915,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 2976,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 117456,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 2846,
+       "noise": 0.010189739985945186,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 14043,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 138,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 154,
+       "noise": 0.032467532467532464,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "loops": {
+     "level": 1,
+     "result": "100000007",
+     "metrics": {
+      "run_ns": {
+       "median": 240426750,
+       "noise": 0.0033745537882120024,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 2080768,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 131939,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 114480,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 3327,
+       "noise": 0.005710850616170725,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 14735,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 191,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 140,
+       "noise": 0.02142857142857143,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "mandelbrot": {
+     "level": 2,
+     "result": "397380",
+     "metrics": {
+      "run_ns": {
+       "median": 390725583,
+       "noise": 0.0039847889868015116,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 2097152,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 131939,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 114480,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 5712,
+       "noise": 0.004726890756302521,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 17822,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 282,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 165,
+       "noise": 0.01818181818181818,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "matmul": {
+     "level": 2,
+     "result": "9802.000000",
+     "metrics": {
+      "run_ns": {
+       "median": 139697375,
+       "noise": 0.0012887930070267963,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 4096000,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 2051939,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 1920000,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 114480,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 958,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 1791,
+       "noise": 0.023450586264656615,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 9297,
+       "noise": 0.015381305797569108,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 27255,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 582,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 350,
+       "noise": 0.017142857142857144,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "nbody": {
+     "level": 2,
+     "result": "-0.169237033",
+     "metrics": {
+      "run_ns": {
+       "median": 524671541,
+       "noise": 0.0025924943392346108,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 2244608,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 177843,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 28976,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 176128,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 22430,
+       "noise": 0.0012483281319661168,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 42197,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 1632,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 1186,
+       "noise": 0.008431703204047217,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 20416,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "nbody_struct": {
+     "level": 2,
+     "result": "-0.169237033",
+     "metrics": {
+      "run_ns": {
+       "median": 672532500,
+       "noise": 0.0033036812347358676,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 2277376,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 179451,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 33040,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 176128,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 28904,
+       "noise": 0.007334624965402712,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 55851,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 2260,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 899,
+       "noise": 0.00778642936596218,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 17960,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "particles": {
+     "level": 2,
+     "result": "434016.6273",
+     "metrics": {
+      "run_ns": {
+       "median": 292211250,
+       "noise": 0.002565921058823026,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 4358144,
+       "noise": 0.0037593984962406013,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 2261168,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 2130336,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 130832,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 2959,
+       "noise": 0.0003379520108144643,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 139549,
+       "noise": 0.00572558742807186,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 12304,
+       "noise": 0.018124187256176854,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 34843,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 846,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 474,
+       "noise": 0.006329113924050633,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "spectralnorm": {
+     "level": 2,
+     "result": "1.274224131",
+     "metrics": {
+      "run_ns": {
+       "median": 270618500,
+       "noise": 0.009466126669093206,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 2260992,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 206035,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 78192,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 176128,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 14067,
+       "noise": 0.010592166062415583,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 28561,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 924,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 556,
+       "noise": 0.008992805755395683,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "fannkuch": {
+     "level": 2,
+     "result": "862930",
+     "metrics": {
+      "run_ns": {
+       "median": 165278417,
+       "noise": 0.00583258248413645,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 2097152,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 131939,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 114480,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 9823,
+       "noise": 0.013845057518069836,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 23771,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 512,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 175,
+       "noise": 0.02857142857142857,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "binarytrees": {
+     "level": 1,
+     "result": "6444382",
+     "metrics": {
+      "run_ns": {
+       "median": 346289334,
+       "noise": 0.008251891465995888,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 25231360,
+       "noise": 0.0006493506493506494,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 23046928,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 305981504,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 121424,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 25750,
+       "noise": 0.014563106796116505,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 84437114,
+       "noise": 0.0005322304123279249,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 6428,
+       "noise": 0.006067205973864343,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 20582,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 422,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 223,
+       "noise": 0.008968609865470852,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 4064,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "array": {
+     "level": 2,
+     "result": "5000000",
+     "metrics": {
+      "run_ns": {
+       "median": 266362208,
+       "noise": 0.0085874607256597,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 172277760,
+       "noise": 0.0002853067047075606,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 34737904,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 167772160,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 118544,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 8250,
+       "noise": 0.30303030303030304,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 3093535,
+       "noise": 0.021702033434242703,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 3702,
+       "noise": 0.004592112371690978,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 15448,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 205,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 115,
+       "noise": 0.017391304347826087,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 4064,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "map": {
+     "level": 2,
+     "result": "200001000000",
+     "metrics": {
+      "run_ns": {
+       "median": 240876334,
+       "noise": 0.02564005727519915,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 97992704,
+       "noise": 0.004179903026249791,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 87427480,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 192340368,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 116528,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 113292,
+       "noise": 0.08680224552483846,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 15748511,
+       "noise": 0.02840782852423318,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 6349,
+       "noise": 0.02472830366986927,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 20209,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 381,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 214,
+       "noise": 0.014018691588785047,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "strings": {
+     "level": 1,
+     "result": "15591416",
+     "metrics": {
+      "run_ns": {
+       "median": 241580292,
+       "noise": 0.009377490942017737,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 12386304,
+       "noise": 0.003968253968253968,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 7132392,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 222375312,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 234768,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 22208,
+       "noise": 0.0018912103746397695,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 31661937,
+       "noise": 0.002353709439823596,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 6527,
+       "noise": 0.012103569787038455,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 21400,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 464,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 323,
+       "noise": 0.015479876160990712,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "classes": {
+     "level": 1,
+     "result": "20499996",
+     "metrics": {
+      "run_ns": {
+       "median": 308412042,
+       "noise": 0.008988245018007436,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 2408448,
+       "noise": 0.0,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 401699,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 543680,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 134896,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 12500,
+       "noise": 0.04,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 24570854,
+       "noise": 0.002740726879090161,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 12939,
+       "noise": 0.003709714815673545,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 37212,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 1062,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 987,
+       "noise": 0.005065856129685917,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    },
+    "sort": {
+     "level": 2,
+     "result": "1009425",
+     "metrics": {
+      "run_ns": {
+       "median": 383568084,
+       "noise": 0.007113472454605999,
+       "n": 15
+      },
+      "peak_rss": {
+       "median": 26574848,
+       "noise": 0.0018495684340320592,
+       "n": 15
+      },
+      "heap_peak": {
+       "median": 22567088,
+       "noise": 0.0,
+       "n": 3
+      },
+      "alloc_total": {
+       "median": 75024768,
+       "noise": 0.0,
+       "n": 3
+      },
+      "heap_live": {
+       "median": 120592,
+       "noise": 0.0,
+       "n": 3
+      },
+      "gc_pause_max_ns": {
+       "median": 24375,
+       "noise": 0.001723076923076923,
+       "n": 3
+      },
+      "gc_total_ns": {
+       "median": 10356133,
+       "noise": 0.010733156864632774,
+       "n": 3
+      },
+      "compile_ns": {
+       "median": 6536,
+       "noise": 0.010862913096695227,
+       "n": 15
+      },
+      "compile_peak": {
+       "median": 20792,
+       "noise": 0.0,
+       "n": 15
+      },
+      "bytecode_size": {
+       "median": 467,
+       "noise": 0.0,
+       "n": 15
+      },
+      "load_ns": {
+       "median": 348,
+       "noise": 0.011494252873563218,
+       "n": 15
+      },
+      "load_bytes": {
+       "median": 0,
+       "noise": 0.0,
+       "n": 15
+      }
+     }
+    }
+   },
+   "state": {
+    "state_ns": {
+     "median": 17482,
+     "noise": 0.011154330168172978,
+     "n": 15
+    },
+    "state_bytes": {
+     "median": 115587,
+     "noise": 0.0,
+     "n": 15
+    }
+   },
+   "size": {
+    "size_runtime": 262409,
+    "size_runtime_compiler": 501409
    },
    "runs": 15,
    "machine": "darwin-arm64"

@@ -9,9 +9,6 @@ func benchRun() -> String {
         var nums: [Int] = []
         var strs: [String] = []
         var recs: [SortRec] = []
-        nums.reserveCapacity(50_000)
-        strs.reserveCapacity(50_000)
-        recs.reserveCapacity(50_000)
         var x: Double = Double(round)
         for i in 1...50_000 {
             x = (x * 1_103_515_245.0 + 12_345.0).truncatingRemainder(dividingBy: 2_147_483_648.0)

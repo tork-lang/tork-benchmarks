@@ -1,12 +1,12 @@
 def bottom_up(depth):
     if depth == 0:
-        return None
+        return []
     d = depth - 1
-    return (bottom_up(d), bottom_up(d))
+    return [bottom_up(d), bottom_up(d)]
 
 
 def check(tree):
-    if tree is not None:
+    if tree:
         return 1 + check(tree[0]) + check(tree[1])
     return 1
 

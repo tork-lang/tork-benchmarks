@@ -37,7 +37,7 @@ local function stepAll(ps: { Particle }, n: number, frames: number): number
     return sum
 end
 
-local ps: { Particle } = table.create(10000)
+local ps: { Particle } = {}
 for i = 0, 9999 do
     ps[i + 1] = {
         x = (i % 100) * 0.5,

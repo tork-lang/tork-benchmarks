@@ -3,7 +3,7 @@ namespace bench.map
 pub fn main() needs { std.sys.Stdio, std.sys.Env } {
     bench.harness.run() {
         let n: u64 = 200_000
-        let keys = Vec.with_capacity<str>(n)
+        let keys = Vec.new<str>()
         for i in 1u64..=n {
             keys.push("key$i")
         }

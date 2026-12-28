@@ -9,7 +9,6 @@ struct Particle {
 
 func benchRun() -> String {
     var ps: [Particle] = []
-    ps.reserveCapacity(10_000)
     for i in 0..<10_000 {
         ps.append(Particle(
             x: Double(i % 100) * 0.5,

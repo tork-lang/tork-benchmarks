@@ -10,9 +10,9 @@ pub fn main() needs { std.sys.Stdio, std.sys.Env } {
     bench.harness.run() {
         let total: u64 = 0
         for round in 1u64..=10u64 {
-            let nums = Vec.with_capacity<u64>(50_000)
-            let strs = Vec.with_capacity<str>(50_000)
-            let recs = Vec.with_capacity<Rec>(50_000)
+            let nums = Vec.new<u64>()
+            let strs = Vec.new<str>()
+            let recs = Vec.new<Rec>()
             let x: f64 = round.to_f64()
             for i in 1u64..=50_000u64 {
                 x = (x * 1103515245.0 + 12345.0) % 2147483648.0

@@ -44,7 +44,7 @@ priv fn step_all(mut ps: Vec<Particle>, frames: u64) -> f64 {
 pub fn main() needs { std.sys.Stdio, std.sys.Env } {
     bench.harness.run() {
         let count: u64 = 10_000
-        let ps = Vec.with_capacity<Particle>(count)
+        let ps = Vec.new<Particle>()
         for i in 0..count {
             let x = (i % 100).to_f64() * 0.5
             let y = (i / 100).to_f64() * 0.5

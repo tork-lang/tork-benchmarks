@@ -1,13 +1,14 @@
 namespace bench.binarytrees
 
+// A leaf is a node too, allocated like the others.
 priv enum Tree {
-    Leaf
+    None
     Node { left: Tree, right: Tree }
 }
 
 priv fn bottom_up(depth: u64) -> Tree {
     if depth == 0 {
-        .Leaf
+        .Node { left: .None, right: .None }
     } else {
         let d = depth - 1
         .Node { left: bottom_up(d), right: bottom_up(d) }
@@ -16,7 +17,7 @@ priv fn bottom_up(depth: u64) -> Tree {
 
 priv fn check(t: Tree) -> u64 {
     match t {
-        .Leaf => 1
+        .None => 0
         .Node { left, right } => 1 + check(left) + check(right)
     }
 }

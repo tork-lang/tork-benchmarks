@@ -18,6 +18,12 @@ add_executable(luau_host host.cpp)
 set_target_properties(luau_host PROPERTIES CXX_STANDARD 17)
 target_link_libraries(luau_host PRIVATE Luau.VM Luau.Compiler)
 
+# Native codegen host (Luau.CodeGen): separate binary so luau_host VM gate stays untouched.
+add_executable(luau_native_host host.cpp)
+set_target_properties(luau_native_host PROPERTIES CXX_STANDARD 17)
+target_compile_definitions(luau_native_host PRIVATE LUAU_BENCH_NATIVE=1)
+target_link_libraries(luau_native_host PRIVATE Luau.VM Luau.Compiler Luau.CodeGen)
+
 # Data-structure micro-benchmarks: uses Luau's internal headers on purpose,
 # to compare with Tork's internals at equal footing.
 add_executable(luau_micro micro.cpp)

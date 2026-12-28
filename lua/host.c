@@ -88,6 +88,7 @@ static lua_State *newstate(int counting)
 {
     lua_State *L = counting ? lua_newstate(countalloc, NULL, luaL_makeseed(NULL)) : luaL_newstate();
     luaL_openlibs(L);
+    lua_gc(L, LUA_GCGEN); /* as the lua command runs scripts */
     return L;
 }
 

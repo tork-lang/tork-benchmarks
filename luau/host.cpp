@@ -20,9 +20,14 @@
 // Compile and load are never part of run_ns. Modes are separate processes so
 // that instrumentation (counting allocator, GC hooks) never slows run_ns.
 
+#include "Luau/Common.h"
+#include "Luau/ExperimentalFlags.h"
 #include "lua.h"
 #include "lualib.h"
 #include "luacode.h"
+#ifdef LUAU_BENCH_NATIVE
+#include "Luau/CodeGen.h"
+#endif
 
 #include <cerrno>
 #include <chrono>
@@ -141,6 +146,9 @@ static std::string compile(const std::string& source, int level, size_t* outsize
     lua_CompileOptions opts = {};
     opts.optimizationLevel = level;
     opts.debugLevel = 1;
+#ifdef LUAU_BENCH_NATIVE
+    opts.typeInfoLevel = 1; // annotations reach the native code generator
+#endif
     char* bc = luau_compile(source.data(), source.size(), &opts, outsize);
     std::string r(bc, *outsize);
     free(bc);
@@ -151,6 +159,10 @@ static lua_State* newState(bool counting)
 {
     lua_State* L = counting ? lua_newstate(countingAlloc, nullptr) : luaL_newstate();
     luaL_openlibs(L);
+#ifdef LUAU_BENCH_NATIVE
+    if (Luau::CodeGen::isSupported())
+        Luau::CodeGen::create(L);
+#endif
     return L;
 }
 
@@ -161,19 +173,29 @@ static void load(lua_State* L, const std::string& bc)
         fprintf(stderr, "load error: %s\n", lua_tostring(L, -1));
         exit(1);
     }
+#ifdef LUAU_BENCH_NATIVE
+    if (Luau::CodeGen::isSupported())
+        Luau::CodeGen::compile(L, -1, 0);
+#endif
 }
 
 static std::string run(lua_State* L)
 {
-    if (lua_pcall(L, 0, 1, 0) != 0)
+    // In a coroutine, as the luau command runs scripts: with its flags pcall
+    // costs less there than on the main thread.
+    lua_State* T = lua_newthread(L);
+    lua_pushvalue(L, -2);
+    lua_xmove(L, T, 1);
+    if (lua_resume(T, nullptr, 0) != 0)
     {
-        fprintf(stderr, "run error: %s\n", lua_tostring(L, -1));
+        fprintf(stderr, "run error: %s\n", lua_tostring(T, -1));
         exit(1);
     }
+    lua_xmove(T, L, 1);
     size_t len;
     const char* s = luaL_tolstring(L, -1, &len);
     std::string r(s, len);
-    lua_pop(L, 2);
+    lua_pop(L, 4); // the text, the result, the thread and the function
     return r;
 }
 
@@ -358,8 +380,21 @@ static void openFile(lua_State* L)
     lua_setglobal(L, "File");
 }
 
+// The feature flags the luau command turns on (setLuauFlagsDefault in its
+// CLI/src/Flags.cpp). They change some times in both directions.
+static void setFlags()
+{
+    for (Luau::FValue<bool>* flag = Luau::FValue<bool>::list; flag; flag = flag->next)
+        if (strncmp(flag->name, "Luau", 4) == 0 && !Luau::isAnalysisFlagExperimental(flag->name))
+            flag->value = true;
+}
+
 int main(int argc, char** argv)
 {
+    setFlags();
+    bool sandboxed = argc > 2 && strcmp(argv[argc - 1], "sandbox") == 0;
+    if (sandboxed)
+        argc--;
     if (argc == 4 && strcmp(argv[1], "fileio") == 0)
     {
         lua_State* L = newState(false);
@@ -420,7 +455,7 @@ int main(int argc, char** argv)
     }
     if (argc != 4)
     {
-        fprintf(stderr, "usage: luau_host time|mem|gc|compile <file> <O> | state\n");
+        fprintf(stderr, "usage: luau_host time|mem|gc|compile <file> <O> [sandbox] | state\n");
         return 2;
     }
     const char* mode = argv[1];
@@ -459,6 +494,13 @@ int main(int argc, char** argv)
     std::string bc = compile(source, level, &size);
     bool counting = strcmp(mode, "mem") == 0;
     lua_State* L = newState(counting);
+    // As the luau command runs scripts: without a safe environment the fast
+    // builtins and import caching are off. tork/host.c has the same option.
+    if (sandboxed)
+    {
+        luaL_sandbox(L);
+        luaL_sandboxthread(L);
+    }
     load(L, bc);
 
     if (strcmp(mode, "time") == 0)

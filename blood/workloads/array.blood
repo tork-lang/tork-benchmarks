@@ -1,0 +1,23 @@
+namespace bench.array
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } {
+    bench.harness.run() {
+        let sum: i64 = 0
+        for _ in 0u64..10u64 {
+            let t = Vec.new<i64>()
+            for i in 1i64..=1_000_000i64 {
+                t.push(i)
+            }
+            for i in 0..t.len() {
+                sum += t[i]
+            }
+            for v in t {
+                sum -= v
+            }
+            for v in t {
+                sum += v % 2
+            }
+        }
+        "$sum"
+    }
+}

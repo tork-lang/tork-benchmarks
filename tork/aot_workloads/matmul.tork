@@ -1,0 +1,33 @@
+// Dense 200x200 FP64 matrix multiply (cache-friendly i-k-j loop).
+func runMatmul(_ n: Double) -> Double {
+    let total = n * n
+    var a = Array(repeating: 0.0, count: total)
+    var b = Array(repeating: 0.0, count: total)
+    var c = Array(repeating: 0.0, count: total)
+    for i in 0..<n {
+        let row = i * n
+        for j in 0..<n {
+            let idx = row + j + 1
+            a[idx] = ((i * 3 + j * 7) % 100) * 0.01
+            b[idx] = ((i * 5 + j * 11) % 100) * 0.01
+        }
+    }
+    for i in 0..<n {
+        let irow = i * n
+        for k in 0..<n {
+            let aik = a[irow + k + 1]
+            let krow = k * n
+            for j in 0..<n {
+                let idx = irow + j + 1
+                c[idx] = c[idx] + aik * b[krow + j + 1]
+            }
+        }
+    }
+    var diag = 0.0
+    for i in 0..<n {
+        diag = diag + c[i * n + i + 1]
+    }
+    return diag
+}
+
+return String(format: "%.6f", runMatmul(200.0))

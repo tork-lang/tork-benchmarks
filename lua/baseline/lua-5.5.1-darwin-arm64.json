@@ -1,0 +1,2135 @@
+{
+ "runtime": "lua",
+ "workloads": {
+  "alloc": {
+   "level": 0,
+   "result": "-12499997494999",
+   "metrics": {
+    "run_ns": {
+     "median": 562739000,
+     "noise": 0.011991349453298954,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 3833856,
+     "noise": 0.004273504273504274,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 1969847,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 720147591,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18717,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 4890,
+     "noise": 0.012269938650306749,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 2014,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 340,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1243,
+     "noise": 0.015285599356395816,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1106,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "array": {
+   "level": 0,
+   "result": "5000000",
+   "metrics": {
+    "run_ns": {
+     "median": 567970000,
+     "noise": 0.008438825994330686,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 20512768,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 14175832,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 188745006,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18717,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 5230,
+     "noise": 0.017208413001912046,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 2327,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 437,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1322,
+     "noise": 0.009833585476550681,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1283,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "binarytrees": {
+   "level": 0,
+   "result": "6444382",
+   "metrics": {
+    "run_ns": {
+     "median": 690464000,
+     "noise": 0.0034918547527459797,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 25395200,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 21698803,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 421358570,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 19293,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 8190,
+     "noise": 0.014652014652014652,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 2682,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 632,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1882,
+     "noise": 0.009032943676939426,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1714,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "buffers": {
+   "level": 0,
+   "result": "708866920",
+   "metrics": {
+    "run_ns": {
+     "median": 264384000,
+     "noise": 0.00361217017671266,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 7290880,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 3561690,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 30769379,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 82333,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 20190,
+     "noise": 0.01981178801386825,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 6026,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 1606,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 3488,
+     "noise": 0.010894495412844037,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 3937,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "builtins": {
+   "level": 0,
+   "result": "9401236537",
+   "metrics": {
+    "run_ns": {
+     "median": 482580000,
+     "noise": 0.008728086534875047,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1703936,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 20293,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 99,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18717,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 6580,
+     "noise": 0.025835866261398176,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 3107,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 550,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1490,
+     "noise": 0.010738255033557046,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1477,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "calls": {
+   "level": 0,
+   "result": "100000030000000",
+   "metrics": {
+    "run_ns": {
+     "median": 351033000,
+     "noise": 0.006039318240735202,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1703936,
+     "noise": 0.009615384615384616,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 20252,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 168,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18717,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 4830,
+     "noise": 0.012422360248447204,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 2298,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 347,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1622,
+     "noise": 0.008631319358816275,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1367,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "channels": {
+   "level": 0,
+   "result": "1276447503",
+   "metrics": {
+    "run_ns": {
+     "median": 50897000,
+     "noise": 0.012594062518419553,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 2146304,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 180899,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 23163730,
+     "noise": 0.0010386064765907737,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 20893,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 69130,
+     "noise": 0.007377404889338927,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 20271,
+     "noise": 0.012234226234522224,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 4215,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 10639,
+     "noise": 0.006579565748660588,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 15098,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "classes": {
+   "level": 0,
+   "result": "20499996",
+   "metrics": {
+    "run_ns": {
+     "median": 711566000,
+     "noise": 0.008848089987436162,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1802240,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 27279,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 393441909,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 19165,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 19270,
+     "noise": 0.007784120394395433,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 6202,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 1269,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 4127,
+     "noise": 0.005573055488248122,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 4146,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "closures": {
+   "level": 0,
+   "result": "4000010000000",
+   "metrics": {
+    "run_ns": {
+     "median": 294177000,
+     "noise": 0.011530473150518226,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1720320,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 22888,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 256000134,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18717,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 5010,
+     "noise": 0.011976047904191617,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 2120,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 371,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1607,
+     "noise": 0.002489110143123833,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1351,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "coroutines": {
+   "level": 0,
+   "result": "2000001000000",
+   "metrics": {
+    "run_ns": {
+     "median": 378569000,
+     "noise": 0.009974403609381646,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1703936,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 22442,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 2358,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18717,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 7340,
+     "noise": 0.014986376021798364,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 2856,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 481,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1945,
+     "noise": 0.018508997429305913,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1587,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "dispatch": {
+   "level": 0,
+   "result": "0",
+   "metrics": {
+    "run_ns": {
+     "median": 259940000,
+     "noise": 0.007978764330230053,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1720320,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 22106,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 420,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18717,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 16400,
+     "noise": 0.007317073170731708,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 7071,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 1160,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 2971,
+     "noise": 0.0063951531470885226,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 3229,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "fannkuch": {
+   "level": 0,
+   "result": "862930",
+   "metrics": {
+    "run_ns": {
+     "median": 200924000,
+     "noise": 0.008251876331349167,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1703936,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 21431,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 961,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18717,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 12260,
+     "noise": 0.00897226753670473,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 3630,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 779,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1947,
+     "noise": 0.008731381612737545,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 2134,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "fib": {
+   "level": 0,
+   "result": "3524578",
+   "metrics": {
+    "run_ns": {
+     "median": 212174000,
+     "noise": 0.008912496347337562,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1720320,
+     "noise": 0.009523809523809525,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 22392,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 2960,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 19293,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 2780,
+     "noise": 0.014388489208633094,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 1241,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 214,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 980,
+     "noise": 0.01020408163265306,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 715,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "finalizers": {
+   "level": 0,
+   "result": "899998",
+   "metrics": {
+    "run_ns": {
+     "median": 51894000,
+     "noise": 0.024665664624041315,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1753088,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 23685,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 43200543,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18781,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 8130,
+     "noise": 0.012300123001230012,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 3273,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 505,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 2043,
+     "noise": 0.010768477728830151,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1724,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "geometry": {
+   "level": 0,
+   "result": "-115756",
+   "metrics": {
+    "run_ns": {
+     "median": 232205000,
+     "noise": 0.004224715230076872,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 2572288,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 655286,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 190520167,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 20893,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 70940,
+     "noise": 0.0039469974626444885,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 19681,
+     "noise": 0.015852853005436717,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 5076,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 9013,
+     "noise": 0.004548984799733718,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 13797,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "json": {
+   "level": 0,
+   "result": "1001320",
+   "metrics": {
+    "run_ns": {
+     "median": 168618000,
+     "noise": 0.0033092552396541295,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 3833856,
+     "noise": 0.008547008547008548,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 1133109,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 21119664,
+     "noise": 0.0004029893657399095,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 33372,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 129110,
+     "noise": 0.01092092014561227,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 33277,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 7934,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 15716,
+     "noise": 0.004963094935097989,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 22893,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "logging": {
+   "level": 0,
+   "result": "350000",
+   "metrics": {
+    "run_ns": {
+     "median": 96843000,
+     "noise": 0.018483524880476648,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1835008,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 30908,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 31043698,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 19101,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 28430,
+     "noise": 0.012310939148786493,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 9570,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 2004,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 5611,
+     "noise": 0.004455533772945999,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 6136,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "loops": {
+   "level": 0,
+   "result": "100000007",
+   "metrics": {
+    "run_ns": {
+     "median": 324053000,
+     "noise": 0.007711701480930588,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1703936,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 19879,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 98,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18717,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 4650,
+     "noise": 0.012903225806451613,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 2043,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 352,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1214,
+     "noise": 0.007413509060955519,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1064,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "map": {
+   "level": 0,
+   "result": "200001000000",
+   "metrics": {
+    "run_ns": {
+     "median": 281266000,
+     "noise": 0.03496334430752384,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 76775424,
+     "noise": 0.0004268032437046522,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 64641417,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 145422342,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 1065245,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 7670,
+     "noise": 0.011734028683181226,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 2950,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 595,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1658,
+     "noise": 0.010856453558504222,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1677,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "methods": {
+   "level": 0,
+   "result": "25000005",
+   "metrics": {
+    "run_ns": {
+     "median": 501366000,
+     "noise": 0.022161454905198996,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1703936,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 21304,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 721,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18781,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 8640,
+     "noise": 0.018518518518518517,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 3303,
+     "noise": 0.007871631849833485,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 572,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 2299,
+     "noise": 0.022618529795563287,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1938,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "named": {
+   "level": 0,
+   "result": "100000040000000",
+   "metrics": {
+    "run_ns": {
+     "median": 2057885000,
+     "noise": 0.006860441667051366,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1736704,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 22945,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 1440000208,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18717,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 5820,
+     "noise": 0.013745704467353952,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 2292,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 414,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1603,
+     "noise": 0.011228945726762321,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1400,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "nbody": {
+   "level": 0,
+   "result": "-0.169237033",
+   "metrics": {
+    "run_ns": {
+     "median": 740654000,
+     "noise": 0.01539720301247276,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1769472,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 25510,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 1958,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 19101,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 34630,
+     "noise": 0.00837424198671672,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 10455,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 2270,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 4182,
+     "noise": 0.006934481109516977,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 5487,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "operators": {
+   "level": 0,
+   "result": "3375005.0",
+   "metrics": {
+    "run_ns": {
+     "median": 1025362000,
+     "noise": 0.0023445378315170642,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1753088,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 26377,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 672001442,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 19101,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 17140,
+     "noise": 0.004084014002333722,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 5656,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 1180,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 3607,
+     "noise": 0.005267535347934572,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 3520,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "patterns": {
+   "level": 0,
+   "result": "445913000",
+   "metrics": {
+    "run_ns": {
+     "median": 127132000,
+     "noise": 0.0033351162571185855,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 2588672,
+     "noise": 0.006329113924050633,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 425255,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 3891907,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 49948,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 10810,
+     "noise": 0.010175763182238668,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 6276,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 902,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 2741,
+     "noise": 0.006566946369937978,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 2902,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "records": {
+   "level": 0,
+   "result": "12515870",
+   "metrics": {
+    "run_ns": {
+     "median": 388864000,
+     "noise": 0.011808755760368663,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 37896192,
+     "noise": 0.021616947686986597,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 34216513,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 161394500,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 279228,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 22620,
+     "noise": 0.007957559681697613,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 7333,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 1583,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 3697,
+     "noise": 0.004868812550716798,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 4527,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "sort": {
+   "level": 0,
+   "result": "1010027",
+   "metrics": {
+    "run_ns": {
+     "median": 776624000,
+     "noise": 0.005207153010980861,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 20414464,
+     "noise": 0.016853932584269662,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 17394342,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 90962320,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 147805,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 9380,
+     "noise": 0.014925373134328358,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 3783,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 659,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 2043,
+     "noise": 0.007342143906020558,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1943,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "spectralnorm": {
+   "level": 0,
+   "result": "1.274224131",
+   "metrics": {
+    "run_ns": {
+     "median": 569917000,
+     "noise": 0.009896177864496059,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1802240,
+     "noise": 0.00909090909090909,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 54422,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 56053,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18781,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 15330,
+     "noise": 0.03065883887801696,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 5066,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 1139,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 3360,
+     "noise": 0.014285714285714285,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 3373,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "strings": {
+   "level": 0,
+   "result": "15591416",
+   "metrics": {
+    "run_ns": {
+     "median": 394703000,
+     "noise": 0.008208703759535651,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 11386880,
+     "noise": 0.02446043165467626,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 4432658,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 226892597,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 279372,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 8440,
+     "noise": 0.0071090047393364926,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 3750,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 676,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1945,
+     "noise": 0.03444730077120823,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1929,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "tasks": {
+   "level": 0,
+   "result": "12551375000",
+   "metrics": {
+    "run_ns": {
+     "median": 81181000,
+     "noise": 0.008832115889185893,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 9240576,
+     "noise": 0.0017730496453900709,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 6917812,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 120339510,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 19101,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 28680,
+     "noise": 0.02684797768479777,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 7871,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 1766,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 5189,
+     "noise": 0.00982848333012141,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 5590,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "tryfail": {
+   "level": 0,
+   "result": "500000500000",
+   "metrics": {
+    "run_ns": {
+     "median": 134529000,
+     "noise": 0.006563640553337942,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1736704,
+     "noise": 0.0,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 20065,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 64000205,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18781,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 4280,
+     "noise": 0.02102803738317757,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 1878,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 282,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1498,
+     "noise": 0.015353805073431242,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1116,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "trysuccess": {
+   "level": 0,
+   "result": "25000005000000",
+   "metrics": {
+    "run_ns": {
+     "median": 191148000,
+     "noise": 0.004692698851151987,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 1703936,
+     "noise": 0.009615384615384616,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 20011,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 199,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 18781,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 4050,
+     "noise": 0.007407407407407408,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 1911,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 270,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 1429,
+     "noise": 0.008397480755773267,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 1095,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  },
+  "vectors": {
+   "level": 0,
+   "result": "240512",
+   "metrics": {
+    "run_ns": {
+     "median": 172065000,
+     "noise": 0.003614912968936158,
+     "n": 15
+    },
+    "peak_rss": {
+     "median": 2621440,
+     "noise": 0.00625,
+     "n": 15
+    },
+    "heap_peak": {
+     "median": 751641,
+     "noise": 0.0,
+     "n": 3
+    },
+    "alloc_total": {
+     "median": 143000421,
+     "noise": 0.0,
+     "n": 3
+    },
+    "heap_live": {
+     "median": 19101,
+     "noise": 0.0,
+     "n": 3
+    },
+    "gc_pause_max_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "gc_total_ns": {
+     "median": null,
+     "noise": 0.0,
+     "n": 0
+    },
+    "compile_ns": {
+     "median": 29270,
+     "noise": 0.014690809702767338,
+     "n": 15
+    },
+    "compile_peak": {
+     "median": 7098,
+     "noise": 0.0,
+     "n": 15
+    },
+    "bytecode_size": {
+     "median": 1958,
+     "noise": 0.0,
+     "n": 15
+    },
+    "load_ns": {
+     "median": 4496,
+     "noise": 0.010008896797153026,
+     "n": 15
+    },
+    "load_bytes": {
+     "median": 4976,
+     "noise": 0.0,
+     "n": 15
+    }
+   }
+  }
+ },
+ "state": {
+  "state_ns": {
+   "median": 24630,
+   "noise": 0.02192448233861145,
+   "n": 15
+  },
+  "state_bytes": {
+   "median": 18717,
+   "noise": 0.0,
+   "n": 15
+  }
+ },
+ "size": {
+  "size_runtime": 173612,
+  "size_runtime_compiler": 222404
+ },
+ "runs": 15,
+ "machine": "darwin-arm64"
+}

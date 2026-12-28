@@ -1,0 +1,32 @@
+namespace bench.sort
+
+@derive(Copy)
+priv struct Rec {
+    key: u64
+    id: u64
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } {
+    bench.harness.run() {
+        let total: u64 = 0
+        for round in 1u64..=10u64 {
+            let nums = Vec.new<u64>()
+            let strs = Vec.new<str>()
+            let recs = Vec.new<Rec>()
+            let x: f64 = round.to_f64()
+            for i in 1u64..=50_000u64 {
+                x = (x * 1103515245.0 + 12345.0) % 2147483648.0
+                let xi = x.to_u64()
+                nums.push(xi % 100000)
+                let s_id = xi % 9973
+                strs.push("s$s_id")
+                recs.push(Rec { key: xi % 1000, id: i })
+            }
+            nums.sort()
+            strs.sort()
+            recs.sort_by { a, b => Ord.cmp(a.key, b.key) }
+            total += nums[0] + nums[49999] + strs[24999].len() + recs[0].key + recs[49999].key
+        }
+        "$total"
+    }
+}

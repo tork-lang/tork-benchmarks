@@ -1,0 +1,52 @@
+{
+ "meta": {
+  "date": "2026-12-28",
+  "cpu": "Apple M1 Max",
+  "machine": "darwin-arm64",
+  "os": "Darwin 25.6.0",
+  "load_average": [
+   6.54,
+   6.03,
+   5.28
+  ],
+  "tork_commit": "108575a",
+  "tork_modified": false,
+  "versions": {
+   "tork": "0.3.0",
+   "luau": "0.741",
+   "lua": "5.5.1",
+   "luajit": "2.1.1795877850",
+   "python": "3.14.6",
+   "cc": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+   "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+   "ftlc": "ftlc 0.4.28 (a64-macos, experimental)",
+   "blood": "blood 0.0.24 (store vintage #e480e909)"
+  }
+ },
+ "runtimes": {
+  "luau": {
+   "check_ns": {
+    "median": 546483834,
+    "noise": 0.009004154732233122,
+    "n": 15
+   },
+   "check_peak": {
+    "median": 167772160,
+    "noise": 0.00537109375,
+    "n": 15
+   }
+  },
+  "tork": {
+   "check_ns": {
+    "median": 43729125,
+    "noise": 0.03872227034041957,
+    "n": 15
+   },
+   "check_peak": {
+    "median": 27262976,
+    "noise": 0.010216346153846154,
+    "n": 15
+   }
+  }
+ }
+}

@@ -1,0 +1,51 @@
+namespace bench.spectralnorm
+
+priv fn a_val(i: u64, j: u64) -> f64 {
+    let ij = (i + j).to_f64()
+    1.0 / (ij * (ij + 1.0) * 0.5 + i.to_f64() + 1.0)
+}
+
+priv fn av(n: u64, v: Vec<f64>, mut out: Vec<f64>) {
+    for i in 0..n {
+        let s: f64 = 0.0
+        for j in 0..n {
+            s += a_val(i, j) * v[j]
+        }
+        out[i] = s
+    }
+}
+
+priv fn atv(n: u64, v: Vec<f64>, mut out: Vec<f64>) {
+    for i in 0..n {
+        let s: f64 = 0.0
+        for j in 0..n {
+            s += a_val(j, i) * v[j]
+        }
+        out[i] = s
+    }
+}
+
+priv fn atav(n: u64, v: Vec<f64>, mut tmp: Vec<f64>, mut out: Vec<f64>) {
+    av(n, v, mut tmp)
+    atv(n, tmp, mut out)
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } {
+    bench.harness.run() {
+        let n: u64 = 600
+        let u = Vec.filled<f64>(n, 1.0)
+        let v = Vec.filled<f64>(n, 0.0)
+        let tmp = Vec.filled<f64>(n, 0.0)
+        for _ in 0u64..10u64 {
+            atav(n, u, mut tmp, mut v)
+            atav(n, v, mut tmp, mut u)
+        }
+        let vbv: f64 = 0.0
+        let vv: f64 = 0.0
+        for i in 0..n {
+            vbv += u[i] * v[i]
+            vv += v[i] * v[i]
+        }
+        std.text.fmt_f64_fixed((vbv / vv).sqrt(), 9)
+    }
+}

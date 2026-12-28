@@ -1,0 +1,37 @@
+namespace bench.matmul
+
+priv fn matmul_bench(n: u64) -> f64 {
+    let nn = n * n
+    let a = Vec.filled<f64>(nn, 0.0)
+    let b = Vec.filled<f64>(nn, 0.0)
+    let c = Vec.filled<f64>(nn, 0.0)
+    for i in 0..n {
+        let base = i * n
+        for j in 0..n {
+            a[base + j] = ((i * 3 + j * 7) % 100).to_f64() * 0.01
+            b[base + j] = ((i * 5 + j * 11) % 100).to_f64() * 0.01
+        }
+    }
+    for i in 0..n {
+        let ib = i * n
+        for k in 0..n {
+            let aik = a[ib + k]
+            let kb = k * n
+            for j in 0..n {
+                c[ib + j] += aik * b[kb + j]
+            }
+        }
+    }
+    let diag: f64 = 0.0
+    for i in 0..n {
+        diag += c[i * n + i]
+    }
+    diag
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } {
+    bench.harness.run() {
+        let r = matmul_bench(200)
+        std.text.fmt_f64_fixed(r, 6)
+    }
+}

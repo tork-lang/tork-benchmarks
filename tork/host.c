@@ -112,6 +112,7 @@ static char *readfile(const char *path, size_t *len)
 }
 
 static int level = 1;
+static int sandboxed; /* the last argument was "sandbox" */
 
 static char *compile(const char *src, size_t len, Count *c, size_t *size)
 {
@@ -154,7 +155,8 @@ static tk_State *workstate(Count *c)
     tork_open_logging(L);
     tk_pushcfunction(L, require, "require");
     tk_setglobal(L, "require");
-    tk_sandbox(L);
+    if (sandboxed)
+        tk_sandbox(L);
     return L;
 }
 
@@ -172,9 +174,9 @@ static void pushenv(tk_State *L)
     tk_setsafeenv(L, -1, 1);
 }
 
-static void load(tk_State *L, const char *bc, size_t size, int sandboxed)
+static void load(tk_State *L, const char *bc, size_t size, int ownenv)
 {
-    if (sandboxed)
+    if (ownenv)
         pushenv(L);
     else
         tk_pushvalue(L, TK_GLOBALSINDEX);
@@ -298,6 +300,10 @@ int main(int argc, char **argv)
     char *src, *bc, result[256];
     size_t len, size = 0;
     tk_State *L;
+    if (argc > 2 && strcmp(argv[argc - 1], "sandbox") == 0) {
+        sandboxed = 1;
+        argc--;
+    }
     if (argc == 2 && strcmp(argv[1], "roundtrip") == 0)
         return roundtrip();
     if (argc == 2 && strcmp(argv[1], "udfield") == 0) {
@@ -318,7 +324,7 @@ int main(int argc, char **argv)
         return 0;
     }
     if (argc != 4) {
-        fprintf(stderr, "usage: tork_host time|mem|gc|compile <file> <O> | state | roundtrip | udfield\n");
+        fprintf(stderr, "usage: tork_host time|mem|gc|compile <file> <O> [sandbox] | state | roundtrip | udfield\n");
         return 2;
     }
     mode = argv[1];
@@ -369,7 +375,7 @@ int main(int argc, char **argv)
     if (strcmp(mode, "time") == 0) {
         long long t0, t1;
         L = workstate(NULL);
-        load(L, bc, size, 1);
+        load(L, bc, size, sandboxed);
         t0 = nowns();
         run(L, result, sizeof result);
         t1 = nowns();
@@ -378,7 +384,7 @@ int main(int argc, char **argv)
         Count heap = {0, 0, 0};
         size_t base;
         L = workstate(&heap);
-        load(L, bc, size, 1);
+        load(L, bc, size, sandboxed);
         heap.peak = heap.cur;
         base = heap.total;
         run(L, result, sizeof result);
@@ -390,7 +396,7 @@ int main(int argc, char **argv)
     } else if (strcmp(mode, "gc") == 0) {
         L = workstate(NULL);
         tk_callbacks(L)->interrupt = gcinterrupt;
-        load(L, bc, size, 1);
+        load(L, bc, size, sandboxed);
         run(L, result, sizeof result);
         printf("{\"gc_pause_max_ns\":%lld,\"gc_total_ns\":%lld,\"result\":\"%s\"}\n", pausemax, gctotal, result);
     } else {

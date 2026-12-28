@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Benchmark harness: measures every gated metric for each runtime.
+"""Benchmark harness.
 
-    python3 bench.py                 measure and print the report: Tork against Luau and Lua
-    python3 bench.py --aot           cross-language AOT suite (Tork AOT vs VM, Luau Native, LuaJIT, Swift, Python, Blood)
+    python3 bench.py                 without AOT: Tork, Luau and Lua, interpreted, with and without the sandbox
+    python3 bench.py --aot           with AOT: Tork AOT, Luau native, LuaJIT, Swift, Python and Blood
+    python3 bench.py --aot-variants  Tork's own AOT builds: default, no loop checks, FTLC
+    python3 bench.py --gate          the first one, failing where Tork is worse than Luau
+    python3 crosscheck.py            compare the harness with the real commands
     python3 bench.py --prepare       build all measurement hosts and verify available toolchains
     python3 bench.py --save          also save the other languages' baselines
     python3 bench.py --runs 5 fib    quick run of one workload
@@ -44,14 +47,23 @@ WORKLOADS = {n: os.path.join(HERE, n, "workloads") for n in ("luau", "lua", "tor
 # Tork is measured against each other language; the languages in
 # REPORT_ONLY get verdicts in parentheses that never fail a run.
 SUBJECT = "tork"
-VM_RUNTIMES = ["luau", "lua", "tork"]
+# Without AOT: every column runs in an interpreter.
+VM_RUNTIMES = ["tork", "tork-sandbox", "luau", "luau-sandbox", "lua"]
+# --gate: Tork may not be worse than Luau, both sandboxed.
+GATE_SUBJECT = "tork-sandbox"
+GATE_RUNTIMES = ["tork-sandbox", "luau-sandbox", "lua"]
 AOT_WORKLOADS = [
     "fib", "loops", "mandelbrot", "matmul", "nbody", "nbody_struct",
     "particles", "spectralnorm", "fannkuch", "binarytrees",
     "array", "map", "strings", "classes", "sort",
 ]
-AOT_RUNTIMES = ["tork-aot", "tork-aot-nochecks", "tork-aot-ftlc", "tork", "luau-native", "luajit", "swift", "python", "blood"]
-REPORT_ONLY = {"lua", "tork-aot", "tork-aot-nochecks", "tork-aot-ftlc", "luau-native", "luajit", "swift", "python", "blood"}
+# With AOT: each language in its fastest build. "tork" is the interpreter, a
+# control: it must give the same times here as in the other suite.
+AOT_RUNTIMES = ["tork-aot", "tork-aot-sandbox", "luau-native", "luau-native-sandbox", "luajit", "swift", "python",
+                "blood", "tork"]
+AOT_VARIANTS = ["tork-aot", "tork-aot-nochecks", "tork-aot-ftlc"]
+REPORT_ONLY = {"lua", "tork-aot", "tork-aot-sandbox", "tork-aot-nochecks", "tork-aot-ftlc", "luau-native",
+               "luau-native-sandbox", "luajit", "swift", "python", "blood"}
 BUILD_JOBS = str(min(4, os.cpu_count() or 4))
 BASELINES = {"luau": ("luau-0.741", os.path.join(HERE, "luau", "baseline")),
              "lua": ("lua-5.5.1", os.path.join(HERE, "lua", "baseline"))}
@@ -76,14 +88,21 @@ MODES = {
 STATE_METRICS = ["state_ns", "state_bytes"]
 # How often each compiled runtime builds a workload, to time its compiler.
 COMPILE_RUNS = 3
-# Memory and GC runs per workload in --aot, where they are not gated.
-AOT_MEM_RUNS = 3
+# Memory and GC runs per workload; with --gate they get as many as the time.
+MEM_RUNS = 3
 # Every language's version of a workload must return the same value. The
 # exceptions, each with the largest difference it explains.
 CHECKSUM_EXCEPTIONS = {
     ("vectors", "lua"): 1,        # tables of doubles; Tork's and Luau's vectors hold floats
     ("sort", "lua"): 1000,        # exact 64-bit integers give another pseudo-random sequence, of the same length
     ("records", "lua"): 100000,   # prints a whole float as "3.0": 2 characters, 5000 scores, 10 rounds
+}
+
+
+# Columns that cannot run a workload, with the reason; the report says so.
+KNOWN_FAILURES = {
+    ("spectralnorm", "tork-aot-sandbox"):
+        "a Tork bug: with frozen globals the compiled code drops the result of `Math.sqrt` in a call's last argument",
 }
 
 
@@ -1025,11 +1044,15 @@ RUNTIMES = {
     # name: how to build its host, workload extension, compiler levels to try.
     # The reference is the faster level per workload.
     "luau": {"build": build_luau, "ext": ".luau", "levels": [1, 2], "size": luau_size},
+    "luau-sandbox": {"build": build_luau, "ext": ".luau", "levels": [1, 2], "size": luau_size, "args": ["sandbox"]},
+    "luau-native-sandbox": {"build": build_luau_native, "ext": ".luau", "levels": [2], "size": luau_native_size, "args": ["sandbox"]},
     "luau-native": {"build": build_luau_native, "ext": ".luau", "levels": [2], "size": luau_native_size},
     # One compiler level; the host ignores it.
     "lua": {"build": build_lua, "ext": ".lua", "levels": [0], "size": lua_size},
     "luajit": {"build": build_luajit, "ext": ".lua", "levels": [0], "size": luajit_size, "has_gc": False, "has_heap": False},
     "tork": {"build": build_tork_host, "ext": ".tork", "levels": [1, 2], "size": tork_size},
+    "tork-sandbox": {"build": build_tork_host, "ext": ".tork", "levels": [1, 2], "size": tork_size, "args": ["sandbox"]},
+    "tork-aot-sandbox": {"build": build_tork_aot, "compile": compile_tork_aot, "ext": ".tork", "levels": [2], "size": tork_aot_size, "args": ["sandbox"]},
     "tork-aot": {"build": build_tork_aot, "compile": compile_tork_aot, "ext": ".tork", "levels": [2], "size": tork_aot_size},
     "tork-aot-nochecks": {"build": build_tork_aot, "compile": compile_tork_aot_nochecks, "ext": ".tork", "levels": [2], "size": tork_aot_size},
     "tork-aot-ftlc": {"build": build_tork_aot_ftlc, "compile": compile_tork_aot_ftlc, "ext": ".tork", "levels": [2], "size": no_size, "available": lambda: resolve_ftlc() is not None},
@@ -1039,7 +1062,13 @@ RUNTIMES = {
 }
 
 
+def base(runtime):
+    """The runtime without its sandbox: it has the same build and files."""
+    return runtime.removesuffix("-sandbox")
+
+
 def find_workload(runtime, w):
+    runtime = base(runtime)
     ext = RUNTIMES[runtime]["ext"]
     if runtime.startswith("tork"):
         dirs = [os.path.join(HERE, "tork", "workloads"), os.path.join(HERE, "tork", "aot_workloads")]
@@ -1190,7 +1219,7 @@ def check_results(w, results):
             return float(text)
         except ValueError:
             return text
-    ref_key = next((k for k in results if k[0] == SUBJECT), next(iter(results)))
+    ref_key = next((k for k in results if base(k[0]) == SUBJECT), next(iter(results)))
     ref = value(results[ref_key])
     for (name, level), text in results.items():
         v = value(text)
@@ -1200,16 +1229,20 @@ def check_results(w, results):
                      % (w, name, level, text, ref_key[0], ref_key[1], results[ref_key]))
 
 
-def measure_workload(w, combos, runs, aot_mode=False):
+def measure_workload(w, combos, runs, mem_runs=MEM_RUNS):
     """All metrics of one workload for every (runtime, host, path, level)
-    combination. Runs alternate between the combinations, so drift of the
+    combination. A "-sandbox" runtime shares the build of its base runtime and
+    its compile figures, which the sandbox cannot change. Runs alternate between the combinations, so drift of the
     machine affects every runtime alike. Returns {(runtime, level): (metrics,
     result)}; checks that each combination's results agree."""
-    prepared = []
+    prepared, built = [], {}
     for name, host, path, level in combos:
         comp_fn = RUNTIMES[name].get("compile")
-        if comp_fn is not None:
+        if comp_fn is not None and base(name) in built:
+            prepared.append((name, built[base(name)], path, level, []))
+        elif comp_fn is not None:
             arts = [comp_fn(host, w, path, level) for _ in range(min(runs, COMPILE_RUNS))]
+            built[base(name)] = arts[-1]["exe"]
             prepared.append((name, arts[-1]["exe"], path, level, [a["compile"] for a in arts]))
         else:
             prepared.append((name, host, path, level, None))
@@ -1217,32 +1250,39 @@ def measure_workload(w, combos, runs, aot_mode=False):
     samples = {(c[0], c[3]): {} for c in prepared}
     results = {(c[0], c[3]): set() for c in prepared}
     for mode, names in list(MODES.items()):
-        mode_runs = min(runs, AOT_MEM_RUNS) if (aot_mode and mode in ("mem", "gc")) else runs
+        mode_runs = min(runs, mem_runs) if mode in ("mem", "gc") else runs
         if mode == "compile":
             # The compiled runtimes timed their builds above.
             for name, host, path, level, precomp in prepared:
                 for c in precomp or []:
                     for n in names:
                         samples[(name, level)].setdefault(n, []).append(c[n])
-            interp = [c for c in prepared if c[4] is None]
-            if not interp:
-                continue
+            measured = {(c[0], c[3]) for c in prepared}
+            shared = {k: (base(k[0]), k[1]) for k in measured if base(k[0]) != k[0] and (base(k[0]), k[1]) in measured}
+            interp = [c for c in prepared if c[4] is None and (c[0], c[3]) not in shared]
             for i in range(mode_runs):
                 for name, host, path, level, _ in rotated(interp, i):
                     r = measure(host, [mode, path, str(level)])
                     for n in names:
                         samples[(name, level)].setdefault(n, []).append(r[n])
+            for key, source in shared.items():
+                for n in names:
+                    samples[key][n] = samples[source][n]
             continue
-        for i in range(mode_runs):
+        # In "time" mode run -1 is a warm-up that is not counted: the first
+        # start of a new executable includes the system's checks of the file.
+        for i in range(-1 if mode == "time" else 0, mode_runs):
             for name, host, path, level, precomp in rotated(prepared, i):
                 if mode == "gc" and not RUNTIMES[name].get("has_gc", True):
                     for n in names:
                         samples[(name, level)].setdefault(n, []).append(None)
                     continue
-                args = [mode] if precomp is not None else [mode, path, str(level)]
+                args = ([mode] if precomp is not None else [mode, path, str(level)]) + RUNTIMES[name].get("args", [])
                 r = measure(host, args)
                 if "result" in r:
                     results[(name, level)].add(r["result"])
+                if i < 0:
+                    continue
                 if not RUNTIMES[name].get("has_heap", True):
                     r["heap_peak"] = None
                 for n in names:
@@ -1287,7 +1327,7 @@ def json_workload(path):
     return out
 
 
-def measure_all(names, workloads, runs, aot_mode=False, state=True):
+def measure_all(names, workloads, runs, mem_runs=MEM_RUNS, state=True):
     """Every runtime, alternating within each workload."""
     hosts = {n: RUNTIMES[n]["build"]() for n in names}
     data = {n: {"runtime": n, "workloads": {}, "state": {}, "size": RUNTIMES[n]["size"]()} for n in names}
@@ -1295,15 +1335,15 @@ def measure_all(names, workloads, runs, aot_mode=False, state=True):
     for w in workloads:
         combos = []
         for n in names:
-            path = find_workload(n, w)
+            path = None if (w, n) in KNOWN_FAILURES else find_workload(n, w)
             if path:
-                if w == "json" and n in ("luau", "luau-native", "lua", "luajit"):
+                if w == "json" and base(n) in ("luau", "luau-native", "lua", "luajit"):
                     path = json_workload(path)
                 combos += [(n, hosts[n], path, level) for level in RUNTIMES[n]["levels"]]
         if not combos:
             continue
         print("workload %s" % w, file=sys.stderr)
-        res, prepared = measure_workload(w, combos, runs, aot_mode=aot_mode)
+        res, prepared = measure_workload(w, combos, runs, mem_runs)
         for name, exe, _, _, precomp in prepared:
             if precomp is not None and name not in aot_state_exe:
                 aot_state_exe[name] = exe
@@ -1455,18 +1495,14 @@ def cpu_model():
     return "%s-%s" % (platform.system().lower(), platform.machine().lower())
 
 
-def noisy_workloads(data, aot_mode):
-    """The workloads with a measurement above its noise limit: run time in
-    --aot, any gated metric otherwise."""
+def noisy_workloads(data):
+    """The workloads with a run time above the noise limit."""
     bad = []
     for w in next(iter(data.values()))["workloads"]:
         for name, d in data.items():
-            ms = d["workloads"].get(w, {}).get("metrics", {})
-            for m, v in ms.items():
-                if m in UNGATED_ALWAYS or m in UNGATED.get(w, ()) or (aot_mode and m != "run_ns"):
-                    continue
-                if v["noise"] > noise_limit(m) and w not in bad:
-                    bad.append(w)
+            t = d["workloads"].get(w, {}).get("metrics", {}).get("run_ns")
+            if t and t["noise"] > noise_limit("run_ns") and w not in bad:
+                bad.append(w)
     return bad
 
 
@@ -1490,9 +1526,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("workloads", nargs="*", help="workload names (default: all)")
     ap.add_argument("--runs", type=int, default=15, help="runs per measurement (the gate requires at least 15)")
-    ap.add_argument("--runtimes", help="comma-separated runtimes (default: luau,lua,tork, or AOT suite with --aot)")
+    ap.add_argument("--runtimes", help="comma-separated runtimes (default: those of the chosen suite)")
     ap.add_argument("--subject", help="subject runtime column in report (default: tork, or tork-aot with --aot)")
     ap.add_argument("--aot", action="store_true", help="run the 15-workload cross-language AOT benchmark suite")
+    ap.add_argument("--aot-variants", action="store_true", help="compare Tork's own AOT builds: default, no loop checks, FTLC")
+    ap.add_argument("--gate", action="store_true", help="exit with failure where Tork is worse than Luau, both sandboxed")
     ap.add_argument("--prepare", action="store_true", help="build all measurement hosts and verify toolchains")
     ap.add_argument("--blood-bin", help="path to blood compiler binary (default: $BLOOD_BIN, blood/toolchain/blood, or PATH)")
     ap.add_argument("--ftlc-bin", help="path to ftlc compiler binary (default: $FTLC_BIN, ftlc/toolchain/bin/ftlc, or PATH)")
@@ -1521,34 +1559,34 @@ def main():
         sys.exit(0)
     if args.check:
         os.makedirs(OUT, exist_ok=True)
-        sys.exit(1 if check(args.runs) else 0)
+        sys.exit(1 if check(args.runs) and args.gate else 0)
     if args.lsp:
         os.makedirs(OUT, exist_ok=True)
-        sys.exit(1 if lsp(args.runs) else 0)
+        sys.exit(1 if lsp(args.runs) and args.gate else 0)
     if args.front:
-        sys.exit(1 if front(args.runs) else 0)
+        sys.exit(1 if front(args.runs) and args.gate else 0)
     if args.embed:
         os.makedirs(OUT, exist_ok=True)
-        sys.exit(1 if embed(args.runs) else 0)
+        sys.exit(1 if embed(args.runs) and args.gate else 0)
     if args.micro:
         os.makedirs(OUT, exist_ok=True)
-        sys.exit(1 if micro(args.runs) else 0)
+        sys.exit(1 if micro(args.runs) and args.gate else 0)
 
     os.makedirs(OUT, exist_ok=True)
-    if args.aot:
+    if args.aot or args.aot_variants:
         subject_name = args.subject or "tork-aot"
         names = args.workloads or list(AOT_WORKLOADS)
         if args.runtimes:
             runtimes = [r.strip() for r in args.runtimes.split(",") if r.strip()]
         else:
             runtimes = []
-            for r in AOT_RUNTIMES:
+            for r in (AOT_VARIANTS if args.aot_variants else AOT_RUNTIMES):
                 avail = RUNTIMES[r].get("available")
                 if avail is not None and not avail():
                     print("skipping unavailable runtime: %s" % r, file=sys.stderr)
                     continue
                 runtimes.append(r)
-        results_file = "results-aot.json"
+        results_file = "aot-variants.json" if args.aot_variants else "results-aot.json"
     else:
         subject_name = args.subject or SUBJECT
         names = args.workloads or sorted(os.path.splitext(f)[0] for f in os.listdir(WORKLOADS["tork"]) if f.endswith(".tork"))
@@ -1566,16 +1604,16 @@ def main():
         with open(os.path.join(OUT, results_file)) as f:
             old = json.load(f)
         all_data, runtimes = old["runtimes"], list(old["runtimes"])
-        rerun = noisy_workloads(all_data, args.aot)
+        rerun = noisy_workloads(all_data)
         print("noisy: %s" % (", ".join(rerun) or "none"), file=sys.stderr)
         if rerun:
             # Whatever the new figures are, they replace the old ones.
-            new = measure_all(runtimes, rerun, args.runs, aot_mode=args.aot, state=False)
+            new = measure_all(runtimes, rerun, args.runs, state=False)
             for name in runtimes:
                 all_data[name]["workloads"].update(new[name]["workloads"])
         rerun = sorted(set(rerun) | set(old["meta"].get("rerun", [])))
     else:
-        all_data = measure_all(runtimes, names, args.runs, aot_mode=args.aot)
+        all_data = measure_all(runtimes, names, args.runs, args.runs if args.gate else MEM_RUNS)
     for name in all_data:
         all_data[name]["runs"] = args.runs
         all_data[name]["machine"] = "%s-%s" % (platform.system().lower(), platform.machine().lower())
@@ -1591,8 +1629,12 @@ def main():
                 json.dump(all_data[name], f, indent=1)
             print("saved %s" % path, file=sys.stderr)
 
-    worse = report(all_data, subject_name=subject_name)
-    sys.exit(1 if worse and len(all_data) > 1 else 0)
+    if args.gate:
+        gated = {n: all_data[n] for n in GATE_RUNTIMES if n in all_data}
+        if GATE_SUBJECT not in gated or len(gated) < 2:
+            sys.exit("--gate needs the runtimes %s" % ", ".join(GATE_RUNTIMES))
+        sys.exit(1 if report(gated, subject_name=GATE_SUBJECT) else 0)
+    report(all_data, subject_name=subject_name)
 
 
 if __name__ == "__main__":

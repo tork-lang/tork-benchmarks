@@ -3,7 +3,8 @@
 ** Measurement host for Tork AOT-compiled workloads.
 ** Linked with one AOT-emitted module (`mod_000.c` exporting `tork_aot_mod_0_load`),
 ** libtork_aot.a, batteries, and libtork.a. Speaks the exact same JSON protocol as
-** tork/host.c:
+** tork/host.c. With a last argument "sandbox" the module runs in a sandboxed
+** state; the executables of `tork build --aot` do not:
 **
 **   aot_host time   -> {"run_ns": ..., "result": "..."}
 **   aot_host mem    -> {"heap_peak": ..., "alloc_total": ..., "heap_live": ..., "result": "..."}
@@ -26,6 +27,8 @@
 extern int tork_aot_mod_0_load(tk_State *L, int env_idx);
 
 #define REPEAT 100
+
+static int sandboxed;
 
 static long long nowns(void)
 {
@@ -107,6 +110,10 @@ static tk_State *workstate(Count *c)
     tork_open_logging(L);
     tk_pushcfunction(L, require, "require");
     tk_setglobal(L, "require");
+    if (sandboxed) {
+        tk_sandbox(L);
+        tk_sandboxthread(L);
+    }
     return L;
 }
 
@@ -136,10 +143,11 @@ int main(int argc, char **argv)
     tk_State *L = NULL;
 
     if (argc < 2) {
-        fprintf(stderr, "usage: aot_host time|mem|gc|state\n");
+        fprintf(stderr, "usage: aot_host time|mem|gc|state [sandbox]\n");
         return 2;
     }
     mode = argv[1];
+    sandboxed = argc > 2 && strcmp(argv[2], "sandbox") == 0;
 
     if (strcmp(mode, "state") == 0) {
         long long t0 = nowns(), t1;

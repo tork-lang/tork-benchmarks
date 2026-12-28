@@ -15,7 +15,7 @@
    "tork": "0.3.0",
    "luau": "0.741",
    "lua": "5.5.1",
-   "luajit": "2.1",
+   "luajit": "2.1.1795877850",
    "python": "3.14.6",
    "cc": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
    "swift": "Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",

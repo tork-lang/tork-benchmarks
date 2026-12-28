@@ -8,7 +8,8 @@ next to other languages:
   Lua), Swift, Python and Blood, on 15 workloads.
 
 Both show Tork and Luau with and without their sandbox, which changes some
-times a lot. **The results are in [results.md](results.md).** Tools and
+times a lot. **The results are in [results.md](results.md)**, with the version of
+every language and compiler. Tools and
 internals are in [results-tools.md](results-tools.md).
 
 The suite stands on its own in [tork-lang/tork-benchmarks](https://github.com/tork-lang/tork-benchmarks):

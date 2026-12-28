@@ -26,6 +26,7 @@ import ctypes
 import json
 import os
 import platform
+import re
 import shutil
 import statistics
 import subprocess
@@ -250,6 +251,15 @@ def build_luajit():
         cmd += ["-o", exe]
         run(cmd)
     return exe
+
+
+def luajit_version():
+    """LuaJIT has no fixed releases, so this is the full build number, 2.1.<time of the commit>."""
+    try:
+        with open(os.path.join(HERE, "luajit", "src", "src", "luajit.h")) as f:
+            return re.search(r'define LUAJIT_VERSION\s+"LuaJIT ([^"]+)"', f.read()).group(1)
+    except OSError:
+        return None
 
 
 def luajit_size():
@@ -681,7 +691,7 @@ def metadata():
         "tork_commit": git("rev-parse", "--short", "HEAD"),
         "tork_modified": bool(git("status", "--porcelain")),
         "versions": {
-            "tork": version, "luau": "0.741", "lua": "5.5.1", "luajit": "2.1", "python": platform.python_version(),
+            "tork": version, "luau": "0.741", "lua": "5.5.1", "luajit": luajit_version(), "python": platform.python_version(),
             "cc": output_of([os.environ.get("CC", "cc"), "--version"]),
             "swift": output_of(["swiftc", "--version"]),
             "ftlc": output_of([ftlc, "--version"]) if ftlc else None,

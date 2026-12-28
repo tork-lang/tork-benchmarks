@@ -11,7 +11,7 @@ means too much noise to judge. Lua is shown for reference.
 
 Each runtime's internal functions, without its C API. Times are ns per operation; `_bytes` are bytes per element or string.
 
-| Metric | Tork | Luau | Lua | Verdict |
+| Metric | Tork<br>0.3.0 | Luau<br>0.741 | Lua<br>5.5.1 | Verdict |
 |---|---:|---:|---:|---:|
 | `alloc_ns` | 27.51 ns | 30.63 ns | 56.70 ns | ok |
 | `alloc_peak` | 7.11 MiB | 7.27 MiB | 6.64 MiB | ok |
@@ -39,7 +39,7 @@ Each runtime's internal functions, without its C API. Times are ns per operation
 
 On the same generated program of about 1.5 MB. Lua's parser also generates code.
 
-| Metric | Tork | Luau | Lua | Verdict |
+| Metric | Tork<br>0.3.0 | Luau<br>0.741 | Lua<br>5.5.1 | Verdict |
 |---|---:|---:|---:|---:|
 | `lex_ns_per_byte` | 4.70 ns | 5.07 ns | 6.97 ns | ok |
 | `lex_ms` | 7.08 ms | 8.25 ms | 11.94 ms | ok |
@@ -51,7 +51,7 @@ On the same generated program of about 1.5 MB. Lua's parser also generates code.
 
 A call from C into a script that calls C, a userdata field read, starting the command on a hello-world file and on 30 modules, and file I/O.
 
-| Metric | Tork | Luau | Lua | Verdict |
+| Metric | Tork<br>0.3.0 | Luau<br>0.741 | Lua<br>5.5.1 | Verdict |
 |---|---:|---:|---:|---:|
 | `roundtrip_ns` | 33.68 ns | 35.98 ns | 34.25 ns | ok |
 | `udfield_ns` | 9.34 ns | 11.93 ns | 36.92 ns | ok |
@@ -63,7 +63,7 @@ A call from C into a script that calls C, a userdata field read, starting the co
 
 `tork check` against `luau-analyze` on the same typed program of about 10,000 lines.
 
-| Metric | Tork | Luau | Verdict |
+| Metric | Tork<br>0.3.0 | Luau<br>0.741 | Verdict |
 |---|---:|---:|---:|
 | `check_ns` | 43.73 ms | 546.48 ms | ok |
 | `check_peak` | 26.00 MiB | 160.00 MiB | ok |
@@ -72,7 +72,7 @@ A call from C into a script that calls C, a userdata field read, starting the co
 
 `tork lsp` against luau-lsp 1.70.1 on the same package of about 10,000 lines.
 
-| Metric | Tork | Luau | Verdict |
+| Metric | Tork<br>0.3.0 | luau-lsp<br>1.70.1 | Verdict |
 |---|---:|---:|---:|
 | `lsp_hover_ns` | 43.6 us* | 116.0 us* | ok |
 | `lsp_completion_ns` | 120.8 us | 412.4 us | ok |
@@ -84,15 +84,15 @@ A call from C into a script that calls C, a userdata field read, starting the co
 
 ## Tork's own AOT builds
 
-Milliseconds, 15 runs.
+Milliseconds, 15 runs. `cc` is Apple clang version 17.0.0 (clang-1700.6.4.2); FTLC is ftlc 0.4.28 (a64-macos, experimental).
 
-| Column | How it is built and run |
-|---|---|
-| Tork AOT | the default |
-| No loop checks | `--interrupts=off`: a host cannot stop a script inside a loop |
-| FTLC | the generated C compiled by FTLC instead of `cc` |
+| Column | Version | How it is built and run |
+|---|---|---|
+| Tork AOT | 0.3.0 | the default |
+| No loop checks | 0.3.0 | `--interrupts=off`: a host cannot stop a script inside a loop |
+| FTLC | 0.3.0 | the generated C compiled by FTLC instead of `cc` |
 
-| Workload | Tork AOT | No loop checks | FTLC |
+| Workload | Tork AOT<br>0.3.0 | No loop checks<br>0.3.0 | FTLC<br>0.3.0 |
 |---|---:|---:|---:|
 | fib | 14.76 | 14.77 | 15.64 |
 | loops | 44.91 | 44.99 | 53.96 |

@@ -11,6 +11,7 @@ import argparse
 import json
 import math
 import os
+import re
 import shutil
 import sys
 
@@ -84,6 +85,17 @@ def label(n):
     return (COLUMNS.get(n) or VARIANTS[n])[0]
 
 
+def version(meta, n):
+    """The version of column n's language, without the compiler's name and build."""
+    language = {"nochecks": "tork"}.get(n.split("-")[-1], n.split("-")[0])
+    return re.search(r"\d+(\.\d+)+", meta["versions"][language]).group()
+
+
+def headed(meta, columns):
+    """Column headings with the version under each name."""
+    return ["%s<br>%s" % (label(n), version(meta, n)) for n in columns]
+
+
 def average(data, subject, other, names):
     """How many times longer other takes than subject, on average."""
     return geomean([time_of(data[other], w) / time_of(data[subject], w) for w in names])
@@ -93,13 +105,13 @@ def versus(x):
     return "%.2fx as long" % x
 
 
-def columns_table(columns, texts):
-    return table(["Column", "How it is built and run"], [[texts[n][0], texts[n][1]] for n in columns], text=2)
+def columns_table(meta, columns, texts):
+    return table(["Column", "Version", "How it is built and run"], [[texts[n][0], version(meta, n), texts[n][1]] for n in columns], text=3)
 
 
-def time_table(data, columns, names):
+def time_table(meta, data, columns, names):
     rows = [[w] + [ms(cell(data[n], w, "run_ns")) if cell(data[n], w, "run_ns") else "fails" for n in columns] for w in names]
-    return table(["Workload"] + [label(n) for n in columns], rows)
+    return table(["Workload"] + headed(meta, columns), rows)
 
 
 def rerun_text(meta):
@@ -115,6 +127,7 @@ def commits(meta, ameta):
 def main_report():
     meta, vm = load("results.json")
     ameta, aot = load("results-aot.json")
+    assert meta["versions"] == ameta["versions"], "both parts must use the same versions"
     _, cross = load("crosscheck.json")
     v = meta["versions"]
     vnames = sorted(vm["tork"]["workloads"])
@@ -132,8 +145,13 @@ def main_report():
     out += ["| Measured | |", "|---|---|",
             "| Date and machine | %s, %s, %s |" % (meta["date"], meta["cpu"], meta["os"]),
             "| Tork | %s, %s |" % (v["tork"], commits(meta, ameta)),
-            "| Others | Luau %s, Lua %s, LuaJIT %s, %s, Python %s, %s |" % (v["luau"], v["lua"], v["luajit"], v["swift"], v["python"], v["blood"]),
-            "| C compiler | %s |" % v["cc"],
+            "| Luau | %s |" % v["luau"],
+            "| Lua | %s |" % v["lua"],
+            "| LuaJIT | %s |" % v["luajit"],
+            "| Swift | %s |" % v["swift"],
+            "| Python | %s |" % v["python"],
+            "| Blood | %s |" % v["blood"],
+            "| C compiler for Tork AOT | %s |" % v["cc"],
             "| Runs | %d for each run time, %d for memory; tables show the median |" % (counts["run_ns"], counts["heap_peak"]),
             "| Load average | %.1f after the first part, %.1f after the second; the benchmark itself adds about 1 |" % (meta["load_average"][0], ameta["load_average"][0]),
             "| Measured again because of noise | without AOT: %s; with AOT: %s |" % (rerun_text(meta), rerun_text(ameta)), "",
@@ -141,7 +159,7 @@ def main_report():
 
     # Without AOT
     out += ["## Without AOT", "", "Every column is an interpreter. Tork and Luau use the faster of their compiler levels 1 and 2.", ""]
-    out += columns_table(vcols, COLUMNS)
+    out += columns_table(meta, vcols, COLUMNS)
     pairs = [("tork-sandbox", "luau-sandbox"), ("tork", "luau"), ("tork", "lua")]
     rows = []
     for a, b in pairs:
@@ -149,18 +167,18 @@ def main_report():
         rows.append(["%s against %s" % (label(a), label(b)), "%s takes %s" % (label(b), versus(average(vm, a, b, vnames))),
                      "%d of %d" % (faster, len(vnames))])
     out += table(["Same setup", "On average", "Tork is faster on"], rows, text=2)
-    out += time_table(vm, vcols, vnames)
+    out += time_table(meta, vm, vcols, vnames)
 
     # With AOT
     out += ["## With AOT", "", "Each language in its fastest build. Only some of them compile before running:", ""]
-    out += columns_table(acols, COLUMNS)
+    out += columns_table(ameta, acols, COLUMNS)
     rows = [[label(n), versus(average(aot, "tork-aot", n, anames)),
              "%d of %d" % (sum(time_of(aot["tork-aot"], w) < time_of(aot[n], w) for w in anames), len(anames))]
             for n in acols if n not in ("tork-aot", "tork-aot-sandbox")]
     rows.append(["Tork without AOT", versus(average(aot, "tork-aot", "tork", anames)),
                  "%d of %d" % (sum(time_of(aot["tork-aot"], w) < time_of(aot["tork"], w) for w in anames), len(anames))])
     out += table(["Against Tork AOT", "Takes, on average", "Tork AOT is faster on"], rows)
-    out += time_table(aot, acols, anames)
+    out += time_table(ameta, aot, acols, anames)
     out += ["- `%s` fails in %s: %s." % (w, label(n), why) for (w, n), why in bench.KNOWN_FAILURES.items()]
     out += ["- `matmul`, `fannkuch`: Tork's arrays are untyped here and can hold any value; Swift's and Blood's are typed.",
             "- `classes`: Swift, Blood and Tork AOT remove most of the objects. Blood has no classes and uses values.",
@@ -225,9 +243,9 @@ def main_report():
     # Memory, compile time, size
     out += ["## Memory", "", "Peak resident memory of the whole process, MiB. It includes the program itself and, for scripts, the compiler.", "",
             "### Without AOT", ""]
-    out += table(["Workload"] + [label(n) for n in vcols], [[w] + [mib(cell(vm[n], w, "peak_rss")) for n in vcols] for w in vnames])
+    out += table(["Workload"] + headed(meta, vcols), [[w] + [mib(cell(vm[n], w, "peak_rss")) for n in vcols] for w in vnames])
     out += ["### With AOT", ""]
-    out += table(["Workload"] + [label(n) for n in acols], [[w] + [mib(cell(aot[n], w, "peak_rss")) for n in acols] for w in anames])
+    out += table(["Workload"] + headed(ameta, acols), [[w] + [mib(cell(aot[n], w, "peak_rss")) for n in acols] for w in anames])
     out += ["## Compile time with AOT", "",
             "Milliseconds. Tork, Swift and Blood: the whole build of one program with nothing cached, linking included.",
             "Luau native: compiling and loading the script. LuaJIT and Python: compiling to bytecode only.", ""]
@@ -237,10 +255,10 @@ def main_report():
         c, l = cell(aot[n], w, "compile_ns"), cell(aot[n], w, "load_ns")
         t = c["median"] + (l["median"] if n == "luau-native" else 0)
         return ("%.0f" if t >= 1e7 else "%.2f") % (t / 1e6) + ("*" if c["noise"] > 0.05 else "")
-    out += table(["Workload"] + [label(n) for n in ccols], [[w] + [built(n, w) for n in ccols] for w in anames])
+    out += table(["Workload"] + headed(ameta, ccols), [[w] + [built(n, w) for n in ccols] for w in anames])
     three = [vm[n] for n in ("tork", "luau", "lua")]
     out += ["## Size without AOT", "", "KiB. Bytecode is the sum of the %d workloads. State is a new state with the standard libraries." % len(vnames), ""]
-    out += table(["", "Tork", "Luau", "Lua"], [
+    out += table([""] + headed(meta, ["tork", "luau", "lua"]), [
         ["Runtime code"] + [kib(d["size"]["size_runtime"]) for d in three],
         ["Runtime and compiler code"] + [kib(d["size"]["size_runtime_compiler"]) for d in three],
         ["State memory"] + [kib(d["state"]["state_bytes"]) for d in three],
@@ -277,9 +295,9 @@ def variants():
     meta, data = load("aot-variants.json")
     names = [w for w in bench.AOT_WORKLOADS if w in data["tork-aot"]["workloads"]]
     columns = [n for n in VARIANTS if n in data]
-    out = ["## Tork's own AOT builds", "", "Milliseconds, %d runs." % meta["runs"], ""]
-    out += columns_table(columns, VARIANTS)
-    out += time_table(data, columns, names)
+    out = ["## Tork's own AOT builds", "", "Milliseconds, %d runs. `cc` is %s; FTLC is %s." % (meta["runs"], meta["versions"]["cc"], meta["versions"]["ftlc"]), ""]
+    out += columns_table(meta, columns, VARIANTS)
+    out += time_table(meta, data, columns, names)
     out += ["On average: " + ", ".join("%s takes %s" % (label(n), versus(average(data, "tork-aot", n, names))) for n in columns[1:]) + ".", ""]
     return out
 
@@ -294,9 +312,10 @@ def tools():
     out += ["`Verdict` compares Tork with Luau: `ok` is equal or better, `watch` is within the noise, and `NOISY`",
             "means too much noise to judge. Lua is shown for reference.", ""]
     for name in TOOLS:
-        _, data = load(name + ".json")
+        tmeta, data = load(name + ".json")
         order = [r for r in ("tork", "luau", "lua") if r in data]
         out += ["## " + TOOL_TEXT[name][0], "", TOOL_TEXT[name][1], ""]
+        heads = ["luau-lsp<br>" + bench.LUAU_LSP_VERSION if (name, r) == ("lsp", "luau") else headed(tmeta, [r])[0] for r in order]
         rows = []
         for metric, t in data["tork"].items():
             row = ["`%s`" % metric]
@@ -304,7 +323,7 @@ def tools():
                 m = data[r][metric]
                 row.append(amount(metric, m["median"]) + ("*" if m["noise"] > 0.05 else ""))
             rows.append(row + [bench.verdict(metric, data["luau"][metric], t)])
-        out += table(["Metric"] + [{"tork": "Tork", "luau": "Luau", "lua": "Lua"}[r] for r in order] + ["Verdict"], rows)
+        out += table(["Metric"] + heads + ["Verdict"], rows)
     return "\n".join(out + variants())
 
 

@@ -23,7 +23,7 @@ AOT_FLAGS = [
     ("tork-aot", "`tork build --aot -O 2`: `cc -O3` for the generated C, `-O2` for the runtime"),
     ("tork-aot-nochecks", "the same with `--interrupts=off`: no interrupt checks in loops, so a host cannot stop a script there"),
     ("tork-aot-ftlc", "`tork-aot` with the generated C compiled by FTLC"),
-    ("tork", "the interpreter, sandboxed, the faster of `-O1` and `-O2`"),
+    ("tork", "not AOT: the interpreter, sandboxed, the faster of `-O1` and `-O2`"),
     ("luau-native", "`Luau.CodeGen`, sandboxed, `-O2`, with `--!native` and type annotations"),
     ("luajit", "LuaJIT 2.1 with its JIT compiler"),
     ("swift", "`swiftc -O -whole-module-optimization`"),
@@ -86,7 +86,9 @@ def vm():
     tork, luau, lua = data["tork"], data["luau"], data["lua"]
     three = [tork, luau, lua]
     names = sorted(tork["workloads"])
-    out = ["# Tork, Luau and Lua: interpreters", ""]
+    out = ["# Tork, Luau and Lua: interpreters", "",
+           "**No ahead-of-time (AOT) compilation here:** all three languages run in their interpreters.",
+           "[results-aot.md](results-aot.md) has the AOT numbers.", ""]
     out += about(meta, [("Compared with", "Luau %s and Lua %s, both interpreted" % (meta["versions"]["luau"], meta["versions"]["lua"])),
                         ("Runs", "%d of each measurement; tables show the median" % meta["runs"])])
     out += ["Tork's and Luau's scripts run sandboxed, which turns on the fast builtins of both.",
@@ -166,7 +168,9 @@ def aot():
     head = ["Workload", "tork-aot"] + others
     v = meta["versions"]
     first = subject["workloads"][names[0]]["metrics"]
-    out = ["# Tork ahead of time against other languages", ""]
+    out = ["# Tork ahead of time against other languages", "",
+           "**The `tork-aot` columns are native executables** made by `tork build --aot`. The `tork` column is the",
+           "interpreter; [results.md](results.md) compares it with Luau and Lua.", ""]
     out += about(meta, [("Compared with", "Luau %s, LuaJIT %s, %s, Python %s, %s" % (v["luau"], v["luajit"], v["swift"], v["python"], v["blood"])),
                         ("C compiler", "%s; FTLC: %s" % (v["cc"], v["ftlc"])),
                         ("Runs", "%d for run time, %d for memory, %d for compile time; tables show the median"

@@ -154,15 +154,35 @@ static tk_State *workstate(Count *c)
     tork_open_logging(L);
     tk_pushcfunction(L, require, "require");
     tk_setglobal(L, "require");
+    tk_sandbox(L);
     return L;
 }
 
-static void load(tk_State *L, const char *bc, size_t size)
+/* The script's own environment over the frozen globals, as tk_sandboxthread
+   makes it. L keeps the globals themselves, because Concurrency looks them up
+   without __index when it is first imported. */
+static void pushenv(tk_State *L)
 {
-    if (tk_load(L, "=bench", bc, size, TK_GLOBALSINDEX) != TK_OK) {
+    tk_createtable(L, 0, 0);
+    tk_createtable(L, 0, 1);
+    tk_pushvalue(L, TK_GLOBALSINDEX);
+    tk_setfield(L, -2, "__index");
+    tk_freeze(L, -1);
+    tk_setmetatable(L, -2);
+    tk_setsafeenv(L, -1, 1);
+}
+
+static void load(tk_State *L, const char *bc, size_t size, int sandboxed)
+{
+    if (sandboxed)
+        pushenv(L);
+    else
+        tk_pushvalue(L, TK_GLOBALSINDEX);
+    if (tk_load(L, "=bench", bc, size, -1) != TK_OK) {
         fprintf(stderr, "load error: %s\n", tk_tostring(L, -1));
         exit(1);
     }
+    tk_remove(L, -2);
 }
 
 /* Runs the loaded chunk; returns its result as text, in buf. */
@@ -328,12 +348,12 @@ int main(int argc, char **argv)
         t1 = nowns();
         L = newstate(&heap);
         before = heap.cur;
-        load(L, bc, size);
+        load(L, bc, size, 0);
         loadbytes = heap.cur - before;
         tk_pop(L, 1);
         t2 = nowns();
         for (i = 0; i < LOAD_REPEAT; i++) {
-            load(L, bc, size);
+            load(L, bc, size, 0);
             tk_pop(L, 1);
         }
         t3 = nowns();
@@ -349,7 +369,7 @@ int main(int argc, char **argv)
     if (strcmp(mode, "time") == 0) {
         long long t0, t1;
         L = workstate(NULL);
-        load(L, bc, size);
+        load(L, bc, size, 1);
         t0 = nowns();
         run(L, result, sizeof result);
         t1 = nowns();
@@ -358,7 +378,7 @@ int main(int argc, char **argv)
         Count heap = {0, 0, 0};
         size_t base;
         L = workstate(&heap);
-        load(L, bc, size);
+        load(L, bc, size, 1);
         heap.peak = heap.cur;
         base = heap.total;
         run(L, result, sizeof result);
@@ -370,7 +390,7 @@ int main(int argc, char **argv)
     } else if (strcmp(mode, "gc") == 0) {
         L = workstate(NULL);
         tk_callbacks(L)->interrupt = gcinterrupt;
-        load(L, bc, size);
+        load(L, bc, size, 1);
         run(L, result, sizeof result);
         printf("{\"gc_pause_max_ns\":%lld,\"gc_total_ns\":%lld,\"result\":\"%s\"}\n", pausemax, gctotal, result);
     } else {

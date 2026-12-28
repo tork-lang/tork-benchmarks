@@ -144,6 +144,9 @@ static std::string compile(const std::string& source, int level, size_t* outsize
     lua_CompileOptions opts = {};
     opts.optimizationLevel = level;
     opts.debugLevel = 1;
+#ifdef LUAU_BENCH_NATIVE
+    opts.typeInfoLevel = 1; // annotations reach the native code generator
+#endif
     char* bc = luau_compile(source.data(), source.size(), &opts, outsize);
     std::string r(bc, *outsize);
     free(bc);
@@ -470,6 +473,10 @@ int main(int argc, char** argv)
     std::string bc = compile(source, level, &size);
     bool counting = strcmp(mode, "mem") == 0;
     lua_State* L = newState(counting);
+    // As the luau command runs scripts: without a safe environment the fast
+    // builtins and import caching are off. tork/host.c does the same.
+    luaL_sandbox(L);
+    luaL_sandboxthread(L);
     load(L, bc);
 
     if (strcmp(mode, "time") == 0)
